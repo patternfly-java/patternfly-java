@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Upgrade Elemento from 2.5.14 to 2.6.0
 - Upgrade CodeMirror dependencies in `@patternfly-java/codeeditor` (`@codemirror/view` 6.44.2, `@codemirror/lang-liquid` 6.3.4)
 - Upgrade j2cl-maven-plugin to 0.24.3
 
