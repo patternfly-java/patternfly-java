@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade CodeMirror dependencies in `@patternfly-java/codeeditor` (`@codemirror/view` 6.44.2, `@codemirror/lang-liquid` 6.3.4)
+- Upgrade j2cl-maven-plugin to 0.24.3
+
 ## [0.16.1] - 2026-11-26
 
 ### Added
