@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-11-30
+
 ### Changed
 
 - Upgrade Elemento from 2.5.14 to 2.6.0
@@ -1512,7 +1514,8 @@ Stay tuned for more to come...
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/patternfly-java/patternfly-java/compare/v0.15.0...v0.15.1
