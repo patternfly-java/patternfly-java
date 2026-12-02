@@ -164,11 +164,13 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
             handle = setTimeout(__ -> loading(true), LOADING_TIMEOUT);
         });
 
-        onFileChange((e, c, file) -> filenameInput.value(file.name));
+        onFileChange((e, c, file) -> {
+            clearButton.disabled(false);
+            filenameInput.value(file.name);
+        });
         onFileReadFinished((e, c, f) -> {
             clearTimeout(handle);
             loading(false);
-            clearButton.disabled(false);
         });
         onDataChange((e, c, data) -> {
             if (!allowEditingUploadedText) {
