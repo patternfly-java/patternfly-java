@@ -15,12 +15,12 @@
  */
 package org.patternfly.component.upload;
 
-/** The reason why a file has been rejected by the {@link FileUpload} component. */
+/** The reason why a file has been rejected by the {@link SimpleFileUpload} component. */
 public enum FileRejectionReason {
 
-    /** The file type doesn't match the types set with {@link FileUpload#accept(String)}. */
+    /** The file type doesn't match the types set with {@link SimpleFileUpload#accept(String)}. */
     fileType,
 
-    /** The file is larger than the size set with {@link FileUpload#maxSize(long)}. */
+    /** The file is larger than the size set with {@link SimpleFileUpload#maxSize(long)}. */
     fileSize
 }

@@ -15,12 +15,14 @@
  */
 package org.patternfly.component.upload;
 
+import org.patternfly.component.BaseComponent;
 import elemental2.dom.Event;
 import elemental2.dom.File;
+import elemental2.dom.HTMLElement;
 
 /** Handler called when a file was rejected because of its type or size. */
 @FunctionalInterface
-public interface FileRejectedHandler {
+public interface FileRejectedHandler<T extends BaseComponent<HTMLElement, T>> {
 
-    void onRejected(Event event, FileUpload fileUpload, File file, FileRejectionReason reason);
+    void onRejected(Event event, T component, File file, FileRejectionReason reason);
 }

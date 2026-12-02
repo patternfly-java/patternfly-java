@@ -15,11 +15,13 @@
  */
 package org.patternfly.component.upload;
 
+import org.patternfly.component.BaseComponent;
 import elemental2.dom.Event;
 import elemental2.dom.File;
+import elemental2.dom.HTMLElement;
 
 @FunctionalInterface
-public interface FileReadHandler {
+public interface FileReadHandler<T extends BaseComponent<HTMLElement, T>> {
 
-    void onRead(Event event, FileUpload fileUpload, File file);
+    void onRead(Event event, T component, File file);
 }

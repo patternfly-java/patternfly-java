@@ -15,12 +15,14 @@
  */
 package org.patternfly.component.upload;
 
+import org.patternfly.component.BaseComponent;
 import elemental2.dom.DOMError;
 import elemental2.dom.Event;
 import elemental2.dom.File;
+import elemental2.dom.HTMLElement;
 
 @FunctionalInterface
-public interface FileErrorHandler {
+public interface FileErrorHandler<T extends BaseComponent<HTMLElement, T>> {
 
-    void onRead(Event event, FileUpload fileUpload, File file, DOMError error);
+    void onRead(Event event, T component, File file, DOMError error);
 }

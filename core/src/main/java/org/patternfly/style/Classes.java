@@ -193,6 +193,7 @@ public interface Classes {
     String menu = "menu";
     String menuToggle = "menu-toggle";
     String modalBox = "modal-box";
+    String multipleFileUpload = "multiple-file-upload";
     String nav = "nav";
     String next = "next";
     String noBorder = "no-border";

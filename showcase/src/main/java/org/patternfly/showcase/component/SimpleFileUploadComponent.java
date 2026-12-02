@@ -22,7 +22,7 @@ import org.patternfly.component.upload.FileReadHandler;
 import org.patternfly.component.upload.FileReaderType;
 import org.patternfly.component.upload.FileRejectedHandler;
 import org.patternfly.component.upload.FileRejectionReason;
-import org.patternfly.component.upload.FileUpload;
+import org.patternfly.component.upload.SimpleFileUpload;
 import org.patternfly.showcase.Code;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
@@ -42,7 +42,7 @@ import static org.patternfly.component.help.HelperText.helperText;
 import static org.patternfly.component.help.HelperTextItem.helperTextItem;
 import static org.patternfly.component.icon.Icon.icon;
 import static org.patternfly.component.upload.FileReaderType.text;
-import static org.patternfly.component.upload.FileUpload.fileUpload;
+import static org.patternfly.component.upload.SimpleFileUpload.simpleFileUpload;
 import static org.patternfly.core.ObservableValue.ov;
 import static org.patternfly.icon.IconSets.rhUi.documentFill;
 import static org.patternfly.showcase.ApiDoc.Type.component;
@@ -51,9 +51,9 @@ import static org.patternfly.showcase.ApiDoc.Type.other;
 import static org.patternfly.showcase.Data.components;
 
 @Route(value = "/components/file-upload/simple-file-upload", title = "Simple file upload")
-public class FileUploadComponent extends SnippetPage {
+public class SimpleFileUploadComponent extends SnippetPage {
 
-    public FileUploadComponent() {
+    public SimpleFileUploadComponent() {
         super(components.get("simple-file-upload"));
 
         startExamples();
@@ -61,7 +61,7 @@ public class FileUploadComponent extends SnippetPage {
                 Code.code("sfu-simple-text-file"), () ->
                 // @code-start:sfu-simple-text-file
                 div()
-                        .add(fileUpload("sfu-simple-text-file").type(text))
+                        .add(simpleFileUpload("sfu-simple-text-file").type(text))
                         .element()
                 // @code-end:sfu-simple-text-file
         ));
@@ -70,7 +70,7 @@ public class FileUploadComponent extends SnippetPage {
                 Code.code("sfu-with-helper-text"), () ->
                 // @code-start:sfu-with-helper-text
                 div()
-                        .add(fileUpload("sfu-with-helper-text")
+                        .add(simpleFileUpload("sfu-with-helper-text")
                                 .type(text)
                                 .addHelperText(helperText()
                                         .addItem(helperTextItem("Upload a CSV or TXT file"))))
@@ -82,7 +82,7 @@ public class FileUploadComponent extends SnippetPage {
                 Code.code("sfu-allow-edit"), () ->
                 // @code-start:sfu-allow-edit
                 div()
-                        .add(fileUpload("sfu-allow-edit")
+                        .add(simpleFileUpload("sfu-allow-edit")
                                 .type(text)
                                 .allowEditingUploadedText())
                         .element()
@@ -94,7 +94,7 @@ public class FileUploadComponent extends SnippetPage {
             // @code-start:sfu-restrictions
             HelperTextItem helperTextItem = helperTextItem("Upload a CSV file");
             return div()
-                    .add(fileUpload("sfu-restrictions")
+                    .add(simpleFileUpload("sfu-restrictions")
                             .type(text)
                             .accept(".csv,text/csv")
                             .maxSize(1024)
@@ -106,7 +106,7 @@ public class FileUploadComponent extends SnippetPage {
                                 fu.resetValidation();
                                 helperTextItem.text("Upload a CSV file").status(default_);
                             })
-                            .onClear((e, fu) -> {
+                            .onFileClear((e, fu, file) -> {
                                 fu.resetValidation();
                                 helperTextItem.text("Upload a CSV file").status(default_);
                             })
@@ -119,7 +119,7 @@ public class FileUploadComponent extends SnippetPage {
                 Code.code("sfu-any-format"), () ->
                 // @code-start:sfu-any-format
                 div()
-                        .add(fileUpload("sfu-any-format"))
+                        .add(simpleFileUpload("sfu-any-format"))
                         .element()
                 // @code-end:sfu-any-format
         ));
@@ -144,8 +144,9 @@ public class FileUploadComponent extends SnippetPage {
                     .unitDisplay(narrow));
 
             return div()
-                    .add(fileUpload("sfu-custom-preview")
+                    .add(simpleFileUpload("sfu-custom-preview")
                             .add(preview)
+                            .onFileClear((e, c, f) -> setVisible(preview, false))
                             .onFileChange((e, __, file) -> {
                                 setVisible(preview, true);
                                 fileName.set(file.name);
@@ -155,8 +156,8 @@ public class FileUploadComponent extends SnippetPage {
             // @code-end:sfu-custom-preview
         }));
 
-        startApiDocs(FileUpload.class);
-        addApiDoc(FileUpload.class, component);
+        startApiDocs(SimpleFileUpload.class);
+        addApiDoc(SimpleFileUpload.class, component);
         addApiDoc(FileErrorHandler.class, handler);
         addApiDoc(FileReadHandler.class, handler);
         addApiDoc(FileRejectedHandler.class, handler);

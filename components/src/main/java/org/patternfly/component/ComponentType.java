@@ -69,8 +69,6 @@ public enum ComponentType {
 
     ExpandableSection("exs", "PF6/Component/ExpandableSection"),
 
-    FileUpload("fu", "PF6/Component/FileUpload"),
-
     FilterInputGroup("fig", "PF6/Component/FilterInputGroup"),
 
     FilterInputGroupTypeahead("figt", "PF6/Component/FilterInputGroupTypeahead"),
@@ -104,6 +102,8 @@ public enum ComponentType {
     MenuToggle("mt", "PF6/Component/MenuToggle"),
 
     Modal("mo", "PF6/Component/Modal"),
+
+    MultiFileUpload("mfu", "PF6/Component/MultiFileUpload"),
 
     MultiSelect("ms", "PF6/Component/MultiSelect"),
 
@@ -140,6 +140,8 @@ public enum ComponentType {
     ServiceCard("sc", "PF6/Component/ServiceCard"),
 
     Sidebar("sb", "PF6/Component/Sidebar"),
+
+    SimpleFileUpload("sfu", "PF6/Component/SimpleFileUpload"),
 
     SimpleList("sl", "PF6/Component/SimpleList"),
 

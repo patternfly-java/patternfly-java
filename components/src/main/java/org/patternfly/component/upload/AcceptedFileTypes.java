@@ -27,6 +27,10 @@ class AcceptedFileTypes {
 
     private static final String WILDCARD_SUFFIX = "/*";
 
+    static AcceptedFileTypes empty() {
+        return new AcceptedFileTypes(new ArrayList<>());
+    }
+
     static AcceptedFileTypes parse(String accept) {
         List<String> tokens = new ArrayList<>();
         if (accept != null) {
