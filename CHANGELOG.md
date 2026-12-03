@@ -1234,7 +1234,7 @@ If the browser does not support [CSS anchor positioning](https://caniuse.com/css
 
 ### Changed
 
-- Integrate [Elemento logger](https://github.com/hal/elemento?tab=readme-ov-file#logger)
+- Integrate [Elemento logger](https://github.com/elemento-java/elemento?tab=readme-ov-file#logger)
 
 ### Fixed
 

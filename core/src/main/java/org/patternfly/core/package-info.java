@@ -57,7 +57,7 @@
  *
  * <h2>Integration with Elemento</h2>
  *
- * <p>PatternFly Java builds upon <a href="https://github.com/hal/elemento">Elemento's builder API</a>, providing a fluent,
+ * <p>PatternFly Java builds upon <a href="https://github.com/elemento-java/elemento">Elemento's builder API</a>, providing a fluent,
  * type-safe approach to creating web components. The {@link org.patternfly.core.ComponentContext} interface extends Elemento's
  * {@code TypedBuilder} to provide consistent builder patterns across all PatternFly components.
  *
