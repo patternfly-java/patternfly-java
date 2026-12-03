@@ -39,7 +39,7 @@ body().add(page()
                                         .add(a("https://www.patternfly.org/", "_blank")
                                                 .text("PatternFly"))
                                         .add(" without any JavaScript dependencies based on J2CL and ")
-                                        .add(a("https://github.com/hal/elemento", "_blank")
+                                        .add(a("https://github.com/elemento-java/elemento", "_blank")
                                                 .text("Elemento"))
                                         .add("."))))));
 ```

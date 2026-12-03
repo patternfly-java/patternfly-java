@@ -2,7 +2,7 @@
 
 # PatternFly Java
 
-PatternFly Java is a 100% Java implementation of [PatternFly](https://www.patternfly.org/) without any JavaScript dependencies (except for [charts](https://www.npmjs.com/package/@patternfly-java/charts)). Built on [Elemento](https://github.com/hal/elemento)'s builder API, compatible with both GWT and J2CL.
+PatternFly Java is a 100% Java implementation of [PatternFly](https://www.patternfly.org/) without any JavaScript dependencies (except for [charts](https://www.npmjs.com/package/@patternfly-java/charts)). Built on [Elemento](https://github.com/elemento-java/elemento)'s builder API, compatible with both GWT and J2CL.
 
 ```java
 card().flat().rounded().large()
