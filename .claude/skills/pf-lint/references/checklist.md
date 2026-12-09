@@ -182,3 +182,26 @@ public class Card extends BaseComponent<HTMLDivElement, Card> implements
 | `store-component` | WARN | Component | If sub-components use `lookupComponent()`, the component calls `storeComponent()` in its constructor |
 | `store-sub` | WARN | Sub-component | If other sub-components use `lookupSubComponent("<id>")` for this sub-component, it calls `storeSubComponent()` in its constructor |
 | `store-lookup-timing` | WARN | Sub-component | `lookupComponent()` and `lookupSubComponent()` are only called after DOM attachment (in `attach()` callbacks or event handlers), never in the constructor |
+
+---
+
+## 10. i18n
+
+User-facing texts come from the message bundles (`ComponentMessages`, `FinderMessages`, `CodeEditorMessages`). See the i18n section in `CLAUDE.md` for the full rules. Unlike the other rules, these also apply to **Other** files (enums, helpers) in the package.
+
+| ID | Sev | Applies to | Rule |
+|---|---|---|---|
+| `i18n-hardcoded-text` | ERROR | All | No hardcoded user-facing string literals. Flag literals passed to `aria(Aria.label, ...)`, `aria(Aria.valueText, ...)` and other ARIA text attributes, `ariaLabel(...)`, `text(...)`, `textContent(...)`, `placeholder(...)`, `title(...)`, `screenReader(...)` and `tooltip(...)`, and literal default values of fields that hold such texts. Use a bundle message instead. Not user-facing (don't flag): CSS classes, IDs, attribute names and other technical values, log and exception messages, `SUB_COMPONENT_NAME`, and texts in Javadoc or demo snippets |
+| `i18n-static-resolve` | ERROR | All | No bundle calls (`componentMessages()`, `finderMessages()`, `codeEditorMessages()`) in static field initializers, `static final` fields, static initializer blocks or enum constructor arguments. They run before the catalogs are loaded and would stay English. Resolve the message when it is used, e.g. in a `text()` method of the enum |
+| `i18n-shared-duplicate` | WARN | All | The component doesn't use a component-specific message whose English text duplicates a shared message of `ComponentMessages` (`close`, `loading`, `error`, `copyToClipboard`, `copiedToClipboard`, `showMore`, `showLess`, `details`). Use the shared message instead |
+
+**Example:**
+```java
+// i18n-hardcoded-text
+button().aria(label, "Close");                     // wrong
+button().aria(label, componentMessages().close()); // right
+
+// i18n-static-resolve
+private static final String DEFAULT_TEXT = componentMessages().loading(); // wrong
+private String defaultText() { return componentMessages().loading(); }    // right
+```
