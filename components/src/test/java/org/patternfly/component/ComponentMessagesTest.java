@@ -96,6 +96,15 @@ class ComponentMessagesTest {
         assertEquals("1,234 more", componentMessages().labelGroupMore(1234));
     }
 
+    // ------------------------------------------------------ rich text
+
+    @Test
+    void paginationRange() {
+        assertEquals("<b>1 - 10</b> of <b>1,234</b>", componentMessages().paginationRange(1, 10, 1234).asString());
+        assertEquals("<b>11 - 20</b> of <b>many</b>", componentMessages().paginationRangeUnknown(11, 20).asString());
+        assertEquals("of 124", componentMessages().paginationOfPages(124));
+    }
+
     // ------------------------------------------------------ arguments
 
     @Test
