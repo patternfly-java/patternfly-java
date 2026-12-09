@@ -32,6 +32,7 @@ import elemental2.dom.HTMLDivElement;
 import static elemental2.dom.DomGlobal.navigator;
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.tooltip.Tooltip.tooltip;
 import static org.patternfly.icon.IconSets.rhUi.copy;
@@ -54,7 +55,7 @@ public class CodeBlockAction extends CodeBlockSubComponent<HTMLDivElement, CodeB
     }
 
     public static CodeBlockAction codeBlockCopyToClipboardAction() {
-        return codeBlockCopyToClipboardAction("Copy to clipboard", "Successfully copied to clipboard!");
+        return codeBlockCopyToClipboardAction(componentMessages().copyToClipboard(), componentMessages().copiedToClipboard());
     }
 
     public static CodeBlockAction codeBlockCopyToClipboardAction(String copyText, String copiedText) {

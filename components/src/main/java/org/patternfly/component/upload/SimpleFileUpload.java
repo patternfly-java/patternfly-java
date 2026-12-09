@@ -47,6 +47,7 @@ import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertAfter;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.ValidationStatus.error;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.form.TextArea.textArea;
@@ -87,10 +88,6 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
 
     // ------------------------------------------------------ instance
 
-    private static final String DEFAULT_PLACEHOLDER = "Drag a file here or browse to upload";
-    private static final String DEFAULT_UPLOAD_TEXT = "Upload";
-    private static final String DEFAULT_CLEAR_TEXT = "Clear";
-
     private final TextInput filenameInput;
     private final Button uploadButton;
     private final Button clearButton;
@@ -116,15 +113,16 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         String uploadId = Id.build(id, "upload");
         String clearId = Id.build(id, "clear");
         String detailsId = Id.build(id, "details");
+        String placeholder = componentMessages().simpleFileUploadPlaceholder();
 
         filenameInput = textInput(text, filenameId)
                 .readonly()
-                .placeholder(DEFAULT_PLACEHOLDER)
-                .aria(label, DEFAULT_PLACEHOLDER)
+                .placeholder(placeholder)
+                .aria(label, placeholder)
                 .aria(describedBy, uploadId);
-        uploadButton = button(DEFAULT_UPLOAD_TEXT).control().id(uploadId)
+        uploadButton = button(componentMessages().simpleFileUploadUpload()).control().id(uploadId)
                 .on(click, e -> fileUpload.fileInput.element().click());
-        clearButton = button(DEFAULT_CLEAR_TEXT).control().id(clearId).disabled()
+        clearButton = button(componentMessages().simpleFileUploadClear()).control().id(clearId).disabled()
                 .on(click, this::internalClear);
         detailsContainer = div().css(component(Classes.fileUpload, fileDetails));
         detailsTextArea = textArea(detailsId).onKeyup((e, c, value) -> clearButton.disabled(value.isEmpty()));

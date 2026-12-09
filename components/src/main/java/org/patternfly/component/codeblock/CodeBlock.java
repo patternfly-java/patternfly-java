@@ -35,6 +35,7 @@ import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.pre;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.wrapHtmlContainer;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.codeblock.CodeBlockActions.codeBlockActions;
 import static org.patternfly.component.codeblock.CodeBlockHeader.codeBlockHeader;
 import static org.patternfly.component.expandable.ExpandableSection.expandableSection;
@@ -178,7 +179,7 @@ public class CodeBlock extends BaseComponent<HTMLDivElement, CodeBlock> implemen
                     .addContent(expandableSectionContent().text(moreCode));
             esTrigger = expandableSection(esId)
                     .detached()
-                    .addToggle(expandableSectionToggle("Show more", "Show less"));
+                    .addToggle(expandableSectionToggle(componentMessages().showMore(), componentMessages().showLess()));
 
             removeChildrenFrom(codeElement);
             wrapHtmlContainer(codeElement)

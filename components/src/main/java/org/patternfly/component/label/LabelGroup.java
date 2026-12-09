@@ -59,6 +59,7 @@ import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.Elements.ul;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.label.Label.label;
 import static org.patternfly.core.Aria.hidden;
@@ -126,7 +127,7 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
         this.expanded = false;
         this.numLabels = DEFAULT_NUM_CHIPS;
         this.collapsedText = REMAINING_PLACEHOLDER + " more";
-        this.expandedText = "Show less";
+        this.expandedText = componentMessages().showLess();
 
         add(div().css(component(labelGroup, main))
                 .add(listElement = ul().css(component(labelGroup, list))
@@ -135,7 +136,7 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
         if (category != null) {
             category(category);
         } else {
-            listElement.setAttribute(label, "Label group category");
+            listElement.setAttribute(label, componentMessages().labelGroupCategory());
         }
         storeComponent();
         Attachable.register(this, this);
@@ -217,7 +218,7 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
                         .plain()
                         .icon(IconSets.rhMicrons.close())
                         .id(closeId)
-                        .aria(Aria.label, "Close label group")
+                        .aria(Aria.label, componentMessages().labelGroupClose())
                         .aria(Aria.labelledBy, labelledBy)
                         .on(click, event -> close(event, true))));
         return this;

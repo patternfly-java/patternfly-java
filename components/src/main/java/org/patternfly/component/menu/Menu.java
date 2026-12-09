@@ -30,6 +30,7 @@ import org.patternfly.component.BaseComponent;
 import org.patternfly.component.ComponentType;
 import org.patternfly.component.SelectionMode;
 import org.patternfly.component.textinputgroup.BaseSearchInputGroup;
+import org.patternfly.core.Aria;
 import org.patternfly.handler.MultiSelectHandler;
 import org.patternfly.handler.SelectHandler;
 import org.patternfly.style.Classes;
@@ -62,6 +63,7 @@ import static org.jboss.elemento.Key.ArrowUp;
 import static org.jboss.elemento.Key.Enter;
 import static org.jboss.elemento.Key.Spacebar;
 import static org.patternfly.async.AsyncStatus.pending;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.SelectionMode.click;
 import static org.patternfly.component.SelectionMode.group;
 import static org.patternfly.component.SelectionMode.single;
@@ -513,8 +515,8 @@ public class Menu extends BaseComponent<HTMLDivElement, Menu> implements
     // called by regular menu items
     void toggleFavorite(MenuItem item) {
         if (content != null && item.markAsFavorite != null) {
-            item.markAsFavorite.element().classList.toggle(modifier(favorited));
-            boolean isFavorite = item.markAsFavorite.element().classList.contains(modifier(favorited));
+            boolean isFavorite = !item.markAsFavorite.element().classList.contains(modifier(favorited));
+            updateFavorite(item, isFavorite);
             if (isFavorite) {
                 MenuItem favItem = new MenuItem(this, item);
                 content.addToFavorites(favItem);
@@ -532,9 +534,20 @@ public class Menu extends BaseComponent<HTMLDivElement, Menu> implements
         if (content != null && favoriteItem.sourceItem != null && favoriteItem.sourceItem.markAsFavorite != null) {
             content.removeFromFavorites(favoriteItem);
             MenuItem sourceItem = favoriteItem.sourceItem;
-            sourceItem.markAsFavorite.element().classList.remove(modifier(favorited));
+            updateFavorite(sourceItem, false);
             sourceItem.favoriteItem = null;
         }
+    }
+
+    private void updateFavorite(MenuItem item, boolean favorite) {
+        HTMLElement element = item.markAsFavorite.element();
+        if (favorite) {
+            element.classList.add(modifier(favorited));
+        } else {
+            element.classList.remove(modifier(favorited));
+        }
+        element.setAttribute(Aria.label,
+                favorite ? componentMessages().menuStarred() : componentMessages().menuNotStarred());
     }
 
     void fireSingleSelection(MenuItem item, boolean selected) {

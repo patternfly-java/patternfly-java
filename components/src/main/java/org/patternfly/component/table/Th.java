@@ -24,6 +24,7 @@ import org.patternfly.component.tooltip.TooltipToggle;
 import elemental2.dom.MutationRecord;
 
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.form.Checkbox.checkbox;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.core.Attributes.role;
@@ -98,11 +99,11 @@ public class Th extends Cell<Th> implements Attachable {
     private Th addCheckbox() {
         String id = Id.unique(ComponentType.Table.id, SUB_COMPONENT_ID, "checkbox");
         css(component(table, check));
-        aria(label, "Row selector");
+        aria(label, componentMessages().tableRowSelector());
         add(checkbox(id, id)
                 .standalone()
                 .applyTo(input -> {
-                    input.aria(label, "Select all rows");
+                    input.aria(label, componentMessages().tableSelectAllRows());
                     input.data(CHECKBOX_DATA_MARKER);
                 })
                 .onChange((e, c, value) -> {

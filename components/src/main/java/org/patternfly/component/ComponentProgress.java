@@ -23,6 +23,7 @@ import org.patternfly.component.spinner.Spinner;
 
 import elemental2.dom.Element;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.style.Classes.inProgress;
 import static org.patternfly.style.Classes.modifier;
 
@@ -52,7 +53,7 @@ public interface ComponentProgress<E extends Element, B extends TypedBuilder<E, 
     }
 
     default B progress(boolean inProgress) {
-        return progress(inProgress, "Loading..." /* TODO i18n */, null);
+        return progress(inProgress, componentMessages().loading(), null);
     }
 
     default B progress(boolean inProgress, String label) {
@@ -60,7 +61,7 @@ public interface ComponentProgress<E extends Element, B extends TypedBuilder<E, 
     }
 
     default B progress(boolean inProgress, Consumer<Spinner> spinnerConsumer) {
-        return progress(inProgress, "Loading..." /* TODO i18n */, spinnerConsumer);
+        return progress(inProgress, componentMessages().loading(), spinnerConsumer);
     }
 
     B progress(boolean inProgress, String label, Consumer<Spinner> spinnerConsumer);

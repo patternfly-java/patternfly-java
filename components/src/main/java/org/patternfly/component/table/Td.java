@@ -23,6 +23,7 @@ import org.patternfly.core.Aria;
 import org.patternfly.core.Dataset;
 
 import static org.jboss.elemento.Elements.div;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.form.Checkbox.checkbox;
 import static org.patternfly.core.Aria.label;
@@ -109,11 +110,11 @@ public class Td extends Cell<Td> {
     private Td addCheckbox() {
         String id = Id.unique(ComponentType.Table.id, SUB_COMPONENT_ID, "checkbox");
         css(component(table, check));
-        aria(label, "Check row");
+        aria(label, componentMessages().tableCheckRow());
         add(checkbox(id, id)
                 .standalone()
                 .applyTo(input -> {
-                    input.aria(label, "Select row");
+                    input.aria(label, componentMessages().tableSelectRow());
                     input.data(CHECKBOX_DATA_MARKER);
                 })
                 .onChange((e, c, value) -> {
@@ -132,7 +133,7 @@ public class Td extends Cell<Td> {
         button.plain()
                 .id(id)
                 .aria(Aria.expanded, false)
-                .aria(Aria.label, "Details")
+                .aria(Aria.label, componentMessages().details())
                 .icon(div().css(component(table, toggle, icon))
                         .add(caretDown())
                         .element())

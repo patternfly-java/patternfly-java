@@ -36,6 +36,7 @@ import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.nav;
 import static org.jboss.elemento.Elements.ol;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.modifier;
@@ -60,7 +61,7 @@ public class WizardNav extends WizardSubComponent<HTMLElement, WizardNav> implem
 
     WizardNav() {
         super(SUB_COMPONENT_ID, SUB_COMPONENT_NAME, nav().css(component(wizard, nav))
-                .aria(label, "Wizard steps")
+                .aria(label, componentMessages().wizardSteps())
                 .element());
         this.items = new LinkedHashMap<>();
         this.aur = new AurHandler<>(this);

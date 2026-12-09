@@ -57,6 +57,7 @@ import static org.jboss.elemento.Elements.isAttached;
 import static org.jboss.elemento.Elements.nav;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.ul;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.divider.Divider.divider;
 import static org.patternfly.component.divider.DividerType.li;
 import static org.patternfly.component.navigation.NavigationType.Horizontal.primary;
@@ -127,9 +128,9 @@ public class Navigation extends BaseComponent<HTMLElement, Navigation> implement
         this.aur = new AurHandler<>(this);
 
         if (type == secondary) {
-            aria(label, "Local");
+            aria(label, componentMessages().navigationLocal());
         } else {
-            aria(label, "Global");
+            aria(label, componentMessages().navigationGlobal());
         }
 
         if (type instanceof Horizontal) {
