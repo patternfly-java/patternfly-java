@@ -41,6 +41,7 @@ import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.progress.MeasureLocation.inside;
 import static org.patternfly.component.progress.MeasureLocation.outside;
 import static org.patternfly.component.progress.MeasureLocation.top;
@@ -112,7 +113,7 @@ public class Progress extends BaseComponent<HTMLElement, Progress> implements Ha
     Progress() {
         super(ComponentType.Progress, div().css(component(progress), modifier(singleline)).element());
         this.value = ov(0).subscribe(this::onValueChanged);
-        this.label = (min, max, step, value) -> value + "%";
+        this.label = (min, max, step, value) -> componentMessages().progressPercentage(percentage(value, min, max) / 100);
         this.changeHandler = new ArrayList<>();
 
         // these elements are mandatory
