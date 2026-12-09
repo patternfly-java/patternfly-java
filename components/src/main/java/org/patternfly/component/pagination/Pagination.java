@@ -175,7 +175,7 @@ public class Pagination extends BaseComponent<HTMLElement, Pagination> implement
                             }
                         })
                         .addContent(menuContent().addList(menuList().addItems(asList(PageSize.values()), pageSize ->
-                                menuItem(pageSize.identifier, pageSize.text)
+                                menuItem(pageSize.identifier, pageSize.text())
                                         .store(PAGE_SIZE_KEY, pageSize)
                                         .run(mi -> {
                                             if (pageSize.value == pageInfo.pageSize()) {
