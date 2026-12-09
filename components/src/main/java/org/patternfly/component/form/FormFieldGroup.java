@@ -34,6 +34,7 @@ import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.expanded;
 import static org.patternfly.core.Aria.label;
@@ -140,7 +141,7 @@ public class FormFieldGroup extends FormSubComponent<HTMLElement, FormFieldGroup
                                     .id(toggleId)
                                     .on(click, e -> toggle())
                                     .aria(expanded, false)
-                                    .aria(label, "Details")
+                                    .aria(label, componentMessages().details())
                                     .aria(labelledBy, titleId + " " + toggleId)
                                     .add(span().css(component(form, fieldGroup, toggle, icon))
                                             .add(caretDown()))))

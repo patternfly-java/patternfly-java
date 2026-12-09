@@ -32,6 +32,7 @@ import elemental2.dom.HTMLElement;
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.h;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Validation.verifyEnum;
 import static org.patternfly.core.Validation.verifyRange;
 import static org.patternfly.style.Classes.component;
@@ -144,7 +145,7 @@ public class EmptyState extends BaseComponent<HTMLElement, EmptyState> implement
     }
 
     public EmptyState spinner() {
-        return spinner("Loading");
+        return spinner(componentMessages().loading());
     }
 
     public EmptyState spinner(String label) {

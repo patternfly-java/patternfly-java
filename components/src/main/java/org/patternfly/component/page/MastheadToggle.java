@@ -23,6 +23,7 @@ import elemental2.dom.HTMLDivElement;
 
 import static java.lang.Boolean.parseBoolean;
 import static org.jboss.elemento.Elements.div;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.page.Page.page;
 import static org.patternfly.core.Aria.expanded;
@@ -57,7 +58,7 @@ public class MastheadToggle extends MastheadSubComponent<HTMLDivElement, Masthea
         super(SUB_COMPONENT_ID, SUB_COMPONENT_NAME, div().css(component(masthead, toggle)).element());
         add(toggleButton = button()
                 .hamburger()
-                .aria(label, "Global Navigation")
+                .aria(label, componentMessages().mastheadToggle())
                 .aria(expanded, true)); // expanded by default
     }
 

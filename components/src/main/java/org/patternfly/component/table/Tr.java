@@ -71,6 +71,7 @@ import static org.patternfly.async.AsyncStatus.pending;
 import static org.patternfly.async.AsyncStatus.rejected;
 import static org.patternfly.async.AsyncStatus.resolved;
 import static org.patternfly.async.AsyncStatus.static_;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.spinner.Spinner.spinner;
 import static org.patternfly.component.table.TitleCell.titleCell;
 import static org.patternfly.core.Attributes.role;
@@ -120,8 +121,8 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
             .aria(Aria.setsize, 1)
             .aria(Aria.posinset, 1)
             .addTitleCell(titleCell().colSpan(colspan)
-                    .icon(spinner(md, "Loading").element())
-                    .text("Loading"));
+                    .icon(spinner(md, componentMessages().loading()).element())
+                    .text(componentMessages().loading()));
     private static final BiFunction<Integer, Integer, Tr> error = (colspan, level) -> tr(
             Id.unique(ComponentType.TreeView.id, SUB_COMPONENT_ID, "error"))
             .aria(Aria.level, level)
@@ -129,7 +130,7 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
             .aria(Aria.posinset, 1)
             .addTitleCell(titleCell().colSpan(colspan)
                     .icon(errorFill())
-                    .text("Error"));
+                    .text(componentMessages().error()));
 
     Tbody tbody;
     private final String identifier;
@@ -514,7 +515,7 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
             classList().toggle(modifier(Classes.selected), selected);
         }
         if (selected) {
-            aria(Aria.label, "Row selected");
+            aria(Aria.label, componentMessages().tableRowSelected());
         } else {
             element().removeAttribute(Aria.label);
         }

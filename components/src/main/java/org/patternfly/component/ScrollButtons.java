@@ -33,6 +33,7 @@ import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.resize;
 import static org.jboss.elemento.EventType.scroll;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.core.LanguageDirection.languageDirection;
@@ -80,13 +81,13 @@ public class ScrollButtons {
                 .add(scrollBack = button().icon(caretLeft())
                         .plain()
                         .disabled()
-                        .aria(label, "Scroll back")) // TODO i18n
+                        .aria(label, componentMessages().scrollButtonsBack()))
                 .element();
         scrollForwardContainer = div().css(css)
                 .add(scrollForward = button().icon(caretRight())
                         .plain()
                         .disabled()
-                        .aria(label, "Scroll forward")) // TODO i18n
+                        .aria(label, componentMessages().scrollButtonsForward()))
                 .element();
         setVisible(scrollBackContainer, false);
         setVisible(scrollForwardContainer, false);

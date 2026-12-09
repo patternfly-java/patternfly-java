@@ -49,6 +49,7 @@ import static org.jboss.elemento.EventType.change;
 import static org.jboss.elemento.EventType.keydown;
 import static org.jboss.elemento.Key.ArrowDown;
 import static org.jboss.elemento.Key.ArrowUp;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.numberInput;
 import static org.patternfly.style.Classes.unit;
@@ -96,8 +97,8 @@ public class NumberInput extends BaseComponent<HTMLDivElement, NumberInput> impl
     private double min = Double.NEGATIVE_INFINITY;
     private double max = Double.POSITIVE_INFINITY;
     private boolean disabled;
-    private String minusButtonAriaLabel = "Minus";
-    private String plusButtonAriaLabel = "Plus";
+    private String minusButtonAriaLabel = componentMessages().numberInputMinus();
+    private String plusButtonAriaLabel = componentMessages().numberInputPlus();
     private HTMLElement unitElement;
 
     private UnaryOperator<Double> plusOperation;
