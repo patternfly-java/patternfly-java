@@ -108,7 +108,7 @@ public class ThemeSelector extends BaseComponent<HTMLElement, ThemeSelector> imp
         // Theme toggle group
         ToggleGroup themeToggleGroup = toggleGroup(single)
                 .addItems(asList(Theme.values()), theme ->
-                        toggleGroupItem(theme.identifier(), theme.text)
+                        toggleGroupItem(theme.identifier(), theme.text())
                                 .store(THEME_KEY, theme))
                 .onSingleSelect((e, item, selected) -> {
                     Theme theme = item.get(THEME_KEY);
@@ -121,7 +121,7 @@ public class ThemeSelector extends BaseComponent<HTMLElement, ThemeSelector> imp
         // Color scheme toggle group
         ToggleGroup colorToggleGroup = toggleGroup(single)
                 .addItems(asList(Color.values()), color ->
-                        toggleGroupItem(color.identifier(), color.text)
+                        toggleGroupItem(color.identifier(), color.text())
                                 .store(COLOR_KEY, color))
                 .onSingleSelect((e, item, selected) -> {
                     Color color = item.get(COLOR_KEY);
@@ -134,7 +134,7 @@ public class ThemeSelector extends BaseComponent<HTMLElement, ThemeSelector> imp
         // Contrast mode toggle group
         ToggleGroup contrastToggleGroup = toggleGroup(single)
                 .addItems(asList(Contrast.values()), contrast ->
-                        toggleGroupItem(contrast.identifier(), contrast.text)
+                        toggleGroupItem(contrast.identifier(), contrast.text())
                                 .store(CONTRAST_KEY, contrast))
                 .onSingleSelect((e, item, selected) -> {
                     Contrast contrast = item.get(CONTRAST_KEY);

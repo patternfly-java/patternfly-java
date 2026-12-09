@@ -35,6 +35,7 @@ import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.ValidationStatus.default_;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.dynamic;
@@ -201,6 +202,6 @@ public class HelperTextItem extends HelperTextSubComponent<HTMLElement, HelperTe
     }
 
     private void defaultScreenReaderText() {
-        failSafeScreenReaderElement().textContent = ": " + status.name() + " status;";
+        failSafeScreenReaderElement().textContent = componentMessages().helperTextStatus(status);
     }
 }

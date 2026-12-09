@@ -17,6 +17,7 @@ package org.patternfly.component.menu;
 
 import org.jboss.elemento.Id;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.menu.MenuItem.menuItem;
 
 /**
@@ -45,7 +46,7 @@ public interface NoResults {
      * input text.
      */
     static NoResults noResults() {
-        return (menuList, text) -> menuItem(Id.unique("no-results"), "No results found for \"" + text + "\"")
+        return (menuList, text) -> menuItem(Id.unique("no-results"), componentMessages().menuNoResults(text))
                 .disabled();
     }
 }

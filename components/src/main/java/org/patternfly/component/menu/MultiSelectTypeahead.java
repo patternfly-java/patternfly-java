@@ -32,6 +32,7 @@ import org.patternfly.component.typeahead.TypeaheadController;
 import elemental2.dom.Element;
 import elemental2.promise.Promise;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.menu.MenuTypeaheadSupport.shouldExpandOnKeyup;
 import static org.patternfly.component.menu.MenuTypeaheadSupport.typeaheadDefaults;
 import static org.patternfly.component.menu.MenuTypeaheadSupport.utilitiesClick;
@@ -139,7 +140,7 @@ public class MultiSelectTypeahead extends MultiMenuToggleMenu<MultiSelectTypeahe
     // ------------------------------------------------------ builder
 
     public MultiSelectTypeahead allowNewItems(Function<String, Promise<MenuItem>> createItem) {
-        return allowNewItems(value -> "Create new item \"" + value + "\"", createItem);
+        return allowNewItems(value -> componentMessages().menuCreateItem(value), createItem);
     }
 
     public MultiSelectTypeahead allowNewItems(Function<String, String> prompt,

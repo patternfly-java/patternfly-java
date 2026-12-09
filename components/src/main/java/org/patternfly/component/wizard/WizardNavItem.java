@@ -39,6 +39,7 @@ import static org.jboss.elemento.Elements.li;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Aria.current;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.item;
@@ -172,10 +173,10 @@ public class WizardNavItem extends WizardSubComponent<HTMLElement, WizardNavItem
                 icon(status.icon());
             }
             if (screenReaderElement != null) {
-                screenReaderElement.textContent = status.status.value();
+                screenReaderElement.textContent = componentMessages().wizardNavItemStatus(status);
             } else {
                 insertFirst(button.element(), screenReaderElement = span().css(screenReader)
-                        .text(status.status.value())
+                        .text(componentMessages().wizardNavItemStatus(status))
                         .element());
             }
         }
