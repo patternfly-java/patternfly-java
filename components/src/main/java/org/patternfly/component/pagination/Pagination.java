@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+import org.gwtproject.safehtml.shared.SafeHtml;
 import org.jboss.elemento.Id;
 import org.patternfly.component.BaseComponent;
 import org.patternfly.component.ComponentType;
@@ -39,10 +40,9 @@ import elemental2.dom.Event;
 import elemental2.dom.HTMLElement;
 
 import static java.util.Arrays.asList;
-import static org.jboss.elemento.Elements.b;
 import static org.jboss.elemento.Elements.div;
+import static org.jboss.elemento.Elements.innerHtml;
 import static org.jboss.elemento.Elements.nav;
-import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.Elements.span;
 import static org.patternfly.component.ComponentMessages.componentMessages;
@@ -364,14 +364,11 @@ public class Pagination extends BaseComponent<HTMLElement, Pagination> implement
     }
 
     private void internalUpdate() {
-        HTMLElement[] elements = new HTMLElement[]{rangeInfoElement, pageSizeMenuToggle.textElement()};
-        for (HTMLElement element : elements) {
-            removeChildrenFrom(element);
-            element.appendChild(b(pageInfo.from() + " - " + pageInfo.to()).element());
-            element.appendChild(element.ownerDocument.createTextNode(" of "));
-            String total = pageInfo.isIndeterminate() ? "many" : String.valueOf(pageInfo.total());
-            element.appendChild(b(total).element());
-        }
+        SafeHtml range = pageInfo.isIndeterminate()
+                ? componentMessages().paginationRangeUnknown(pageInfo.from(), pageInfo.to())
+                : componentMessages().paginationRange(pageInfo.from(), pageInfo.to(), pageInfo.total());
+        innerHtml(rangeInfoElement, range);
+        innerHtml(pageSizeMenuToggle.textElement(), range);
 
         if (!disabled) {
             boolean justOneKnownPage = !pageInfo.isIndeterminate() && pageInfo.pages() < 2;
@@ -391,7 +388,7 @@ public class Pagination extends BaseComponent<HTMLElement, Pagination> implement
 
         setVisible(pagesElement, !pageInfo.isIndeterminate());
         if (!pageInfo.isIndeterminate()) {
-            pagesElement.textContent = "of " + pageInfo.pages();
+            pagesElement.textContent = componentMessages().paginationOfPages(pageInfo.pages());
         }
     }
 }
