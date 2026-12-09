@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - Add typed message bundles for user-facing texts based on Elemento i18n: `ComponentMessages`, `FinderMessages` and `CodeEditorMessages` (namespace `pfj`). PatternFly Java ships English only; applications can translate the `pfj.*` keys in their own message catalogs ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
-- Add an internationalization page to the website and i18n rules to `CLAUDE.md` and `/pf-lint` ([#594](https://github.com/patternfly-java/patternfly-java/issues/594))
+- Add an internationalization page to the website ([#594](https://github.com/patternfly-java/patternfly-java/issues/594))
 
 ### Changed
 
