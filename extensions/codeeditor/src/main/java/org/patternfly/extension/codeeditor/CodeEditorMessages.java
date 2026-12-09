@@ -21,9 +21,9 @@ import org.jboss.elemento.i18n.MessageBundle;
 /**
  * The user-facing texts of the code editor extension.
  * <p>
- * The English texts are compiled in. Applications translate them using the keys {@code pfj.CodeEditorMessages.<method>} in their
- * message catalogs. Messages must be resolved when they are used, never in static fields or enum constructors: those
- * run before the catalogs are loaded and would stay English.
+ * The English texts are compiled in. Applications translate them using the keys {@code pfj.CodeEditorMessages.<method>}
+ * in their message catalogs. Messages must be resolved when they are used, never in static fields or enum constructors:
+ * those run before the catalogs are loaded and would stay English.
  */
 @MessageBundle(namespace = "pfj")
 public interface CodeEditorMessages {

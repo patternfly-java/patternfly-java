@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Breaking:** Replace the public field `PageSize.text` with the method `PageSize.text()`, which returns a localized text ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
 - The default label of a progress bar shows the percentage between `min()` and `max()`, like PatternFly React, instead of the raw value followed by "%" ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
 - Format timestamps with the default locale of Elemento intl (set by `I18n.load()`) if no locale is set explicitly, and localize the UTC suffixes ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
+- Move the user-facing texts of the finder and code editor extensions to `FinderMessages` and the shared messages of `ComponentMessages`; the aria-label of the finder is now "Finder" ([#593](https://github.com/patternfly-java/patternfly-java/issues/593))
 - Capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert" instead of "danger alert") ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
 
 ### Fixed
