@@ -23,6 +23,7 @@ import elemental2.dom.HTMLElement;
 
 import static org.jboss.elemento.EventType.click;
 import static org.patternfly.component.button.Button.button;
+import static org.patternfly.extension.codeeditor.CodeEditorMessages.codeEditorMessages;
 import static org.patternfly.icon.IconSets.patternfly.help;
 
 /** A link button in the {@link CodeEditor} header, such as "View shortcuts". */
@@ -38,8 +39,8 @@ public class CodeEditorLink extends CodeEditorSubComponent<HTMLElement, CodeEdit
     }
 
     public static CodeEditorLink codeEditorViewShortcutsLink() {
-        return new CodeEditorLink(button().link().iconAndText(help(), "View shortcuts"))
-                .ariaLabel("View shortcuts");
+        String text = codeEditorMessages().codeEditorViewShortcuts();
+        return new CodeEditorLink(button().link().iconAndText(help(), text)).ariaLabel(text);
     }
 
     // ------------------------------------------------------ instance

@@ -65,6 +65,7 @@ import static org.patternfly.extension.finder.FinderColumnHeader.finderColumnHea
 import static org.patternfly.extension.finder.FinderColumnSearch.finderColumnSearch;
 import static org.patternfly.extension.finder.FinderItem.errorItem;
 import static org.patternfly.extension.finder.FinderItem.loadingItem;
+import static org.patternfly.extension.finder.FinderMessages.finderMessages;
 import static org.patternfly.icon.IconSets.rhUi.search;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.filtered;
@@ -183,7 +184,7 @@ public class FinderColumn extends FinderSubComponent<HTMLElement, FinderColumn> 
      * @return the current {@code FinderColumn} instance with the default search functionality added
      */
     public FinderColumn defaultSearch() {
-        return defaultSearch("Filter by name");
+        return defaultSearch(finderMessages().finderFilterByName());
     }
 
     /**
