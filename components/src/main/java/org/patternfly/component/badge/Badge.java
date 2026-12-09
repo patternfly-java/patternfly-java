@@ -31,6 +31,7 @@ import elemental2.dom.Event;
 import elemental2.dom.HTMLElement;
 
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.handler.ChangeHandler.fireIfChanged;
 import static org.patternfly.style.Classes.badge;
 import static org.patternfly.style.Classes.component;
@@ -123,8 +124,8 @@ public class Badge extends BaseComponent<HTMLElement, Badge> implements
     }
 
     /**
-     * Use a function to render the text if {@link #count()} &gt; {@link #limit(int)}. If not set {@code count + "+"} is used
-     * implicitly.
+     * Use a function to render the text if {@link #count()} &gt; {@link #limit(int)}. If not set, a localized text like
+     * {@code "99+"} (the limit followed by a plus sign) is used.
      */
     public Badge maxDisplay(Function<Integer, String> maxDisplay) {
         this.maxDisplay = maxDisplay;
@@ -195,7 +196,7 @@ public class Badge extends BaseComponent<HTMLElement, Badge> implements
             if (maxDisplay != null) {
                 valueElement.textContent = maxDisplay.apply(value);
             } else {
-                valueElement.textContent = limit + "+";
+                valueElement.textContent = componentMessages().badgeMax(limit);
             }
         } else {
             if (display != null) {

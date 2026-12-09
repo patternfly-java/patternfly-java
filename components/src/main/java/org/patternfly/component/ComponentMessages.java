@@ -131,6 +131,14 @@ public interface ComponentMessages {
     @Message("Back to top")
     String backToTop();
 
+    /**
+     * The visible text of a badge whose count exceeds its limit, e.g. "99+".
+     *
+     * @param limit the limit of the badge
+     */
+    @Message("{limit, number}+")
+    String badgeMax(int limit);
+
     /** The aria-label of the close button in a drawer panel. */
     @Message("Close drawer panel")
     String drawerClose();
@@ -303,6 +311,14 @@ public interface ComponentMessages {
     @Message("of {pages, number}")
     String paginationOfPages(int pages);
 
+    /**
+     * The text of a page size option in the page size menu of a pagination, e.g. "10 per page".
+     *
+     * @param size the number of items per page
+     */
+    @Message("{size, number} per page")
+    String paginationPageSize(int size);
+
     /** The aria-label of the pagination button that goes to the previous page. */
     @Message("Go to previous page")
     String paginationPreviousPage();
@@ -327,6 +343,14 @@ public interface ComponentMessages {
      */
     @Message("<b>{from, number} - {to, number}</b> of <b>many</b>")
     SafeHtml paginationRangeUnknown(int from, int to);
+
+    /**
+     * The default label of a progress bar, e.g. "33%".
+     *
+     * @param ratio the progress as a ratio between 0 and 1
+     */
+    @Message("{ratio, number, percent}")
+    String progressPercentage(double ratio);
 
     /** The aria-label of the button that scrolls overflowing tabs or navigation items back. */
     @Message("Scroll back")
@@ -451,6 +475,14 @@ public interface ComponentMessages {
     /** The text of the Project Felt theme in the theme selector. */
     @Message("Project Felt")
     String themeSelectorThemeFelt();
+
+    /** The suffix of a timestamp displayed in UTC with the full time format. */
+    @Message("Coordinated Universal Time")
+    String timestampCoordinatedUniversalTime();
+
+    /** The suffix of a timestamp displayed in UTC. */
+    @Message("UTC")
+    String timestampUtc();
 
     /** The aria-label of the toolbar toggle that shows the filters on small screens. */
     @Message("Show filters")

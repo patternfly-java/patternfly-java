@@ -15,21 +15,26 @@
  */
 package org.patternfly.component.pagination;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
+
 public enum PageSize {
 
-    _10("10-per-page", 10, "10 per page"),
-    _20("20-per-page", 20, "20 per page"),
-    _50("50-per-page", 50, "50 per page"),
-    _100("100-per-page", 100, "100 per page"),
+    _10("10-per-page", 10),
+    _20("20-per-page", 20),
+    _50("50-per-page", 50),
+    _100("100-per-page", 100),
     ;
 
     public final String identifier;
     public final int value;
-    public final String text;
 
-    PageSize(String identifier, int value, String text) {
+    PageSize(String identifier, int value) {
         this.identifier = identifier;
         this.value = value;
-        this.text = text;
+    }
+
+    /** Returns the localized text of this page size, e.g. "10 per page". */
+    public String text() {
+        return componentMessages().paginationPageSize(value);
     }
 }
