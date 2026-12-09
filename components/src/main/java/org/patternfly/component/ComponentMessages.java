@@ -15,6 +15,7 @@
  */
 package org.patternfly.component;
 
+import org.gwtproject.safehtml.shared.SafeHtml;
 import org.jboss.elemento.i18n.Message;
 import org.jboss.elemento.i18n.MessageBundle;
 
@@ -294,9 +295,38 @@ public interface ComponentMessages {
     @Message("Go to next page")
     String paginationNextPage();
 
+    /**
+     * The visible text after the page input of a pagination, e.g. "of 10".
+     *
+     * @param pages the number of pages
+     */
+    @Message("of {pages, number}")
+    String paginationOfPages(int pages);
+
     /** The aria-label of the pagination button that goes to the previous page. */
     @Message("Go to previous page")
     String paginationPreviousPage();
+
+    /**
+     * The visible range of items in a pagination and its page size toggle, e.g. "<b>1 - 10</b> of <b>42</b>". Rich text:
+     * keep the bold tags around the numbers.
+     *
+     * @param from  the first item on the current page
+     * @param to    the last item on the current page
+     * @param total the total number of items
+     */
+    @Message("<b>{from, number} - {to, number}</b> of <b>{total, number}</b>")
+    SafeHtml paginationRange(int from, int to, int total);
+
+    /**
+     * The visible range of items in a pagination and its page size toggle if the total number of items is unknown, e.g.
+     * "<b>1 - 10</b> of <b>many</b>". Rich text: keep the bold tags.
+     *
+     * @param from the first item on the current page
+     * @param to   the last item on the current page
+     */
+    @Message("<b>{from, number} - {to, number}</b> of <b>many</b>")
+    SafeHtml paginationRangeUnknown(int from, int to);
 
     /** The aria-label of the button that scrolls overflowing tabs or navigation items back. */
     @Message("Scroll back")

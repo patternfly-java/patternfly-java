@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Upgrade Elemento from 2.7.1 to 2.8.1
 - Move the plain user-facing texts of the components (aria-labels, visible defaults, screen-reader texts and placeholders) to `ComponentMessages`, including shared messages for generic texts like "Close", "Loading...", "Error" and "Copy to clipboard" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Move composed texts to whole-sentence messages in `ComponentMessages`: alert, notification drawer, helper text and wizard step statuses use ICU `select` on the severity or status, the label group overflow text uses an ICU plural, and the theme selector options are localized ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
+- Render the pagination range ("1 - 20 of 536") from rich-text messages, so translations can change the word order; numbers are formatted for the current locale ([#591](https://github.com/patternfly-java/patternfly-java/issues/591))
 - Capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert" instead of "danger alert") ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
 
 ### Fixed
