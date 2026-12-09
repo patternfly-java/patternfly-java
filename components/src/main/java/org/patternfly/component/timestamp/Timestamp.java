@@ -19,6 +19,7 @@ import java.util.Date;
 
 import org.jboss.elemento.ElementTextDelegate;
 import org.jboss.elemento.HTMLContainerBuilder;
+import org.jboss.elemento.intl.DefaultLocale;
 import org.jboss.elemento.logger.Logger;
 import org.patternfly.component.BaseComponent;
 import org.patternfly.component.ComponentType;
@@ -26,9 +27,11 @@ import org.patternfly.component.ComponentType;
 import elemental2.core.JsDate;
 import elemental2.dom.Element;
 import elemental2.dom.HTMLElement;
+import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.Elements.time;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.timestamp.TimestampFormat.full;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.text;
@@ -46,8 +49,6 @@ public class Timestamp extends BaseComponent<HTMLElement, Timestamp>
 
     private static final Logger logger = Logger.getLogger(Timestamp.class.getName());
     private static final String DATETIME_ATTR = "datetime";
-    private static final String COORDINATED_UNIVERSAL_TIME = "Coordinated Universal Time";
-    private static final String UTC = "UTC";
 
     // ------------------------------------------------------ factory
 
@@ -220,7 +221,7 @@ public class Timestamp extends BaseComponent<HTMLElement, Timestamp>
         if (shouldDisplayUTC) {
             return formatAsUTC(jsDate, customFormat);
         }
-        return jsDate.toLocaleString(locale, customFormat);
+        return jsDate.toLocaleString(effectiveLocale(), customFormat);
     }
 
     /**
@@ -239,12 +240,12 @@ public class Timestamp extends BaseComponent<HTMLElement, Timestamp>
         if (shouldDisplayUTC) {
             return formatAsUTC(jsDate, formatOptions);
         }
-        return jsDate.toLocaleString(locale, formatOptions);
+        return jsDate.toLocaleString(effectiveLocale(), formatOptions);
     }
 
     private String formatAsUTC(JsDate jsDate, FormatOptions formatOptions) {
         JsDate utcDate = convertToUtcDate(jsDate);
-        String utcDateString = utcDate.toLocaleString(locale, formatOptions);
+        String utcDateString = utcDate.toLocaleString(effectiveLocale(), formatOptions);
         return appendSuffix(utcDateString);
     }
 
@@ -255,6 +256,18 @@ public class Timestamp extends BaseComponent<HTMLElement, Timestamp>
     }
 
     /**
+     * The explicit locale, else the default locale of elemento-intl (set by elemento-i18n), else {@code undefined}, which makes
+     * {@code toLocaleString()} use the browser's locale. Must not be {@code null}: {@code Intl} throws a {@code TypeError} for
+     * {@code null} locales.
+     */
+    private String effectiveLocale() {
+        if (locale != null) {
+            return locale;
+        }
+        return DefaultLocale.get().orElseGet(() -> Js.uncheckedCast(Js.undefined()));
+    }
+
+    /**
      * Determines the UTC suffix to use for display. Returns the displaySuffix if set, otherwise uses the default based on
      * timeFormat.
      */
@@ -262,7 +275,9 @@ public class Timestamp extends BaseComponent<HTMLElement, Timestamp>
         if (displaySuffix != null && !displaySuffix.isEmpty()) {
             return displaySuffix;
         }
-        return full.equals(timeFormat) ? COORDINATED_UNIVERSAL_TIME : UTC;
+        return full.equals(timeFormat)
+                ? componentMessages().timestampCoordinatedUniversalTime()
+                : componentMessages().timestampUtc();
     }
 
     private String appendSuffix(String dateAsString) {

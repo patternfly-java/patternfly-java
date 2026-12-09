@@ -20,6 +20,7 @@ import java.util.EnumSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.patternfly.component.pagination.PageSize;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -94,6 +95,24 @@ class ComponentMessagesTest {
         assertEquals("1 more", componentMessages().labelGroupMore(1));
         assertEquals("2 more", componentMessages().labelGroupMore(2));
         assertEquals("1,234 more", componentMessages().labelGroupMore(1234));
+    }
+
+    // ------------------------------------------------------ numbers
+
+    @Test
+    void numbers() {
+        assertEquals("99+", componentMessages().badgeMax(99));
+        assertEquals("1,000+", componentMessages().badgeMax(1000));
+        assertEquals("1,000 per page", componentMessages().paginationPageSize(1000));
+        assertEquals("0%", componentMessages().progressPercentage(0));
+        assertEquals("33%", componentMessages().progressPercentage(0.33));
+        assertEquals("100%", componentMessages().progressPercentage(1));
+    }
+
+    @ParameterizedTest
+    @EnumSource(PageSize.class)
+    void pageSizeText(PageSize pageSize) {
+        assertEquals(pageSize.value + " per page", pageSize.text());
     }
 
     // ------------------------------------------------------ rich text
