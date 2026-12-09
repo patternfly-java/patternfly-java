@@ -15,18 +15,20 @@
  */
 package org.patternfly.componentgroup.theme;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
+
 /** Defines the contrast level options (system, default, high contrast, glass) for the {@link ThemeSelector}. */
 enum Contrast implements SystemValue {
 
-    SYSTEM("contrast-system", "System") {
+    SYSTEM("contrast-system") {
         @Override
         public boolean systemValue() {
             return true;
         }
     },
-    DEFAULT("contrast-default", "Default"),
-    HIGH_CONTRAST("contrast-high", "High contrast"),
-    GLASS("contrast-glass", "Glass");
+    DEFAULT("contrast-default"),
+    HIGH_CONTRAST("contrast-high"),
+    GLASS("contrast-glass");
 
     static Contrast fromIdentifier(String identifier) {
         if (SYSTEM.identifier.equals(identifier)) {
@@ -41,14 +43,21 @@ enum Contrast implements SystemValue {
     }
 
     final String identifier;
-    final String text;
 
-    Contrast(String identifier, String text) {
+    Contrast(String identifier) {
         this.identifier = identifier;
-        this.text = text;
     }
 
     String identifier() {
         return identifier;
+    }
+
+    String text() {
+        return switch (this) {
+            case SYSTEM -> componentMessages().themeSelectorContrastSystem();
+            case DEFAULT -> componentMessages().themeSelectorContrastDefault();
+            case HIGH_CONTRAST -> componentMessages().themeSelectorContrastHigh();
+            case GLASS -> componentMessages().themeSelectorContrastGlass();
+        };
     }
 }

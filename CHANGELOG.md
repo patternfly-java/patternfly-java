@@ -15,12 +15,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Breaking:** Applications must import `@elemento-java/i18n` (and install its peer dependency `intl-messageformat`) before the J2CL or GWT application is loaded. `@patternfly-java/core` declares it as a peer dependency ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
 - Upgrade Elemento from 2.7.1 to 2.8.1
 - Move the plain user-facing texts of the components (aria-labels, visible defaults, screen-reader texts and placeholders) to `ComponentMessages`, including shared messages for generic texts like "Close", "Loading...", "Error" and "Copy to clipboard" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
+- Move composed texts to whole-sentence messages in `ComponentMessages`: alert, notification drawer, helper text and wizard step statuses use ICU `select` on the severity or status, the label group overflow text uses an ICU plural, and the theme selector options are localized ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
+- Capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert" instead of "danger alert") ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
 
 ### Fixed
 
 - Switch the aria-label of the star action in menus with favorites between "starred" and "not starred" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Unify the loading texts of spinners, empty states, tree views, tables and component progress to "Loading..." ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Use sentence case for the aria-label of the masthead toggle ("Global navigation") ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
+- Use "error" instead of "danger" as screen-reader text of wizard steps with an error status ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
 
 ## [0.17.0] - 2026-11-30
 

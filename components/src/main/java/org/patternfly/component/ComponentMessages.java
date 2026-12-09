@@ -68,6 +68,64 @@ public interface ComponentMessages {
 
     // ------------------------------------------------------ components
 
+    /**
+     * The aria-label of the close button of an alert.
+     *
+     * @param severity the severity of the alert
+     * @param title    the title of the alert
+     */
+    @Message("{severity, select, "
+            + "custom {Close custom alert: {title}} "
+            + "info {Close info alert: {title}} "
+            + "success {Close success alert: {title}} "
+            + "warning {Close warning alert: {title}} "
+            + "danger {Close danger alert: {title}} "
+            + "other {Close alert: {title}}}")
+    String alertClose(Severity severity, String title);
+
+    /**
+     * The aria-label of the toggle that expands the details of an expandable alert.
+     *
+     * @param severity the severity of the alert
+     * @param title    the title of the alert
+     */
+    @Message("{severity, select, "
+            + "custom {Custom alert: {title} details} "
+            + "info {Info alert: {title} details} "
+            + "success {Success alert: {title} details} "
+            + "warning {Warning alert: {title} details} "
+            + "danger {Danger alert: {title} details} "
+            + "other {Alert: {title} details}}")
+    String alertDetails(Severity severity, String title);
+
+    /**
+     * The aria-label of an alert.
+     *
+     * @param severity the severity of the alert
+     */
+    @Message("{severity, select, "
+            + "custom {Custom alert} "
+            + "info {Info alert} "
+            + "success {Success alert} "
+            + "warning {Warning alert} "
+            + "danger {Danger alert} "
+            + "other {Alert}}")
+    String alertLabel(Severity severity);
+
+    /**
+     * Screen-reader only text in front of the title of an alert.
+     *
+     * @param severity the severity of the alert
+     */
+    @Message("{severity, select, "
+            + "custom {Custom alert:} "
+            + "info {Info alert:} "
+            + "success {Success alert:} "
+            + "warning {Warning alert:} "
+            + "danger {Danger alert:} "
+            + "other {Alert:}}")
+    String alertScreenReader(Severity severity);
+
     /** The visible text of the back to top button. */
     @Message("Back to top")
     String backToTop();
@@ -80,9 +138,39 @@ public interface ComponentMessages {
     @Message("Resize")
     String drawerResize();
 
+    /**
+     * Screen-reader only text after a dynamic helper text item.
+     *
+     * @param status the status of the helper text item
+     */
+    @Message("{status, select, "
+            + "default_ {: default status;} "
+            + "indeterminate {: indeterminate status;} "
+            + "success {: success status;} "
+            + "warning {: warning status;} "
+            + "error {: error status;} "
+            + "other {: status;}}")
+    String helperTextStatus(ValidationStatus status);
+
     /** The aria-label of the toggle that expands and collapses jump links. */
     @Message("Toggle jump links")
     String jumpLinksToggle();
+
+    /**
+     * The aria-label of the close button of a label.
+     *
+     * @param text the text of the label
+     */
+    @Message("Close {text}")
+    String labelClose(String text);
+
+    /**
+     * The aria-label of the button that starts editing an editable label.
+     *
+     * @param text the text of the label
+     */
+    @Message("Editable label with text {text}")
+    String labelEdit(String text);
 
     /** The aria-label of the list of labels in a label group with a category. */
     @Message("Label group category")
@@ -92,9 +180,25 @@ public interface ComponentMessages {
     @Message("Close label group")
     String labelGroupClose();
 
+    /**
+     * The visible text of the label that shows the hidden labels of a collapsed label group.
+     *
+     * @param remaining the number of hidden labels
+     */
+    @Message("{remaining, plural, other {# more}}")
+    String labelGroupMore(int remaining);
+
     /** The aria-label of the masthead button that shows and hides the global navigation. */
     @Message("Global navigation")
     String mastheadToggle();
+
+    /**
+     * The visible text of the item that creates a new item in a typeahead.
+     *
+     * @param value the value typed by the user
+     */
+    @Message("Create new item \"{value}\"")
+    String menuCreateItem(String value);
 
     /** The title of the group that contains the favorite items of a menu. */
     @Message("Favorites")
@@ -107,6 +211,14 @@ public interface ComponentMessages {
     /** The visible text of the item shown when a menu has no items. */
     @Message("No items found")
     String menuNoItems();
+
+    /**
+     * The visible text of the item shown when a menu search or typeahead finds nothing.
+     *
+     * @param text the text typed by the user
+     */
+    @Message("No results found for \"{text}\"")
+    String menuNoResults(String text);
 
     /** The aria-label of the star action of a menu item that is not a favorite. */
     @Message("not starred")
@@ -135,6 +247,20 @@ public interface ComponentMessages {
     /** Screen-reader only text of a notification drawer item that has been read. */
     @Message("read")
     String notificationDrawerRead();
+
+    /**
+     * Screen-reader only text in front of the title of a notification drawer item.
+     *
+     * @param severity the severity of the notification
+     */
+    @Message("{severity, select, "
+            + "custom {Custom notification:} "
+            + "info {Info notification:} "
+            + "success {Success notification:} "
+            + "warning {Warning notification:} "
+            + "danger {Danger notification:} "
+            + "other {Notification:}}")
+    String notificationDrawerSeverity(Severity severity);
 
     /** Screen-reader only text of a notification drawer item that hasn't been read. */
     @Message("unread")
@@ -228,21 +354,73 @@ public interface ComponentMessages {
     @Message("Add new tab")
     String tabsAdd();
 
+    /**
+     * The aria-label of the close button of a tab.
+     *
+     * @param text the text of the tab
+     */
+    @Message("Close {text}")
+    String tabsClose(String text);
+
+    /**
+     * The aria-label of the help button of a tab.
+     *
+     * @param text the text of the tab
+     */
+    @Message("More info for {text}")
+    String tabsHelp(String text);
+
     /** The visible text of the tab that contains the tabs that don't fit (horizontal overflow). */
     @Message("More")
     String tabsMore();
+
+    /** The text of the dark color scheme in the theme selector. */
+    @Message("Dark")
+    String themeSelectorColorDark();
+
+    /** The text of the light color scheme in the theme selector. */
+    @Message("Light")
+    String themeSelectorColorLight();
 
     /** The title of the color scheme group in the theme selector. */
     @Message("Color scheme")
     String themeSelectorColorScheme();
 
+    /** The text of the color scheme that follows the system preference in the theme selector. */
+    @Message("System")
+    String themeSelectorColorSystem();
+
+    /** The text of the default contrast mode in the theme selector. */
+    @Message("Default")
+    String themeSelectorContrastDefault();
+
+    /** The text of the glass contrast mode in the theme selector. */
+    @Message("Glass")
+    String themeSelectorContrastGlass();
+
+    /** The text of the high contrast mode in the theme selector. */
+    @Message("High contrast")
+    String themeSelectorContrastHigh();
+
     /** The title of the contrast mode group in the theme selector. */
     @Message("Contrast mode")
     String themeSelectorContrastMode();
 
+    /** The text of the contrast mode that follows the system preference in the theme selector. */
+    @Message("System")
+    String themeSelectorContrastSystem();
+
     /** The title of the theme group in the theme selector. */
     @Message("Theme")
     String themeSelectorTheme();
+
+    /** The text of the default theme in the theme selector. */
+    @Message("Default")
+    String themeSelectorThemeDefault();
+
+    /** The text of the Project Felt theme in the theme selector. */
+    @Message("Project Felt")
+    String themeSelectorThemeFelt();
 
     /** The aria-label of the toolbar toggle that shows the filters on small screens. */
     @Message("Show filters")
@@ -259,6 +437,14 @@ public interface ComponentMessages {
     /** The visible text of the wizard button on the last step. */
     @Message("Finish")
     String wizardFinish();
+
+    /**
+     * Screen-reader only text of a wizard step with a status.
+     *
+     * @param status the status of the wizard step
+     */
+    @Message("{status, select, success {success} warning {warning} error {error} other {}}")
+    String wizardNavItemStatus(ValidationStatus status);
 
     /** The visible text of the wizard button that goes to the next step. */
     @Message("Next")
