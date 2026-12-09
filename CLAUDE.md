@@ -86,6 +86,19 @@ element().css(modifier("danger"));
 
 **Demo/Snippet Code**: Located in `src/demo/java/` per module, used in JavaDoc via `--snippet-path`.
 
+## i18n
+
+User-facing texts (aria-labels, screen-reader texts, placeholders, visible defaults) come from Elemento i18n message bundles. Never hardcode them as string literals. User docs: `showcase/markdown/concepts/i18n.md`.
+
+- **One bundle per artifact**, namespace `pfj`: `ComponentMessages` (`componentMessages()`), `FinderMessages` (`finderMessages()`), `CodeEditorMessages` (`codeEditorMessages()`). Keys are `pfj.<Bundle>.<method>`.
+- **Naming**: `<component><Purpose>` in camelCase, no type suffix (`alertClose`, `paginationNextPage`, `finderFilterByName`). Keep methods sorted alphabetically within their section.
+- **Shared messages**: generic texts are unprefixed and live in the `shared` section of `ComponentMessages`: `close`, `loading`, `error`, `copyToClipboard`, `copiedToClipboard`, `showMore`, `showLess`, `details`. Reuse them (also from the extensions) instead of adding a per-component message with the same English text.
+- **No caching**: resolve messages when they are used. Never call a bundle in static fields, static initializers or enum constructors: they run before the catalogs are loaded and would stay English. Enums expose a `text()` method that resolves the message on each call.
+- **Whole sentences**: never concatenate message fragments. Use ICU `select` on enums (cover every constant, so none falls back to `other`), `plural` for counts, `{n, number}` for numbers, and `SafeHtml` for rich text (insert with `Elements.innerHtml()`). Package-private enums can't be `select` arguments: use one message per constant plus a `text()` switch.
+- **Explicit texts win**: existing setters (`ariaLabel(String)`, `placeholder(String)`, ...) take precedence over the messages. Don't add new setters just for i18n.
+- **Javadoc is required** on every message method and must be plain text (no `{@link}`/`{@code}`): it becomes the translator description in `en.arb`. Say where the text is shown and document each parameter.
+- **Tests**: add JVM tests in `ComponentMessagesTest` for `select` coverage, plurals and rich text.
+
 ## Formatting & Code Quality
 
 - 4 spaces indent, 128 char max line length, LF line endings, UTF-8

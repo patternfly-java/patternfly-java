@@ -9,10 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - Add typed message bundles for user-facing texts based on Elemento i18n: `ComponentMessages`, `FinderMessages` and `CodeEditorMessages` (namespace `pfj`). PatternFly Java ships English only; applications can translate the `pfj.*` keys in their own message catalogs ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
+- Add an internationalization page to the website and i18n rules to `CLAUDE.md` and `/pf-lint` ([#594](https://github.com/patternfly-java/patternfly-java/issues/594))
 
 ### Changed
 
-- **Breaking:** Applications must import `@elemento-java/i18n` (and install its peer dependency `intl-messageformat`) before the J2CL or GWT application is loaded. `@patternfly-java/core` declares it as a peer dependency ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
+- **Breaking:** Applications must import `@elemento-java/i18n` (and install its peer dependencies `intl-messageformat` and `dompurify`) before the J2CL or GWT application is loaded, even if it only uses English. `@patternfly-java/core` declares it as a peer dependency. See the new [internationalization](https://patternfly-java.github.io/concepts/i18n) page ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
 - Upgrade Elemento from 2.7.1 to 2.8.1
 - Move the plain user-facing texts of the components (aria-labels, visible defaults, screen-reader texts and placeholders) to `ComponentMessages`, including shared messages for generic texts like "Close", "Loading...", "Error" and "Copy to clipboard" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Move composed texts to whole-sentence messages in `ComponentMessages`: alert, notification drawer, helper text and wizard step statuses use ICU `select` on the severity or status, the label group overflow text uses an ICU plural, and the theme selector options are localized ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))

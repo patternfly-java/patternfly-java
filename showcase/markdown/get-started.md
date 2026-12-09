@@ -40,7 +40,21 @@ Then add a dependency on the components you need:
 
 ## JavaScript Dependencies
 
-PatternFly Java has **no JavaScript** dependencies. The exceptions are the charts and code editor packages, which wrap third-party libraries as web components so they can be used from Java.
+PatternFly Java components are written in Java. The only JavaScript dependency every application needs is Elemento i18n, which formats the user-facing texts. In addition, the charts and code editor packages wrap third-party libraries as web components so they can be used from Java.
+
+### @elemento-java/i18n
+
+Formats the user-facing texts of PatternFly Java, even if your application only uses English. See [internationalization](https://patternfly-java.github.io/concepts/i18n) for how to translate them.
+
+```
+npm install @elemento-java/i18n intl-messageformat dompurify
+```
+
+Import it before the J2CL or GWT application is loaded:
+
+```js
+import "@elemento-java/i18n";
+```
 
 ### @patternfly-java/charts
 
