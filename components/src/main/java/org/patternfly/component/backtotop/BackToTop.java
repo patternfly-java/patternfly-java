@@ -38,6 +38,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.scroll;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.IconPosition.end;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.icon.IconSets.rhUi.caretUp;
@@ -57,7 +58,7 @@ public class BackToTop extends BaseComponent<HTMLElement, BackToTop> implements
     // ------------------------------------------------------ factory
 
     public static BackToTop backToTop() {
-        return backToTop("Back to top");
+        return backToTop(componentMessages().backToTop());
     }
 
     public static BackToTop backToTop(String text) {

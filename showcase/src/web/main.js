@@ -13,6 +13,9 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+// Sets up the globals IntlMessageFormat and DOMPurify, which the PatternFly Java message bundles need.
+// Must be imported before the J2CL app is loaded.
+import "@elemento-java/i18n";
 import "@github/relative-time-element";
 
 import "@patternfly/patternfly/patternfly.css";

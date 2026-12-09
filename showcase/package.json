@@ -13,8 +13,10 @@
     "watch": "vp dev"
   },
   "dependencies": {
+    "@elemento-java/i18n": "^2.8.1",
     "@github/relative-time-element": "^5.5.0",
-    "@patternfly/patternfly": "^6.7.0"
+    "@patternfly/patternfly": "^6.7.0",
+    "intl-messageformat": "^12.2.1"
   },
   "devDependencies": {
     "@patternfly/documentation-framework": "6.54.7",

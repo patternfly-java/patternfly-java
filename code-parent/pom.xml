@@ -54,6 +54,12 @@
 
             <!-- Test -->
             <dependency>
+                <!-- Formats the generated message bundles on the JVM -->
+                <groupId>com.ibm.icu</groupId>
+                <artifactId>icu4j</artifactId>
+                <version>${version.icu4j}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
                 <version>${version.junit}</version>
@@ -84,6 +90,23 @@
                             <version>${project.version}</version>
                         </dependency>
                     </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <!--
+                            Generates the message bundle implementations and the message fragments.
+                            An explicit processor path also enables annotation processing on JDK 23+.
+                        -->
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.jboss.elemento</groupId>
+                                <artifactId>elemento-i18n-processor</artifactId>
+                                <version>${version.elemento}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
