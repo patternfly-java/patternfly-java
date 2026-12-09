@@ -32,7 +32,15 @@ public interface FinderMessages {
         return FinderMessagesImpl.INSTANCE;
     }
 
+    /** The description of the empty state shown in a finder column if loading its items failed. */
+    @Message("An error occurred while loading the data.")
+    String finderErrorDescription();
+
     /** The placeholder of the default search input in a finder column. */
     @Message("Filter by name")
     String finderFilterByName();
+
+    /** The aria-label of the finder. */
+    @Message("Finder")
+    String finderLabel();
 }

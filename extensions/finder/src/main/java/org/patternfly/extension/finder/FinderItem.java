@@ -49,6 +49,7 @@ import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.Role.treeitem;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.Severity.danger;
 import static org.patternfly.component.emptystate.EmptyState.emptyState;
 import static org.patternfly.component.emptystate.EmptyStateBody.emptyStateBody;
@@ -58,6 +59,7 @@ import static org.patternfly.core.Aria.selected;
 import static org.patternfly.core.Attributes.role;
 import static org.patternfly.core.Attributes.tabindex;
 import static org.patternfly.extension.finder.FinderClasses.finder;
+import static org.patternfly.extension.finder.FinderMessages.finderMessages;
 import static org.patternfly.extension.finder.FinderClasses.folder;
 import static org.patternfly.extension.finder.FinderClasses.pin;
 import static org.patternfly.extension.finder.FinderItemDescription.finderItemDescription;
@@ -105,14 +107,14 @@ public class FinderItem extends FinderSubComponent<HTMLElement, FinderItem> impl
     static FinderItem loadingItem() {
         FinderItem loading = statusItem(Id.unique(ComponentType.Finder.id, SUB_COMPONENT_ID, "loading"));
         insertFirst(loading.rc.element(), spinner(lg, "sm").element());
-        return loading.text("Loading...");
+        return loading.text(componentMessages().loading());
     }
 
     static FinderItem errorItem() {
         FinderItem error = statusItem(Id.unique(ComponentType.TreeView.id, SUB_COMPONENT_ID, "error"));
         removeChildrenFrom(error.element());
-        error.add(emptyState().size(xs).status(danger).text("Error")
-                .addBody(emptyStateBody().text("An error occurred while loading the data.")));
+        error.add(emptyState().size(xs).status(danger).text(componentMessages().error())
+                .addBody(emptyStateBody().text(finderMessages().finderErrorDescription())));
         return error;
     }
 

@@ -31,6 +31,7 @@ import elemental2.dom.HTMLElement;
 import static elemental2.dom.DomGlobal.navigator;
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.tooltip.Tooltip.tooltip;
 import static org.patternfly.icon.IconSets.fas.copy;
@@ -58,7 +59,7 @@ public class CodeEditorAction extends CodeEditorSubComponent<HTMLElement, CodeEd
     }
 
     public static CodeEditorAction codeEditorCopyToClipboardAction() {
-        return codeEditorCopyToClipboardAction("Copy to clipboard", "Successfully copied to clipboard!");
+        return codeEditorCopyToClipboardAction(componentMessages().copyToClipboard(), componentMessages().copiedToClipboard());
     }
 
     public static CodeEditorAction codeEditorCopyToClipboardAction(String copyText, String copiedText) {
