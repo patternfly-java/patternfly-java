@@ -21,6 +21,7 @@ import elemental2.dom.HTMLDivElement;
 
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.style.Classes.actions;
@@ -46,7 +47,7 @@ public class DrawerCloseButton extends DrawerSubComponent<HTMLDivElement, Drawer
         super(SUB_COMPONENT_ID, SUB_COMPONENT_NAME, div().css(component(drawer, actions)).element());
         add(div().css(component(drawer, close))
                 .add(button().plain().icon(IconSets.rhMicrons.close())
-                        .aria(label, "Close drawer panel")
+                        .aria(label, componentMessages().drawerClose())
                         .on(click, e -> close())));
     }
 

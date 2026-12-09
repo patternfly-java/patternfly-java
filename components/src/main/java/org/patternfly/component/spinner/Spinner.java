@@ -24,6 +24,7 @@ import org.patternfly.style.Size;
 
 import static org.jboss.elemento.svg.SVG.circle;
 import static org.jboss.elemento.svg.SVG.svg;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Attributes.role;
 import static org.patternfly.core.Ouia.ouiaSafe;
 import static org.patternfly.core.Roles.progressbar;
@@ -44,11 +45,11 @@ public class Spinner extends BaseComponentSVG<SVGElement, Spinner> implements In
     // ------------------------------------------------------ factory
 
     public static Spinner spinner() {
-        return new Spinner(null, "Loading..");
+        return new Spinner(null, componentMessages().loading());
     }
 
     public static Spinner spinner(Size size) {
-        return new Spinner(size, "Loading..");
+        return new Spinner(size, componentMessages().loading());
     }
 
     public static Spinner spinner(String label) {

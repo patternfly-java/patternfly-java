@@ -76,6 +76,7 @@ import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.InputType.checkbox;
 import static org.patternfly.async.AsyncStatus.pending;
 import static org.patternfly.async.AsyncStatus.resolved;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.spinner.Spinner.spinner;
 import static org.patternfly.component.tree.TreeViewType.checkboxes;
 import static org.patternfly.component.tree.TreeViewType.default_;
@@ -131,11 +132,11 @@ public class TreeViewItem extends TreeViewSubComponent<HTMLLIElement, TreeViewIt
     private static final Logger logger = Logger.getLogger(TreeViewItem.class.getName());
     private static final Supplier<TreeViewItem> loading = () -> treeViewItem(
             Id.unique(ComponentType.TreeView.id, SUB_COMPONENT_ID, "loading"))
-            .text("Loading")
-            .icon(spinner(md, "Loading").element());
+            .text(componentMessages().loading())
+            .icon(spinner(md, componentMessages().loading()).element());
     private static final Supplier<TreeViewItem> error = () -> treeViewItem(
             Id.unique(ComponentType.TreeView.id, SUB_COMPONENT_ID, "error"))
-            .text("Error")
+            .text(componentMessages().error())
             .icon(errorFill());
 
     final LinkedHashMap<String, TreeViewItem> items;

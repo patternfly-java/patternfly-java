@@ -25,6 +25,7 @@ import elemental2.dom.HTMLElement;
 
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.header;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.modal.ModalHeaderDescription.modalHeaderDescription;
 import static org.patternfly.component.modal.ModalHeaderTitle.modalHeaderTitle;
@@ -99,7 +100,7 @@ public class ModalHeader extends ModalSubComponent<HTMLElement, ModalHeader> {
         return help(popover, button()
                 .plain()
                 .icon(IconSets.patternfly.help())
-                .aria(label, "Help")
+                .aria(label, componentMessages().modalHelp())
                 .element());
     }
 

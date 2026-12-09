@@ -46,6 +46,7 @@ import static org.jboss.elemento.Elements.insertBefore;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.keydown;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.backdrop.Backdrop.backdrop;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.modal.ModalHeader.modalHeader;
@@ -119,7 +120,7 @@ public class Modal extends ComponentDelegate<HTMLElement, Modal> implements Atta
                                         .add(button()
                                                 .plain()
                                                 .icon(IconSets.rhMicrons.close())
-                                                .aria(label, "Close")
+                                                .aria(label, componentMessages().close())
                                                 .on(click, e -> close(e, true)))
                                         .element())
                                 .element()));

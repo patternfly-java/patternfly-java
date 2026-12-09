@@ -29,6 +29,7 @@ import elemental2.dom.MutationRecord;
 
 import static java.util.Arrays.asList;
 import static org.jboss.elemento.Elements.div;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.SelectionMode.single;
 import static org.patternfly.component.menu.MenuContent.menuContent;
 import static org.patternfly.component.menu.MenuGroup.menuGroup;
@@ -148,15 +149,15 @@ public class ThemeSelector extends BaseComponent<HTMLElement, ThemeSelector> imp
                 .noDefaultSelectHandler()
                 .addMenu(singleSelectMenu()
                         .addContent(menuContent()
-                                .addGroup(menuGroup("Theme")
+                                .addGroup(menuGroup(componentMessages().themeSelectorTheme())
                                         .add(div().css(component(menu, search))
                                                 .add(themeToggleGroup)))
                                 .addDivider()
-                                .addGroup(menuGroup("Color scheme")
+                                .addGroup(menuGroup(componentMessages().themeSelectorColorScheme())
                                         .add(div().css(component(menu, search))
                                                 .add(colorToggleGroup)))
                                 .addDivider()
-                                .addGroup(menuGroup("Contrast mode")
+                                .addGroup(menuGroup(componentMessages().themeSelectorContrastMode())
                                         .add(div().css(component(menu, search))
                                                 .add(contrastToggleGroup)))));
         add(singleSelect);

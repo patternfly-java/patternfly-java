@@ -59,6 +59,7 @@ import static org.jboss.elemento.Elements.li;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.SelectionMode.group;
 import static org.patternfly.component.SelectionMode.multi;
 import static org.patternfly.component.SelectionMode.single;
@@ -424,7 +425,7 @@ public class MenuItem extends MenuSubComponent<HTMLElement, MenuItem> implements
                     .add(externalLinkFill())
                     .element());
             mainElement.appendChild(span().css(screenReader)
-                    .text("(opens a new window)")
+                    .text(componentMessages().menuOpensNewWindow())
                     .element());
         } else {
             logger.warn("Ignore external flag for menu item %o with type '%s'", element(), itemType.name());

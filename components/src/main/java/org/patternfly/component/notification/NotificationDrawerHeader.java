@@ -26,6 +26,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.h;
 import static org.jboss.elemento.Elements.insertBefore;
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.style.Classes.action;
@@ -61,7 +62,7 @@ public class NotificationDrawerHeader extends NotificationDrawerSubComponent<HTM
         add(div().css(component(notificationDrawer, header, action))
                 .add(closeElement = div().css(component(notificationDrawer, header, action, close))
                         .add(button(IconSets.rhMicrons.close()).plain()
-                                .aria(label, "Close")
+                                .aria(label, componentMessages().close())
                                 .onClick((event, component) -> {
                                     NotificationDrawer drawer = lookupComponent();
                                     drawer.close();

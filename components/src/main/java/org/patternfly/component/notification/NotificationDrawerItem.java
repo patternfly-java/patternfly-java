@@ -39,6 +39,7 @@ import static org.jboss.elemento.Elements.li;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Attributes.tabindex;
 import static org.patternfly.style.Classes.action;
 import static org.patternfly.style.Classes.component;
@@ -88,7 +89,7 @@ public class NotificationDrawerItem extends NotificationDrawerSubComponent<HTMLE
         this.handler = new ArrayList<>();
 
         bind(element(), click, e -> handler.forEach(h -> h.handle(e, this)));
-        add(screenReaderElement = span().css(screenReader).text("unread").element());
+        add(screenReaderElement = span().css(screenReader).text(componentMessages().notificationDrawerUnread()).element());
         add(headerElement = div().css(component(notificationDrawer, list, item, header))
                 .add(span().css(component(notificationDrawer, list, item, header, Classes.icon))
                         .add(severity.icon().element()))
@@ -132,7 +133,9 @@ public class NotificationDrawerItem extends NotificationDrawerSubComponent<HTMLE
 
     /** Adds/removes {@linkplain Classes#modifier(String) modifier(read)} */
     public NotificationDrawerItem read(boolean read) {
-        screenReaderElement.textContent = read ? "read" : "unread";
+        screenReaderElement.textContent = read
+                ? componentMessages().notificationDrawerRead()
+                : componentMessages().notificationDrawerUnread();
         return toggleModifier(that(), element(), Classes.read, read);
     }
 

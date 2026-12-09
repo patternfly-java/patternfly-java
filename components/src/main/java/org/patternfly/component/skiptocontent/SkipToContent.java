@@ -24,6 +24,7 @@ import org.patternfly.style.Classes;
 import elemental2.dom.HTMLDivElement;
 
 import static org.jboss.elemento.Elements.div;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.style.Classes.component;
 
@@ -42,7 +43,7 @@ public class SkipToContent extends BaseComponent<HTMLDivElement, SkipToContent> 
      * Creates a new component with the given main ID and a default text.
      */
     public static SkipToContent skipToContent(String mainId) {
-        return new SkipToContent(mainId, "Skip to content");
+        return new SkipToContent(mainId, componentMessages().skipToContent());
     }
 
     /**

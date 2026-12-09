@@ -45,6 +45,7 @@ import static org.jboss.elemento.Elements.nav;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.Elements.span;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.form.TextInput.textInput;
 import static org.patternfly.component.menu.MenuContent.menuContent;
@@ -142,23 +143,23 @@ public class Pagination extends BaseComponent<HTMLElement, Pagination> implement
         this.pageSizeMenuToggle = menuToggle(plainText).text(""); // make sure textElement is assigned!
         this.pageSizeSelect = singleSelect(pageSizeMenuToggle).noDefaultSelectHandler();
         this.firstPageButton = button().plain().icon(doubleCaretLeft())
-                .aria(label, "Go to first page")
+                .aria(label, componentMessages().paginationFirstPage())
                 .onClick((e, b) ->
                         onInternalUpdate(e, onFirst, () -> this.pageInfo.firstPage()));
         this.previousPageButton = button().plain().icon(caretLeft())
-                .aria(label, "Go to previous page")
+                .aria(label, componentMessages().paginationPreviousPage())
                 .onClick((e, b) ->
                         onInternalUpdate(e, onPrevious, () -> this.pageInfo.previousPage()));
         this.nextPageButton = button().plain().icon(caretRight())
-                .aria(label, "Go to next page")
+                .aria(label, componentMessages().paginationNextPage())
                 .onClick((e, b) ->
                         onInternalUpdate(e, onNext, () -> this.pageInfo.nextPage()));
         this.lastPageButton = button().plain().icon(doubleCaretRight())
-                .aria(label, "Go to last page")
+                .aria(label, componentMessages().paginationLastPage())
                 .onClick((e, b) ->
                         onInternalUpdate(e, onLast, () -> this.pageInfo.lastPage()));
         this.pageInput = textInput(TextInputType.number, Id.build(ComponentType.Pagination.id, "input"))
-                .aria(label, "Current page")
+                .aria(label, componentMessages().paginationCurrentPage())
                 .applyTo(input -> input.min(1))
                 .onChange((e, c, v) ->
                         onInternalUpdate(e, onPageInput, () -> this.pageInfo.withPage(Integer.parseInt(v))));
@@ -182,7 +183,7 @@ public class Pagination extends BaseComponent<HTMLElement, Pagination> implement
                                             }
                                         })))))));
         add(nav().css(component(pagination, nav))
-                .aria(label, "Pagination")
+                .aria(label, componentMessages().paginationNavigation())
                 .add(div().css(component(pagination, nav, control), modifier(first))
                         .add(firstPageButton))
                 .add(div().css(component(pagination, nav, control), modifier(previous))
