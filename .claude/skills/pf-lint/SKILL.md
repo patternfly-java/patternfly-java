@@ -8,14 +8,15 @@ description: >-
   structure", "verify PFJ component", "lint PFJ code", "check component
   conventions", "review component code", "check naming conventions",
   "audit component", "check section order", "verify section separators",
-  "check Javadoc", or "check factory methods".
+  "check Javadoc", "check factory methods", "check i18n", or "find hardcoded
+  strings".
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # /pf-lint — PatternFly Java Component Linter
 
-Verify that PatternFly Java component and sub-component classes follow the project's documentation, naming, code structure, and formatting conventions. Report violations as a structured checklist so the user can fix or approve fixes.
+Verify that PatternFly Java component and sub-component classes follow the project's documentation, naming, code structure, formatting, and i18n conventions. Report violations as a structured checklist so the user can fix or approve fixes.
 
 ## Arguments
 
@@ -53,7 +54,7 @@ Classify every `.java` file in the package:
 | **SubComponent base** | Extends `SubComponent`, is `abstract`, package-private |
 | **Sub-component** | Extends the SubComponent base class |
 | **package-info** | Named `package-info.java` |
-| **Other** | Anything else (enums, helpers, interfaces) — note but skip lint |
+| **Other** | Anything else (enums, helpers, interfaces) — note, and check only the i18n rules (section 10 of the checklist) |
 
 If the package has no sub-components, skip the SubComponent base and Sub-component classifications entirely.
 
