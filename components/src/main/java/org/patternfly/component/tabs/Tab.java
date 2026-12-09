@@ -62,6 +62,7 @@ import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.spinner.Spinner.spinner;
 import static org.patternfly.core.Aria.selected;
 import static org.patternfly.core.Attributes.role;
@@ -192,7 +193,7 @@ public class Tab extends TabSubComponent<HTMLElement, Tab> implements
             css(modifier(action));
             add(span().css(component(tabs, item, action))
                     .add(closeButton = Button.button().plain()
-                            .aria(Aria.label, "Close " + text())
+                            .aria(Aria.label, componentMessages().tabsClose(text()))
                             .on(click, e -> close(e, true))
                             .add(span().css(component(tabs, item, action, icon))
                                     .add(IconSets.rhMicrons.close()))));
@@ -270,7 +271,7 @@ public class Tab extends TabSubComponent<HTMLElement, Tab> implements
             css(modifier(action));
             HTMLElement helpContainer = span().css(component(tabs, item, action))
                     .add(helpButton = Button.button().plain()
-                            .aria(Aria.label, "More info for " + text())
+                            .aria(Aria.label, componentMessages().tabsHelp(text()))
                             .add(span().css(component(tabs, item, action, icon))
                                     .add(patternfly.help())))
                     .add(help)

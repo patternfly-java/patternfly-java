@@ -61,6 +61,7 @@ import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.mouseout;
 import static org.jboss.elemento.EventType.mouseover;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.alert.AlertDescription.alertDescription;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.atomic;
@@ -130,7 +131,7 @@ public class Alert extends BaseComponent<HTMLDivElement, Alert> implements
     Alert(Severity severity, String identifier, String title) {
         super(ComponentType.Alert, div().css(component(alert), severity.status.modifier())
                 .data(Dataset.identifier, identifier)
-                .aria(label, severity.name() + " alert")
+                .aria(label, componentMessages().alertLabel(severity))
                 .element());
         this.identifier = identifier;
         this.severity = severity;
@@ -147,7 +148,7 @@ public class Alert extends BaseComponent<HTMLDivElement, Alert> implements
                 .add(severity.icon().element())
                 .element());
         add(titleElement = p().css(component(alert, Classes.title))
-                .add(span().css(screenReader).text(severity.name() + " alert:"))
+                .add(span().css(screenReader).text(componentMessages().alertScreenReader(severity)))
                 .add(title)
                 .element());
         Attachable.register(this, this);
@@ -203,7 +204,7 @@ public class Alert extends BaseComponent<HTMLDivElement, Alert> implements
     public Alert closable(CloseHandler<Alert> closeHandler) {
         insertAfter(div().css(component(alert, Classes.action))
                 .add(closeButton = button().icon(IconSets.rhMicrons.close().element()).plain()
-                        .aria(label, "Close " + severity.name() + " alert: " + title)
+                        .aria(label, componentMessages().alertClose(severity, title))
                         .on(click, event -> close(event, true)))
                 .element(), titleElement);
         return onClose(closeHandler);
@@ -232,7 +233,7 @@ public class Alert extends BaseComponent<HTMLDivElement, Alert> implements
                 .add(toggleButton = button().plain()
                         .on(click, e -> toggle())
                         .aria(expanded, false)
-                        .aria(label, severity.name() + " alert: " + title + " details")
+                        .aria(label, componentMessages().alertDetails(severity, title))
                         .add(span().css(component(alert, toggle, icon))
                                 .add(caretDown().element())))
                 .element());
