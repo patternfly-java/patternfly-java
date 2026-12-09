@@ -59,6 +59,7 @@ import static org.jboss.elemento.flow.Flow.sequential;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.extension.finder.FinderClasses.columns;
 import static org.patternfly.extension.finder.FinderClasses.finder;
+import static org.patternfly.extension.finder.FinderMessages.finderMessages;
 import static org.patternfly.style.Classes.component;
 import static org.patternfly.style.Classes.item;
 import static org.patternfly.style.Classes.modifier;
@@ -92,7 +93,7 @@ public class Finder extends BaseComponent<HTMLElement, Finder> implements
 
     Finder() {
         super(ComponentType.Finder, div().css(component(finder))
-                .aria(label, "finder")
+                .aria(label, finderMessages().finderLabel())
                 .element());
         this.items = new LinkedHashMap<>();
         this.aur = new AurHandler<>(this);
