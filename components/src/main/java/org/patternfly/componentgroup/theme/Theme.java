@@ -15,11 +15,13 @@
  */
 package org.patternfly.componentgroup.theme;
 
+import static org.patternfly.component.ComponentMessages.componentMessages;
+
 /** Defines the theme options (default, Project Felt) for the {@link ThemeSelector}. */
 enum Theme implements SystemValue {
 
-    DEFAULT("default", "Default"),
-    FELT("felt", "Project Felt");
+    DEFAULT("default"),
+    FELT("felt");
 
     static Theme fromIdentifier(String identifier) {
         if (FELT.identifier.equals(identifier)) {
@@ -30,14 +32,19 @@ enum Theme implements SystemValue {
     }
 
     final String identifier;
-    final String text;
 
-    Theme(String identifier, String text) {
+    Theme(String identifier) {
         this.identifier = identifier;
-        this.text = text;
     }
 
     String identifier() {
         return identifier;
+    }
+
+    String text() {
+        return switch (this) {
+            case DEFAULT -> componentMessages().themeSelectorThemeDefault();
+            case FELT -> componentMessages().themeSelectorThemeFelt();
+        };
     }
 }

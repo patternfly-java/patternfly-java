@@ -75,6 +75,7 @@ import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.keydown;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.handler.CloseHandler.fireEvent;
 import static org.patternfly.handler.CloseHandler.shouldClose;
 import static org.patternfly.style.Classes.actions;
@@ -249,7 +250,7 @@ public class Label extends BaseComponent<HTMLElement, Label> implements
                         .icon(IconSets.rhMicrons.close())
                         .plain()
                         .noPadding()
-                        .aria(Aria.label, "Close " + textElement.textContent)
+                        .aria(Aria.label, componentMessages().labelClose(textElement.textContent))
                         .on(click, event -> close(event, true)))
                 .element(), contentElement);
         return this;
@@ -280,7 +281,7 @@ public class Label extends BaseComponent<HTMLElement, Label> implements
         onEditCancel(cancelHandler);
         onEditComplete(completeHandler);
         replaceContent(button(ButtonType.button).css(component(Classes.label, content))
-                .aria(Aria.label, "Editable label with text " + textElement.textContent)
+                .aria(Aria.label, componentMessages().labelEdit(textElement.textContent))
                 .on(click, e -> enterEdit())
                 .on(keydown, e -> {
                     if (Key.Enter.match(e)) {

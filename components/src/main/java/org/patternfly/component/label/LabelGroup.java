@@ -126,7 +126,6 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
         this.closeHandler = new ArrayList<>();
         this.expanded = false;
         this.numLabels = DEFAULT_NUM_CHIPS;
-        this.collapsedText = REMAINING_PLACEHOLDER + " more";
         this.expandedText = componentMessages().showLess();
 
         add(div().css(component(labelGroup, main))
@@ -224,6 +223,10 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
         return this;
     }
 
+    /**
+     * Sets the text of the overflow label while the label group is collapsed. Use the placeholder {@code ${remaining}} for the
+     * number of hidden labels, e.g. {@code "${remaining} more"}. If not set, a localized default text is used.
+     */
     public LabelGroup collapsedText(String collapsedText) {
         this.collapsedText = collapsedText;
         return this;
@@ -367,13 +370,19 @@ public class LabelGroup extends BaseComponent<HTMLDivElement, LabelGroup> implem
         }
         if (overflowItem != null && overflowLabel != null) {
             setVisible(overflowItem, items.size() > numLabels);
-            overflowLabel.textElement.textContent = expanded ? expandedText
-                    : collapsedText.replace(REMAINING_PLACEHOLDER, String.valueOf(items.size() - numLabels));
+            overflowLabel.textElement.textContent = expanded ? expandedText : remainingText(items.size() - numLabels);
         }
     }
 
     private void toggle() {
         expanded = !expanded;
         overflow();
+    }
+
+    private String remainingText(int remaining) {
+        if (collapsedText != null) {
+            return collapsedText.replace(REMAINING_PLACEHOLDER, String.valueOf(remaining));
+        }
+        return componentMessages().labelGroupMore(remaining);
     }
 }

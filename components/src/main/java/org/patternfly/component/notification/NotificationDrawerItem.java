@@ -94,7 +94,7 @@ public class NotificationDrawerItem extends NotificationDrawerSubComponent<HTMLE
                 .add(span().css(component(notificationDrawer, list, item, header, Classes.icon))
                         .add(severity.icon().element()))
                 .add(h(2).css(component(notificationDrawer, list, item, header, Classes.title))
-                        .add(span().css(screenReader).text(severity.name() + " notification:"))
+                        .add(span().css(screenReader).text(componentMessages().notificationDrawerSeverity(severity)))
                         .add(title))
                 .element());
     }
