@@ -34,6 +34,7 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
+    "@elemento-java/i18n": "^2.8.1",
     "@patternfly/patternfly": "^6.6.1"
   },
   "packageManager": "pnpm@12.26.0"
