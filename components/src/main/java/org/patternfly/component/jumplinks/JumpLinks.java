@@ -60,6 +60,7 @@ import static org.jboss.elemento.Elements.removeChildrenFrom;
 import static org.jboss.elemento.Elements.span;
 import static org.jboss.elemento.Elements.ul;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.core.Aria.expanded;
 import static org.patternfly.core.Attributes.role;
@@ -388,7 +389,7 @@ public class JumpLinks extends BaseComponent<HTMLElement, JumpLinks> implements
             headerElement.add(div().css(component(jumpLinks, toggle))
                     .add(toggleButton = button().plain()
                             .aria(expanded, false)
-                            .aria(Aria.label, "Toggle jump links")
+                            .aria(Aria.label, componentMessages().jumpLinksToggle())
                             .on(click, e -> toggle())
                             .add(span().css(component(jumpLinks, toggle, icon))
                                     .add(caretDown()))

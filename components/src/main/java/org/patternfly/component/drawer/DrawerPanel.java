@@ -57,6 +57,7 @@ import static org.jboss.elemento.Key.ArrowRight;
 import static org.jboss.elemento.Key.ArrowUp;
 import static org.jboss.elemento.Key.Enter;
 import static org.jboss.elemento.Key.Escape;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.core.Aria.controls;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.core.Aria.orientation;
@@ -123,7 +124,7 @@ public class DrawerPanel extends DrawerSubComponent<HTMLDivElement, DrawerPanel>
         this.resizable = false;
         this.isResizing = false;
         this.setInitialVals = true;
-        this.ariaResizeLabel = "Resize";
+        this.ariaResizeLabel = componentMessages().drawerResize();
         this.resizeHandler = new ArrayList<>();
         Attachable.register(this, this);
     }

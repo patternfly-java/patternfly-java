@@ -30,6 +30,7 @@ import elemental2.dom.HTMLDivElement;
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.divider.Divider.divider;
 import static org.patternfly.component.divider.DividerType.hr;
@@ -72,7 +73,7 @@ public class ToolbarToggleGroup extends ToolbarSubComponent<HTMLDivElement, Tool
         add(div().css(component(toolbar, toggle))
                 .add(button(filter()).plain()
                         .aria(hasPopup, false)
-                        .aria(label, "Show filters")));
+                        .aria(label, componentMessages().toolbarShowFilters())));
     }
 
     // ------------------------------------------------------ add

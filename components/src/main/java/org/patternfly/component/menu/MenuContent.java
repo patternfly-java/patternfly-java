@@ -33,6 +33,7 @@ import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.setVisible;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.divider.Divider.divider;
 import static org.patternfly.component.divider.DividerType.hr;
 import static org.patternfly.component.menu.MenuGroup.menuGroup;
@@ -76,7 +77,7 @@ public class MenuContent extends MenuSubComponent<HTMLDivElement, MenuContent> i
     public void attach(MutationRecord mutationRecord) {
         Menu menu = lookupComponent();
         if (menu.favorites) {
-            favoritesGroup = menuGroup("Favorites")
+            favoritesGroup = menuGroup(componentMessages().menuFavorites())
                     .addList(favoritesList = menuList());
             favoritesDivider = divider(hr);
             showFavorites(false);
@@ -102,7 +103,7 @@ public class MenuContent extends MenuSubComponent<HTMLDivElement, MenuContent> i
                 String actionId = Id.build(item.identifier(), "mark-as-favorite");
                 item.markAsFavorite = new MenuItemAction(actionId, starFill().element(), true)
                         .css(modifier(favorite))
-                        .aria(Aria.label, "not starred")
+                        .aria(Aria.label, componentMessages().menuNotStarred())
                         .on(click, e -> menu.toggleFavorite(item));
                 item.element().appendChild(item.markAsFavorite.element());
             }

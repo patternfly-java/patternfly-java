@@ -45,6 +45,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.Elements.removeChildrenFrom;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.wizard.WizardStepType.progress;
 import static org.patternfly.component.wizard.WizardStepType.review;
 import static org.patternfly.component.wizard.WizardStepType.step;
@@ -106,7 +107,7 @@ public class Wizard extends BaseComponent<HTMLElement, Wizard> implements
         this.stepChangeHandlers = new ArrayList<>();
 
         add(toggleButton = button().css(component(wizard, toggle))
-                .aria(label, "Wizard toggle")
+                .aria(label, componentMessages().wizardToggle())
                 .aria(expanded, false)); // TODO Add support for toggle on small screens
         add(div().css(component(wizard, outerWrap))
                 .add(innerWrap = div().css(component(wizard, Classes.innerWrap))

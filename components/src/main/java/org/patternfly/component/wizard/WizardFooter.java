@@ -20,6 +20,7 @@ import org.patternfly.component.button.Button;
 import elemental2.dom.HTMLElement;
 
 import static org.jboss.elemento.Elements.footer;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.list.ActionList.actionList;
 import static org.patternfly.component.list.ActionListGroup.actionListGroup;
@@ -52,20 +53,21 @@ public class WizardFooter extends WizardSubComponent<HTMLElement, WizardFooter> 
         add(actionList()
                 .addItem(actionListGroup()
                         .addItem(actionListItem()
-                                .add(backButton = button().secondary().text("Back")
+                                .add(backButton = button().secondary().text(componentMessages().wizardBack())
                                         .onClick((e, c) -> {
                                             Wizard wizard = lookupComponent();
                                             wizard.previous();
                                         })))
                         .addItem(actionListItem()
-                                .add(nextButton = button().primary().text("Next").attr("type", "submit")
+                                .add(nextButton = button().primary().text(componentMessages().wizardNext())
+                                        .attr("type", "submit")
                                         .onClick((e, c) -> {
                                             Wizard wizard = lookupComponent();
                                             wizard.next();
                                         }))))
                 .addItem(actionListGroup()
                         .addItem(actionListItem()
-                                .add(cancelButton = button().link().text("Cancel")
+                                .add(cancelButton = button().link().text(componentMessages().wizardCancel())
                                         .onClick((e, c) -> {
                                             Wizard wizard = lookupComponent();
                                             wizard.cancel();
@@ -112,19 +114,19 @@ public class WizardFooter extends WizardSubComponent<HTMLElement, WizardFooter> 
             backButton.disabled(true);
             nextButton.disabled(false);
             cancelButton.disabled(false);
-            nextButton.text(current.customButtonNames.getOrDefault(next, "Next"));
+            nextButton.text(current.customButtonNames.getOrDefault(next, componentMessages().wizardNext()));
 
         } else if (current == tail || current.type == review) {
             backButton.disabled(false);
             nextButton.disabled(false);
             cancelButton.disabled(false);
-            nextButton.text(current.customButtonNames.getOrDefault(next, "Finish"));
+            nextButton.text(current.customButtonNames.getOrDefault(next, componentMessages().wizardFinish()));
 
         } else if (steps > 1) {
             backButton.disabled(false);
             nextButton.disabled(false);
             cancelButton.disabled(false);
-            nextButton.text(current.customButtonNames.getOrDefault(next, "Next"));
+            nextButton.text(current.customButtonNames.getOrDefault(next, componentMessages().wizardNext()));
         }
     }
 }

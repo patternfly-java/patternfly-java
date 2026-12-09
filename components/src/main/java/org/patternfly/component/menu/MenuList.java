@@ -45,6 +45,7 @@ import elemental2.promise.Promise;
 
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.ul;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.SelectionMode.multi;
 import static org.patternfly.component.SelectionMode.single;
 import static org.patternfly.component.divider.Divider.divider;
@@ -78,12 +79,12 @@ public class MenuList extends MenuSubComponent<HTMLUListElement, MenuList> imple
     public static final String SUB_COMPONENT_NAME = "MenuList";
     private static final Logger logger = Logger.getLogger(MenuList.class.getName());
     private static final Supplier<MenuItem> defaultLoading = () -> skeletonMenuItem(
-            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "loading"), "Loading items...");
+            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "loading"), componentMessages().menuLoadingItems());
     private static final Supplier<MenuItem> defaultNoItems = () -> menuItem(
-            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "no-items"), "No items found")
+            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "no-items"), componentMessages().menuNoItems())
             .disabled();
     private static final Supplier<MenuItem> defaultError = () -> menuItem(
-            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "error"), "Error")
+            Id.unique(ComponentType.Menu.id, SUB_COMPONENT_ID, "error"), componentMessages().error())
             .icon(errorFill());
 
     final Map<String, MenuItem> items;

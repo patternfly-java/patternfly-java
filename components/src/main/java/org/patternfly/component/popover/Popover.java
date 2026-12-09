@@ -49,6 +49,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;
 import static org.jboss.elemento.Elements.insertFirst;
 import static org.jboss.elemento.EventType.click;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.popover.PopoverHeader.popoverHeader;
 import static org.patternfly.core.Aria.describedBy;
@@ -230,7 +231,7 @@ public class Popover extends BaseComponent<HTMLDivElement, Popover> implements
                     .add(closeButton = button()
                             .plain()
                             .icon(IconSets.rhMicrons.close())
-                            .aria(label, "Close")
+                            .aria(label, componentMessages().close())
                             .on(click, event -> {
                                 event.stopPropagation();
                                 close(event, true);

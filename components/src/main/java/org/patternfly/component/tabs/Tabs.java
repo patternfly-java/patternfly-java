@@ -74,6 +74,7 @@ import static org.jboss.elemento.Elements.ul;
 import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.resize;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.tabs.OverflowTab.overflowTab;
 import static org.patternfly.component.tabs.TabsToggle.tabsToggle;
 import static org.patternfly.core.Aria.label;
@@ -368,7 +369,7 @@ public class Tabs extends BaseComponent<HTMLElement, Tabs> implements
      * but not off.
      */
     public Tabs overflowHorizontal() {
-        return overflowHorizontal("More");
+        return overflowHorizontal(componentMessages().tabsMore());
     }
 
     /**
@@ -524,7 +525,7 @@ public class Tabs extends BaseComponent<HTMLElement, Tabs> implements
         if (addButton == null) {
             insertAfter(span().css(component(Classes.tabs, Classes.add))
                     .add(addButton = Button.button().plain().icon(IconSets.rhUi.add())
-                            .aria(label, "Add new tab")
+                            .aria(label, componentMessages().tabsAdd())
                             .on(click, e -> addItem(addFunction.apply(this))))
                     .element(), tabsContainer.element());
         }

@@ -73,6 +73,7 @@ import static org.jboss.elemento.EventType.touchmove;
 import static org.jboss.elemento.EventType.touchstart;
 import static org.jboss.elemento.Key.ArrowLeft;
 import static org.jboss.elemento.Key.ArrowRight;
+import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.slider.SliderInputPosition.aboveThumb;
 import static org.patternfly.component.slider.SliderInputPosition.end;
 import static org.patternfly.component.slider.SliderStep.sliderStep;
@@ -169,7 +170,7 @@ public class Slider extends BaseComponent<HTMLElement, Slider> implements
                 .add(thumb = div().css(component(slider, Classes.thumb))
                         .apply(e -> e.tabIndex = 0)
                         .attr(role, Roles.slider)
-                        .aria(Aria.label, "Value")
+                        .aria(Aria.label, componentMessages().sliderValue())
                         .aria(Aria.disabled, false)
                         .on(mousedown, this::handleThumbMouseDown)
                         .on(touchstart, this::handleThumbTouchStart)
