@@ -109,7 +109,46 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <proc>full</proc>
+                    <!--
+                        The code parent defines an explicit processor path (elemento-i18n-processor),
+                        which disables processor discovery on the classpath. Add the showcase's processors.
+                    -->
+                    <annotationProcessorPaths combine.children="append">
+                        <path>
+                            <groupId>org.jboss.elemento</groupId>
+                            <artifactId>elemento-router</artifactId>
+                            <version>${version.elemento}</version>
+                        </path>
+                        <path>
+                            <groupId>org.jboss.elemento</groupId>
+                            <artifactId>elemento-router-processor</artifactId>
+                            <version>${version.elemento}</version>
+                        </path>
+                        <path>
+                            <groupId>org.treblereel.j2cl.processors</groupId>
+                            <artifactId>processors</artifactId>
+                            <version>${version.j2cl.processors}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+            <plugin>
+                <!-- Writes the English texts of all PatternFly Java message bundles to target/i18n/en.json -->
+                <groupId>org.jboss.elemento</groupId>
+                <artifactId>elemento-i18n-maven-plugin</artifactId>
+                <version>${version.elemento}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>merge-english</goal>
+                        </goals>
+                        <configuration>
+                            <namespaces>
+                                <namespace>pfj</namespace>
+                            </namespaces>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.github.eirslett</groupId>

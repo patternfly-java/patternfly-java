@@ -25,6 +25,18 @@ Import the CSS in your stylesheet or JavaScript entry point:
 This package requires [PatternFly 6](https://www.patternfly.org/) CSS ([
 `@patternfly/patternfly`](https://www.npmjs.com/package/@patternfly/patternfly)) to be present, as it references PatternFly design tokens for colors, spacing, borders, and typography.
 
+PatternFly Java formats its user-facing texts with [Elemento i18n](https://elemento-java.github.io/), so applications also need [`@elemento-java/i18n`](https://www.npmjs.com/package/@elemento-java/i18n) and its peer dependency [`intl-messageformat`](https://www.npmjs.com/package/intl-messageformat):
+
+```
+npm install @elemento-java/i18n intl-messageformat
+```
+
+Import it in your JavaScript entry point, before the J2CL or GWT application is loaded:
+
+```js
+import "@elemento-java/i18n";
+```
+
 ## License
 
 Apache-2.0
