@@ -35,6 +35,7 @@ import org.patternfly.core.HasIdentifier;
 import org.patternfly.core.Ordered;
 import org.patternfly.core.RemoveItemHandler;
 import org.patternfly.core.UpdateItemHandler;
+
 import elemental2.dom.HTMLTableSectionElement;
 
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;

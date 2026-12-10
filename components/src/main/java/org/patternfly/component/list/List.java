@@ -30,7 +30,6 @@ import org.patternfly.core.RemoveItemHandler;
 import org.patternfly.core.Roles;
 import org.patternfly.core.UpdateItemHandler;
 import org.patternfly.style.Classes;
-import org.patternfly.style.Modifiers;
 import org.patternfly.style.Modifiers.Bordered;
 import org.patternfly.style.Modifiers.Compact;
 import org.patternfly.style.Modifiers.Inline;

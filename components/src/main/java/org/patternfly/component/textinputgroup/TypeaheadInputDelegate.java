@@ -43,7 +43,6 @@ import elemental2.dom.KeyboardEvent;
 import elemental2.dom.Node;
 
 import static elemental2.dom.DomGlobal.document;
-
 import static elemental2.dom.DomGlobal.window;
 import static org.jboss.elemento.Elements.div;
 import static org.jboss.elemento.Elements.failSafeRemoveFromParent;

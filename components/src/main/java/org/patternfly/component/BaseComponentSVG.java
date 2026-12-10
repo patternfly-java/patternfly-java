@@ -29,7 +29,6 @@ import org.jboss.elemento.svg.SVGElementStyleMethods;
 import org.patternfly.core.Ouia;
 
 import static java.util.Objects.requireNonNull;
-import static org.patternfly.core.Ouia.ouiaId;
 
 /**
  * Base class for PatternFly components backed by an {@link SVGElement}. Currently only used by

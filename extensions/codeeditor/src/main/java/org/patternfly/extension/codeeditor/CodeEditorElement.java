@@ -15,10 +15,9 @@
  */
 package org.patternfly.extension.codeeditor;
 
+import elemental2.dom.HTMLElement;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
-
-import elemental2.dom.HTMLElement;
 
 /**
  * Native JS type for the {@code <pfj-code-editor>} custom element backed by CodeMirror 6.
