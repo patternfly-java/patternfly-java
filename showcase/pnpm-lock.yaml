@@ -206,6 +206,9 @@ importers:
       '@patternfly/patternfly':
         specifier: ^6.7.0
         version: 6.7.0
+      dompurify:
+        specifier: ^3.5.1
+        version: 3.5.1
       intl-messageformat:
         specifier: ^12.2.1
         version: 12.2.1
