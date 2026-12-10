@@ -125,20 +125,17 @@ audit:
     - GHSA-4x64-245j-54h4
     - GHSA-9j36-46c5-8qff
 
-# @patternfly/documentation-framework declares peer dependencies on React packages
-# that we don't use — we only import CSS files from it.
-peerDependencyRules:
-  allowAny:
-    - "@patternfly/react-code-editor"
-    - "@patternfly/react-core"
-    - "@patternfly/react-icons"
-    - "@patternfly/react-table"
-
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vite-plus: 1.10.0
 overrides:
   vite@*: "catalog:"
+  # @patternfly/documentation-framework declares peer dependencies on React packages
+  # that we don't use — we only import CSS files from it. Accept any version of them.
+  "@patternfly/react-code-editor:peer": "*"
+  "@patternfly/react-core:peer": "*"
+  "@patternfly/react-icons:peer": "*"
+  "@patternfly/react-table:peer": "*"
 minimumReleaseAgeExclude:
   - "@elemento-java/i18n@2.8.1"
   - "@elemento-java/safehtml@2.8.1"

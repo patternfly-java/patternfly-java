@@ -192,6 +192,10 @@ catalogs:
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  '@patternfly/react-code-editor:peer': '*'
+  '@patternfly/react-core:peer': '*'
+  '@patternfly/react-icons:peer': '*'
+  '@patternfly/react-table:peer': '*'
 
 importers:
 
@@ -1618,10 +1622,10 @@ packages:
     hasBin: true
     peerDependencies:
       '@patternfly/patternfly': ^6.7.0
-      '@patternfly/react-code-editor': ^6.7.0
-      '@patternfly/react-core': ^6.7.1-prerelease.0
-      '@patternfly/react-icons': ^6.7.0
-      '@patternfly/react-table': ^6.7.0
+      '@patternfly/react-code-editor': '*'
+      '@patternfly/react-core': '*'
+      '@patternfly/react-icons': '*'
+      '@patternfly/react-table': '*'
       react: ^17.0.0 || ^18.0.0
       react-dom: ^17.0.0 || ^18.0.0
 
