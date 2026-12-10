@@ -93,23 +93,6 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <configuration>
-                        <!--
-                            Generates the message bundle implementations and the message fragments.
-                            An explicit processor path also enables annotation processing on JDK 23+.
-                        -->
-                        <annotationProcessorPaths>
-                            <path>
-                                <groupId>org.jboss.elemento</groupId>
-                                <artifactId>elemento-i18n-processor</artifactId>
-                                <version>${version.elemento}</version>
-                            </path>
-                        </annotationProcessorPaths>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-checkstyle-plugin</artifactId>
                     <configuration>
                         <suppressionsLocation>etc/checkstyle-suppressions.xml</suppressionsLocation>
