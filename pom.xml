@@ -88,7 +88,7 @@
         <version.gwt.safehtml>1.0.0-RC1</version.gwt.safehtml> <!-- Only used to link the API doc -->
         <version.icu4j>79.1</version.icu4j>
         <version.junit>6.1.3</version.junit>
-        <version.node>v26.14.0</version.node>
+        <version.node>v26.15.0</version.node>
         <version.patternfly>6.7.0</version.patternfly>
 
         <!-- Plugin versions -->
