@@ -146,10 +146,13 @@
                     <version>${version.editorconfig.plugin}</version>
                     <configuration>
                         <excludes>
+                            <exclude>.claude/**</exclude>
+                            <exclude>.serena/**</exclude>
+                            <exclude>.superpowers/**</exclude>
+                            <exclude>.worktrees/**</exclude>
                             <exclude>**/.parcel-cache/**</exclude>
                             <exclude>**/node/**</exclude>
                             <exclude>**/node_modules/**</exclude>
-                            <exclude>docs/**</exclude>
                         </excludes>
                     </configuration>
                 </plugin>
@@ -205,23 +208,14 @@
                             <licenseSet>
                                 <header>build-config/src/main/resources/etc/license.txt</header>
                                 <excludes>
-                                    <exclude>**/*.ftl</exclude>
-                                    <exclude>**/*.js.map</exclude>
-                                    <exclude>**/*.mp4</exclude>
+                                    <exclude>.claude/**</exclude>
+                                    <exclude>.serena/**</exclude>
+                                    <exclude>.superpowers/**</exclude>
+                                    <exclude>.worktrees/**</exclude>
                                     <exclude>**/*.pem</exclude>
-                                    <exclude>**/*.png</exclude>
                                     <exclude>**/*license*.txt</exclude>
-                                    <exclude>**/.dockerignore</exclude>
                                     <exclude>**/.npmignore</exclude>
                                     <exclude>**/.parcel-cache/**</exclude>
-                                    <exclude>**/Dockerfile*</exclude>
-                                    <exclude>**/banner.txt</exclude>
-                                    <exclude>**/cert.pem</exclude>
-                                    <exclude>**/js-cookie.js</exclude>
-                                    <exclude>**/key.pem</exclude>
-                                    <exclude>**/node/**</exclude>
-                                    <exclude>**/node_modules/**</exclude>
-                                    <exclude>**/package-lock.json</exclude>
                                     <exclude>**/pnpm-lock.yaml</exclude>
                                     <exclude>**/src/demo/java/**</exclude>
                                     <exclude>**/src/main/java/org/patternfly/core/Version.java</exclude>
@@ -233,11 +227,7 @@
                                     <exclude>**/src/main/java/org/patternfly/showcase/ResourceBundle.java</exclude>
                                     <exclude>**/src/main/java/org/patternfly/token/Token.java</exclude>
                                     <exclude>**/src/main/resources/META-INF/externs/**</exclude>
-                                    <exclude>LICENSE</exclude>
-                                    <exclude>README.md</exclude>
-                                    <exclude>degraph-style.json</exclude>
                                     <exclude>dependency-graph.dot</exclude>
-                                    <exclude>docs/**</exclude>
                                 </excludes>
                             </licenseSet>
                         </licenseSets>
@@ -265,6 +255,34 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
+                    <configuration>
+                        <rules>
+                            <bannedRepositories>
+                                <message>To build this project, don't use maven repositories over HTTP. Please use HTTPS
+                                    in your settings.xml or run the build with property insecure.repositories=WARN
+                                </message>
+                                <level>ERROR</level>
+                                <bannedRepositories>
+                                    <bannedRepository>http://*</bannedRepository>
+                                </bannedRepositories>
+                                <bannedPluginRepositories>
+                                    <bannedPluginRepository>http://*</bannedPluginRepository>
+                                </bannedPluginRepositories>
+                            </bannedRepositories>
+                            <requireMavenVersion>
+                                <message>To build this project Maven ${maven.min.version} (or greater) is required.
+                                    Please install it.
+                                </message>
+                                <version>${maven.min.version}</version>
+                            </requireMavenVersion>
+                            <requireJavaVersion>
+                                <message>To build this project JDK ${maven.compiler.release} (or greater) is required.
+                                    Please install it.
+                                </message>
+                                <version>${maven.compiler.release}</version>
+                            </requireJavaVersion>
+                        </rules>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -366,34 +384,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-enforcer-plugin</artifactId>
-                        <configuration>
-                            <rules>
-                                <bannedRepositories>
-                                    <message>To build this project, don't use maven repositories over HTTP. Please use HTTPS
-                                        in your settings.xml or run the build with property insecure.repositories=WARN
-                                    </message>
-                                    <level>ERROR</level>
-                                    <bannedRepositories>
-                                        <bannedRepository>http://*</bannedRepository>
-                                    </bannedRepositories>
-                                    <bannedPluginRepositories>
-                                        <bannedPluginRepository>http://*</bannedPluginRepository>
-                                    </bannedPluginRepositories>
-                                </bannedRepositories>
-                                <requireMavenVersion>
-                                    <message>To build this project Maven ${maven.min.version} (or greater) is required.
-                                        Please install it.
-                                    </message>
-                                    <version>${maven.min.version}</version>
-                                </requireMavenVersion>
-                                <requireJavaVersion>
-                                    <message>To build this project JDK ${maven.compiler.release} (or greater) is required.
-                                        Please install it.
-                                    </message>
-                                    <version>${maven.compiler.release}</version>
-                                </requireJavaVersion>
-                            </rules>
-                        </configuration>
                         <executions>
                             <execution>
                                 <id>enforcer-enforce</id>

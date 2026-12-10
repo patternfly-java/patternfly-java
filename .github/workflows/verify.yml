@@ -21,4 +21,4 @@ jobs:
           cache: maven
       - run: $MVN install
         working-directory: bom
-      - run: $MVN verify -P showcase -DskipJ2CL
+      - run: $MVN verify -P check,showcase -DskipJ2CL
