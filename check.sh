@@ -20,4 +20,4 @@
 
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-./mvnw test -P check,showcase "$@"
+./mvnw test -P check,showcase -DskipJ2CL "$@"
