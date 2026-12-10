@@ -34,6 +34,8 @@
     <properties>
         <!-- Dependency versions -->
         <version.j2cl.processors>0.12</version.j2cl.processors>
+        <!-- Fast, unoptimized output for development. The prod profile switches to ADVANCED_OPTIMIZATIONS. -->
+        <j2cl.compilationLevel>BUNDLE_JAR</j2cl.compilationLevel>
     </properties>
 
     <dependencies>
@@ -179,6 +181,7 @@
                 <groupId>org.treblereel.j2cl.plugin</groupId>
                 <artifactId>j2cl-maven-plugin</artifactId>
                 <configuration>
+                    <compilationLevel>${j2cl.compilationLevel}</compilationLevel>
                     <initialScriptFilename>showcase.js</initialScriptFilename>
                     <webappDirectory>${project.build.directory}/showcase</webappDirectory>
                 </configuration>
@@ -218,6 +221,9 @@
         </profile>
         <profile>
             <id>prod</id>
+            <properties>
+                <j2cl.compilationLevel>ADVANCED_OPTIMIZATIONS</j2cl.compilationLevel>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
