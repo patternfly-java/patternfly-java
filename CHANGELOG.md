@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Format timestamps with the default locale of Elemento intl (set by `I18n.load()`) if no locale is set explicitly, and localize the UTC suffixes ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
 - Show the percentage between `min()` and `max()` as the default label of progress bars, like PatternFly React, instead of the raw value followed by "%" ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
 - Adjust default texts: capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert"), use "Finder" as the aria-label of the finder, and localize the theme selector options ([#590](https://github.com/patternfly-java/patternfly-java/issues/590), [#593](https://github.com/patternfly-java/patternfly-java/issues/593))
-- Upgrade Elemento from 2.6.0 to 2.8.1
+- Upgrade Elemento from 2.6.0 to 2.8.2
 
 ### Fixed
 
