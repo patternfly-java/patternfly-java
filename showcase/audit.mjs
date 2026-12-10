@@ -32,18 +32,28 @@ function currentIgnored() {
 }
 
 function auditGhsas() {
-    // Temporarily strip ignoreGhsas entries so pnpm audit reports ALL vulnerabilities,
+    // Temporarily strip the audit.ignore entries so pnpm audit reports ALL vulnerabilities,
     // not just unignored ones. Without this, ignored entries look "stale" every run.
+    // Use an empty list ("ignore: []"), not an empty key: pnpm rejects "ignore:" without a value.
     const original = readFileSync(WORKSPACE, "utf8");
-    const stripped = original.replace(/^(\s+ignoreGhsas:\n)((?:\s+-\s+GHSA-[a-z0-9-]+\n)*)/m, "$1");
+    const stripped = original.replace(
+        /^audit:\n(\s+)ignore:\n(?:\s+-\s+GHSA-[a-z0-9-]+\n)*/m,
+        (match, indent) => `audit:\n${indent}ignore: []\n`,
+    );
     writeFileSync(WORKSPACE, stripped);
     let output;
     try {
         output = execSync("pnpm audit 2>&1", { encoding: "utf8" });
     } catch (e) {
+        // pnpm audit exits with a non-zero code if it finds vulnerabilities
         output = e.stdout || "";
     } finally {
         writeFileSync(WORKSPACE, original);
+    }
+    // Never treat a failed audit as "no vulnerabilities": that would remove all ignore entries.
+    if (!/vulnerabilities found|No known vulnerabilities found/.test(output)) {
+        console.error("pnpm audit did not produce a report. Nothing was changed. Output:\n" + output);
+        process.exit(1);
     }
     const matches = output.match(/GHSA-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+/g);
     return [...new Set(matches || [])].sort((a, b) => a.localeCompare(b));
@@ -52,14 +62,13 @@ function auditGhsas() {
 function addIgnoreEntries(missing) {
     let content = readFileSync(WORKSPACE, "utf8");
     // Replace empty list syntax with a block list header so entries can be appended
-    content = content.replace(/ignoreGhsas: \[]\n/, "ignoreGhsas:\n");
-    const marker = "ignoreGhsas:\n";
-    const idx = content.indexOf(marker);
-    if (idx === -1) {
-        console.error("Could not find 'ignoreGhsas:' section in", WORKSPACE);
+    content = content.replace(/^(audit:\n\s+ignore:) \[]\n/m, "$1\n");
+    const section = /^audit:\n\s+ignore:\n/m.exec(content);
+    if (section === null) {
+        console.error("Could not find the 'audit.ignore' section in", WORKSPACE);
         process.exit(1);
     }
-    const insertionPoint = content.indexOf("\n\n", idx);
+    const insertionPoint = content.indexOf("\n\n", section.index);
     const newEntries = missing.map((id) => `    - ${id}`).join("\n");
     const updated = content.slice(0, insertionPoint) + "\n" + newEntries + content.slice(insertionPoint);
     writeFileSync(WORKSPACE, updated);
@@ -71,8 +80,8 @@ function removeStaleEntries(stale) {
         content = content.replace(new RegExp(`^\\s*- ${id}\\n`, "m"), "");
     }
     // If no GHSA entries remain, use an empty list so pnpm can parse the YAML
-    if (!content.match(/ignoreGhsas:\n\s+-\s+GHSA-/)) {
-        content = content.replace(/ignoreGhsas:\n/, "ignoreGhsas: []\n");
+    if (!/^audit:\n\s+ignore:\n\s+-\s+GHSA-/m.test(content)) {
+        content = content.replace(/^(audit:\n\s+ignore:)\n/m, "$1 []\n");
     }
     writeFileSync(WORKSPACE, content);
 }

@@ -27,8 +27,8 @@ ignoredBuiltDependencies:
 # We only import CSS files from this package — none of its JS code paths (template compilation,
 # codesandbox integration, HTTP clients) are executed at build time or runtime.
 # These are safe to ignore until the upstream package updates its dependencies.
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     - GHSA-2883-xcg3-v3hh
     - GHSA-2jg2-4ch7-h545
     - GHSA-2p57-rm9w-gvfp
@@ -121,6 +121,9 @@ auditConfig:
     - GHSA-xjpj-3mr7-gcpf
     - GHSA-xw65-4hp5-5hc7
     - GHSA-xx6v-rp6x-q39c
+    - GHSA-2xp8-p559-r942
+    - GHSA-4x64-245j-54h4
+    - GHSA-9j36-46c5-8qff
 
 # @patternfly/documentation-framework declares peer dependencies on React packages
 # that we don't use — we only import CSS files from it.
