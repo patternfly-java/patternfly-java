@@ -8,29 +8,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Add typed message bundles for user-facing texts based on Elemento i18n: `ComponentMessages`, `FinderMessages` and `CodeEditorMessages` (namespace `pfj`). PatternFly Java ships English only; applications can translate the `pfj.*` keys in their own message catalogs ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
-- Add an internationalization page to the website ([#594](https://github.com/patternfly-java/patternfly-java/issues/594))
+- Add typed message bundles based on Elemento i18n for all user-facing texts: `ComponentMessages`, `FinderMessages` and `CodeEditorMessages` (namespace `pfj`). PatternFly Java ships English only; applications translate the `pfj.*` keys in their own message catalogs or with catalog artifacts. See the new [internationalization](https://patternfly-java.github.io/concepts/i18n) page ([#588](https://github.com/patternfly-java/patternfly-java/issues/588), [#594](https://github.com/patternfly-java/patternfly-java/issues/594))
 
 ### Changed
 
-- **Breaking:** Applications must import `@elemento-java/i18n` (and install its peer dependencies `intl-messageformat` and `dompurify`) before the J2CL or GWT application is loaded, even if it only uses English. `@patternfly-java/core` declares it as a peer dependency. See the new [internationalization](https://patternfly-java.github.io/concepts/i18n) page ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
-- Upgrade Elemento from 2.7.1 to 2.8.1
-- Move the plain user-facing texts of the components (aria-labels, visible defaults, screen-reader texts and placeholders) to `ComponentMessages`, including shared messages for generic texts like "Close", "Loading...", "Error" and "Copy to clipboard" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
-- Move composed texts to whole-sentence messages in `ComponentMessages`: alert, notification drawer, helper text and wizard step statuses use ICU `select` on the severity or status, the label group overflow text uses an ICU plural, and the theme selector options are localized ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
-- Render the pagination range ("1 - 20 of 536") from rich-text messages, so translations can change the word order; numbers are formatted for the current locale ([#591](https://github.com/patternfly-java/patternfly-java/issues/591))
-- Format the numbers in the default texts of badges ("99+"), progress bars ("33%") and page size options ("10 per page") for the current locale ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
+- **Breaking:** Applications must install `@elemento-java/i18n` with its peer dependencies `intl-messageformat` and `dompurify`, and import it before the J2CL or GWT application is loaded, even if they only use English. `@patternfly-java/core` declares it as a peer dependency ([#588](https://github.com/patternfly-java/patternfly-java/issues/588))
+- **Breaking:** Rename `FileUpload` and `fileUpload(String)` to `SimpleFileUpload` and `simpleFileUpload(String)`
 - **Breaking:** Replace the public field `PageSize.text` with the method `PageSize.text()`, which returns a localized text ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
-- The default label of a progress bar shows the percentage between `min()` and `max()`, like PatternFly React, instead of the raw value followed by "%" ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
+- Move the aria-labels, screen-reader texts, placeholders and visible defaults of all components and extensions to message bundles. Generic texts like "Close", "Loading...", "Error" and "Copy to clipboard" are shared messages; composed texts are whole-sentence ICU messages, using `select` for severities and statuses and a plural for the label group overflow ([#589](https://github.com/patternfly-java/patternfly-java/issues/589), [#590](https://github.com/patternfly-java/patternfly-java/issues/590), [#593](https://github.com/patternfly-java/patternfly-java/issues/593))
+- Format numbers in default texts for the current locale: the pagination range (now rendered from a rich-text message, so translations can change the word order), the badge limit ("99+"), the progress percentage and the page size options ([#591](https://github.com/patternfly-java/patternfly-java/issues/591), [#592](https://github.com/patternfly-java/patternfly-java/issues/592))
 - Format timestamps with the default locale of Elemento intl (set by `I18n.load()`) if no locale is set explicitly, and localize the UTC suffixes ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
-- Move the user-facing texts of the finder and code editor extensions to `FinderMessages` and the shared messages of `ComponentMessages`; the aria-label of the finder is now "Finder" ([#593](https://github.com/patternfly-java/patternfly-java/issues/593))
-- Capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert" instead of "danger alert") ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
+- Show the percentage between `min()` and `max()` as the default label of progress bars, like PatternFly React, instead of the raw value followed by "%" ([#592](https://github.com/patternfly-java/patternfly-java/issues/592))
+- Adjust default texts: capitalize the severity in alert aria-labels and screen-reader texts ("Danger alert"), use "Finder" as the aria-label of the finder, and localize the theme selector options ([#590](https://github.com/patternfly-java/patternfly-java/issues/590), [#593](https://github.com/patternfly-java/patternfly-java/issues/593))
+- Upgrade Elemento from 2.6.0 to 2.8.1
 
 ### Fixed
 
+- Enable the clear button of the simple file upload as soon as a file is selected
 - Switch the aria-label of the star action in menus with favorites between "starred" and "not starred" ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Unify the loading texts of spinners, empty states, tree views, tables and component progress to "Loading..." ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
 - Use sentence case for the aria-label of the masthead toggle ("Global navigation") ([#589](https://github.com/patternfly-java/patternfly-java/issues/589))
-- Use "error" instead of "danger" as screen-reader text of wizard steps with an error status ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
+- Use "error" instead of "danger" as the screen-reader text of wizard steps with an error status ([#590](https://github.com/patternfly-java/patternfly-java/issues/590))
 
 ## [0.17.0] - 2026-11-30
 
