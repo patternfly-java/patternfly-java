@@ -47,10 +47,6 @@ public class MultipleFileUpload extends BaseComponent<HTMLElement, MultipleFileU
 
     // ------------------------------------------------------ builder
 
-    public MultipleFileUpload methodsReturningAReferenceToItself() {
-        return this;
-    }
-
     @Override
     public MultipleFileUpload that() {
         return this;
