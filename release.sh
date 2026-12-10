@@ -120,6 +120,12 @@ setup_colors
 FINAL_VERSION="${RELEASE_VERSION}"
 SNAPSHOT_VERSION="${NEXT_VERSION}-SNAPSHOT"
 TAG="v${RELEASE_VERSION}"
+RELEASE_BRANCH="main"
+
+[[ $(git branch --show-current) == "${RELEASE_BRANCH}" ]] || die "You must be on branch ${RELEASE_BRANCH} to release"
+git fetch --quiet origin "${RELEASE_BRANCH}" || die "Unable to fetch from origin"
+BEHIND=$(git rev-list --count "HEAD..origin/${RELEASE_BRANCH}")
+[[ ${BEHIND} -eq 0 ]] || die "Branch ${RELEASE_BRANCH} is ${BEHIND} commit(s) behind origin. Please pull first"
 
 is_semver "${RELEASE_VERSION}" || die "Release version is not a semantic version"
 is_semver "${NEXT_VERSION}" || die "Next version is not a semantic version"
@@ -138,10 +144,6 @@ msg "   3. Create a tag for ${CYAN}${TAG}${NOFORMAT}"
 msg "   4. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin (which will trigger the ${CYAN}release workflow${NOFORMAT} at GitHub)"
 msg "   5. Bump the version to ${CYAN}${SNAPSHOT_VERSION}${NOFORMAT}"
 msg "   6. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin"
-msg ""
-# TODO: Remove this reminder once @patternfly-java/codeeditor has been published by the release workflow
-msg "${YELLOW}Before you continue:${NOFORMAT} Make sure the ${CYAN}trusted publisher${NOFORMAT} for ${CYAN}@patternfly-java/codeeditor${NOFORMAT} is set up"
-msg "at https://www.npmjs.com/package/@patternfly-java/codeeditor/access (re-create it if it expired)."
 msg ""
 echo "Do you wish to continue?"
 select yn in "Yes" "No"; do
