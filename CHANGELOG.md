@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-10
+
 ### Added
 
 - Add typed message bundles based on Elemento i18n for all user-facing texts: `ComponentMessages`, `FinderMessages` and `CodeEditorMessages` (namespace `pfj`). PatternFly Java ships English only; applications translate the `pfj.*` keys in their own message catalogs or with catalog artifacts. See the new [internationalization](https://patternfly-java.github.io/concepts/i18n) page ([#588](https://github.com/patternfly-java/patternfly-java/issues/588), [#594](https://github.com/patternfly-java/patternfly-java/issues/594))
@@ -1538,7 +1540,8 @@ Stay tuned for more to come...
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.15.1...v0.16.0
