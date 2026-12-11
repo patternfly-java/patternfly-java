@@ -202,8 +202,8 @@ importers:
   .:
     dependencies:
       '@elemento-java/i18n':
-        specifier: ^2.8.1
-        version: 2.8.1(dompurify@3.5.1)(intl-messageformat@12.2.1)
+        specifier: 2.8.2
+        version: 2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)
       '@github/relative-time-element':
         specifier: ^5.5.0
         version: 5.5.0
@@ -826,13 +826,14 @@ packages:
     resolution: {integrity: sha512-dBVuXR082gk3jsFp7Rd/JI4kytwGHecnCoTtXFb7DB6CNHp4rg5k1bhg0nWdLGLnOV71lmDzGQaLMy8iPLY0pw==}
     engines: {node: '>=10.0.0'}
 
-  '@elemento-java/i18n@2.8.1':
-    resolution: {integrity: sha512-mHfIUlMQ9kT+yO3mHtyHNhubuKfl3OnDCzcC6C5c7CbxpPKrB5GzoKQLN0uBAGLhukKzxLZwP4CuO7kkNudL2g==}
+  '@elemento-java/i18n@2.8.2':
+    resolution: {integrity: sha512-bHvWdHznqQtarP5jz2qd0pf14sn5KwVp9gozN2/tABWT5msTdj0hOMdFBE/uHRVRCNdwrzq6j/Bi8uFR8MqpTQ==}
     peerDependencies:
+      dompurify: ^3.5.1
       intl-messageformat: ^12.2.1
 
-  '@elemento-java/safehtml@2.8.1':
-    resolution: {integrity: sha512-ZgNLSCaK3nvl+Unp5TmZ9cY/GZAQ2kP8q2MYt4sawRu0VorBiOJw0g8dsTSV8isSww1hGqzFcDtSlX2UuWvwxg==}
+  '@elemento-java/safehtml@2.8.2':
+    resolution: {integrity: sha512-ZdsGVgiURC+HpzEU2agcQAtlE6QbYlUMEBQm5BL3sPjyZCzlFWCUpO3pcAWnLo2yNGFD3d07Mnpq4/oNcXqxFg==}
     peerDependencies:
       dompurify: ^3.5.1
 
@@ -6889,14 +6890,13 @@ snapshots:
 
   '@discoveryjs/json-ext@0.5.7': {}
 
-  '@elemento-java/i18n@2.8.1(dompurify@3.5.1)(intl-messageformat@12.2.1)':
+  '@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)':
     dependencies:
-      '@elemento-java/safehtml': 2.8.1(dompurify@3.5.1)
+      '@elemento-java/safehtml': 2.8.2(dompurify@3.5.1)
+      dompurify: 3.5.1
       intl-messageformat: 12.2.1
-    transitivePeerDependencies:
-      - dompurify
 
-  '@elemento-java/safehtml@2.8.1(dompurify@3.5.1)':
+  '@elemento-java/safehtml@2.8.2(dompurify@3.5.1)':
     dependencies:
       dompurify: 3.5.1
 
