@@ -20,7 +20,7 @@
     "intl-messageformat": "^12.2.1"
   },
   "devDependencies": {
-    "@patternfly/documentation-framework": "6.55.1",
+    "@patternfly/documentation-framework": "6.55.3",
     "@shikijs/rehype": "4.6.1",
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
