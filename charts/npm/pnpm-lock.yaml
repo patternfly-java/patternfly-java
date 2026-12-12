@@ -199,7 +199,7 @@ importers:
     dependencies:
       '@patternfly/react-charts':
         specifier: 8.7.0
-        version: 8.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(victory-area@37.4.1(react@19.3.1))(victory-axis@37.4.1(react@19.3.1))(victory-bar@37.4.1(react@19.3.1))(victory-box-plot@37.4.1(react@19.3.1))(victory-chart@37.4.1(react@19.3.1))(victory-core@37.4.1(react@19.3.1))(victory-create-container@37.4.1(react@19.3.1))(victory-cursor-container@37.4.1(react@19.3.1))(victory-group@37.4.1(react@19.3.1))(victory-legend@37.4.1(react@19.3.1))(victory-line@37.4.1(react@19.3.1))(victory-pie@37.4.1(react@19.3.1))(victory-scatter@37.4.1(react@19.3.1))(victory-stack@37.4.1(react@19.3.1))(victory-tooltip@37.4.1(react@19.3.1))(victory-voronoi-container@37.4.1(react@19.3.1))(victory-zoom-container@37.4.1(react@19.3.1))
+        version: 8.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(victory-area@38.2.0(react@19.3.1))(victory-axis@38.2.0(react@19.3.1))(victory-bar@38.2.0(react@19.3.1))(victory-box-plot@38.2.0(react@19.3.1))(victory-chart@38.2.0(react@19.3.1))(victory-core@38.2.0(react@19.3.1))(victory-create-container@38.2.0(react@19.3.1))(victory-cursor-container@38.2.0(react@19.3.1))(victory-group@38.2.0(react@19.3.1))(victory-legend@38.2.0(react@19.3.1))(victory-line@38.2.0(react@19.3.1))(victory-pie@38.2.0(react@19.3.1))(victory-scatter@38.2.0(react@19.3.1))(victory-stack@38.2.0(react@19.3.1))(victory-tooltip@38.2.0(react@19.3.1))(victory-voronoi-container@38.2.0(react@19.3.1))(victory-zoom-container@38.2.0(react@19.3.1))
       '@patternfly/react-styles':
         specifier: 6.7.0
         version: 6.7.0
@@ -225,56 +225,56 @@ importers:
         specifier: 2.9.1
         version: 2.9.1
       victory-area:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-axis:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-bar:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-box-plot:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-chart:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-core:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-create-container:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-cursor-container:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-group:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-legend:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-line:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-pie:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-scatter:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-stack:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-tooltip:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-voronoi-container:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
       victory-zoom-container:
-        specifier: 37.4.1
-        version: 37.4.1(react@19.3.1)
+        specifier: 38.2.0
+        version: 38.2.0(react@19.3.1)
     devDependencies:
       rimraf:
         specifier: 6.1.4
@@ -1326,113 +1326,113 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  victory-area@37.4.1:
-    resolution: {integrity: sha512-eHtyL85dlAVQy11cHM5jkenwvEOtUyiC1ZnQTGu85SM3qaamWeC0ASZb+/cAdU9pjdzwY4eMlhYLch8RRBD1eA==}
+  victory-area@38.2.0:
+    resolution: {integrity: sha512-Uk9JaDMM87Fo7/SDy+fcG79+9HzhCsBnf9kgUxzIUmkpUEMZNita0wMQyM6mPemC8nvq8CHumE6Xh7zk6p0gNg==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-axis@37.4.1:
-    resolution: {integrity: sha512-oo0nbMC5o3RQMsHXJVRzJAu5bjTPlIP/01j1IJjr5s2XpLPii6mLQuissQPhyx8rANZi4D0CUFTfdbLHp+TGyw==}
+  victory-axis@38.2.0:
+    resolution: {integrity: sha512-OptRqnx3ELTa3pniZGU7BAmKBop+skR7UlQy2qpJnqKamyAbzr+uTfKIyzxxsxXPmMCDZFK2Y7TJyKl1D6CkuA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-bar@37.4.1:
-    resolution: {integrity: sha512-qpMMI0LF9q5IUhN7x8egifwod7VhphLUjZiVcVoHtZq4T2G/Jdt4shcB5/rETG1jLCEvBuCsFeUuo8B8hwnR3g==}
+  victory-bar@38.2.0:
+    resolution: {integrity: sha512-hReTCoLpzUxAm5TDJ/oyFZUoBq240xHUYpLY2QUQVTHiM3lsAwbGH0BQA2qxvuZwJM3fVYLUJc/I+D/hmtD6Ng==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-box-plot@37.4.1:
-    resolution: {integrity: sha512-YwyurAIINnuwtoetVS4YckwrwWffcdDURXjVLv9AzZc/7s4KXGjyvMbvwrrMcV49ZDnT8/eRYw//2MdTiSFbyA==}
+  victory-box-plot@38.2.0:
+    resolution: {integrity: sha512-3Tzvpqvt2kM6MqjuWgUIpkWnt3Y71KoDmOhR1vHzHJk0t7MfzHSddQS5wo3xsnd6W4FZorXJMCMTl6wQK/Kjpw==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-brush-container@37.4.1:
-    resolution: {integrity: sha512-dwV9pbFXyXTaGRl3EiLj10S7q8/YtXz2Hd88TmagiTi64ehXaj1RzhM4VPAGoDxVPlVM85MCratjl3qpMoAcvw==}
+  victory-brush-container@38.2.0:
+    resolution: {integrity: sha512-fKonq0MGrQxE2v/9Uwhr8sCtbHNiAkFP9x/rNifW7IKV4oDuRRBdP6AyBgLAPH37fn+X6/mx+fXiFZCImkv6pA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-chart@37.4.1:
-    resolution: {integrity: sha512-TH3mXctrni+iKtV0dtUvSCaPGar0p/7eQM7ase978ZisXcFFrffIyMCVRABIQQQ3W0SfeFQpxmwo0egY/Df1YA==}
+  victory-chart@38.2.0:
+    resolution: {integrity: sha512-x0ZjJNvvLR2zD3w//ERSh2NOYHUXlQXSP8RWMlMCOUI0qWXNkztBWrH+OLg+v4QgMczxBaApPasRm/ZMI9juHw==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-core@37.4.1:
-    resolution: {integrity: sha512-K7Yzrla6BtGpIaWu5U7BgTqtbJg450bYJNy/aMl6lv0u17/t1khGg6eWatsJbdhsBwDHMxEQeEDLb6jNWVdaSQ==}
+  victory-core@38.2.0:
+    resolution: {integrity: sha512-S3c/5b7VKxlIlnyy2WihzB2dld8b7WGudAsI9kWLp7QPXrJU7ZsMEVS/bV7rR7u30z7Cn0p/0IPK5n4+tPMQ2A==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-create-container@37.4.1:
-    resolution: {integrity: sha512-Trt9qDiHWbyNcmrVmjd2OX90lWppbwkehwU6IQUM1SVexgAxLEpLpbmMCfjkzVOR4TzphxkSdBd1vbAUjG3Vig==}
+  victory-create-container@38.2.0:
+    resolution: {integrity: sha512-tbXYhssBkk5uUhz9zHEwgBPVfwuyxJmSMk8VSxEu54qLEZbAD8lEAto6bkQ7oX4zLLp2ezx99ezDToWpUY8GXQ==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-cursor-container@37.4.1:
-    resolution: {integrity: sha512-mTEJpB9E/TBREt6DqXTogjsCutXVtXfaLaexSc0uwBXPLw+E0HnN5u/O9/7xd020r0447G0XOuv+N5d1nhhBcw==}
+  victory-cursor-container@38.2.0:
+    resolution: {integrity: sha512-JfsL6wWiA1BJAhpXPerSk0ZyR5WU74wg3C1uOeavYyfRS0qdZ6nOOhcv7VLp+oA974JRmd/YmOT849+NyPcHXA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-group@37.4.1:
-    resolution: {integrity: sha512-7wVHN6tz73iVRqIZEeUcRfEF08A8Ewswa4RKL0h5BJ3aB/22NdpmrkiiiGyigZEoCE+hNZ+aQYRmiCHTYiEb4w==}
+  victory-group@38.2.0:
+    resolution: {integrity: sha512-vVTgh22GiyZQJXSGsiFR6GJl/He7kYYBtbsaawKq6GdCrMxNUnVF/yZop4lRT51SlA7rx0U7bFX3HY2w7HUGXg==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-legend@37.4.1:
-    resolution: {integrity: sha512-CgviAyUWz7/cgF2F4u/mdc/OWGDfuVjjWMDutJlYAnQmA4QMdP/ZZL0D68Um9Eqh2KTt2p+W2U5bDz/lNfETTw==}
+  victory-legend@38.2.0:
+    resolution: {integrity: sha512-IYloYWCTI1/1oqJ9Ofmf7sjIfSeM2W1XKjE5AnptYSnRQmE+pE3hzJR76CmMLiuNz7r0QPh8Lwm8kN9L6JQEmw==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-line@37.4.1:
-    resolution: {integrity: sha512-BzhVIHcO+JtzXLYsV0Paetm4zJsq3GoRQ/wgZYBauzKANVzjQHhTxMZ0Jl8dMMyDceN0X5dRftVMxBc65RNXVQ==}
+  victory-line@38.2.0:
+    resolution: {integrity: sha512-eht0jNe5q0lZGbOh6M5nmFO/CF8n5loLMJzyPjkcSofZYykNdg32La37Xw5AMhCZL63i2jjsK5XVCJVTtLUHYA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-pie@37.4.1:
-    resolution: {integrity: sha512-FrYRn3n+B9117S2HIZUJzLd4PdN26eizqAAVVRjtHBUt9uCWOPA91im2B5kfNZpfLjt9ElwxtNTIFWVNXtJEkQ==}
+  victory-pie@38.2.0:
+    resolution: {integrity: sha512-PUzC9gh+DmAEyMRZuLFrCGNXy0B1ygsf26zGj/wHflVUxLh2bMFurvvjbjKZfbNiD6bqlyWVGO9Fw4JvuB14oQ==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-polar-axis@37.4.1:
-    resolution: {integrity: sha512-7YTcZCAp4uY8Zfp/QFOH5biwvs6nBIUREQoF8OOScX0bSHU/HUhO4mqiOnBKQO5GsHD8jHXY6B2bA0imHy3n8A==}
+  victory-polar-axis@38.2.0:
+    resolution: {integrity: sha512-Bg03mnIkJMpvWEezsk0igctKBpt8/swOjdpcWHIjJZNGtSIarL9zBu6tcW+/4Ps/5qrJ/v67SofXVdPBmiWMAQ==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-scatter@37.4.1:
-    resolution: {integrity: sha512-3n11PJGdJ5qzxUGRWDnOZX11vVXqEbcfMQD2WLLH/Y87+SYi6AovYmLbodGIWQK6iW31c0KfsBk28dAnaExylw==}
+  victory-scatter@38.2.0:
+    resolution: {integrity: sha512-Uk/qkXYUJUg6/+rxi74At+1VxskoeLrdY21rV9epMKApFQ0nmmnQo9hTRmqgw0Ih9YE4x2kV+mdrhx/1NHtUbA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-selection-container@37.4.1:
-    resolution: {integrity: sha512-wRpS3IEx9Vmcvo+6O5p3cLjPllvpK+Mh+sVaLdPdxF66nKuhwBKqyTyYUK1vTjxzEzhpQuINDzVMrx16+Ypseg==}
+  victory-selection-container@38.2.0:
+    resolution: {integrity: sha512-kuZjgjbG7PMGKAelyo5u70kKuKRBIL9BCDIR4FI9+mGlPEbQYyTDKonouMXC23jjYlsSgO1NgNJ6KoR7gAZjOQ==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-shared-events@37.4.1:
-    resolution: {integrity: sha512-b8dlIbBPz6APi+G2wUEU71mHYKUnxK75Viw7mj64dmTE5esOQvOLFbtqO+MDTsyRVrO9YTCR8WGp8ZQcCP3AVw==}
+  victory-shared-events@38.2.0:
+    resolution: {integrity: sha512-wFZbD4Ha3CS5pR9A9RAIOdcUrhiOgCZ3TvUjQMrn2PJwOlbE0kjJJ3FhGmWfsV5KGOaPTIOfVJn1OKy/QaYD1Q==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-stack@37.4.1:
-    resolution: {integrity: sha512-xaB2iP48WXTwXWF8vDmjSWrjTOrs2pNBWyxq3hZqaKcQYzsd7rLcVpteCD5sq5OVu6cq6srBWjc0L7f07FmZ5A==}
+  victory-stack@38.2.0:
+    resolution: {integrity: sha512-gTei1/qJdwhqqUsyXrzipntP9Lrorl1zawUrpYsDiKyhDQ/LfE+W9VH2hJvZgZVojz+y08hyerARGHvPBgSXMA==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-tooltip@37.4.1:
-    resolution: {integrity: sha512-kYLM17LUvSnF1SXdIuRpPWmeppToRIx+XC8yP9K/0tvX9jpk53p1f2O5YnPPNnPcLzJm69fNFzVvAXJRctD2Vg==}
+  victory-tooltip@38.2.0:
+    resolution: {integrity: sha512-qwuL5QgLaTKHg7aUsmEOh+eLOv4o/NxKV0ehR6vaaUmxb5NAsG+L9UBsHgbgCMHr/FQZTxNWIsMUX33otj744Q==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-vendor@37.4.1:
-    resolution: {integrity: sha512-geV4p2GVfVM9lgm9ZRS3pvsbAPS+BUGhM9W9nPzPHTKi+/+KjNrFXdgP6KkG+XspNZuvcXmchcrtklfuQ4gniw==}
+  victory-vendor@38.2.0:
+    resolution: {integrity: sha512-mgaQhuPudLlQ7EhCNbv2zjcr2NrLlaSB6dbcIk834E0wWuBcic4ROYZ+onNQS0o8MvHGm+RgiD8lyR2RgjH3og==}
 
-  victory-voronoi-container@37.4.1:
-    resolution: {integrity: sha512-8AHJXfmjuPj+MwjOxb6dV6P1y5PbisNV2lyxQcYq7yKx9MpvOB9xMOc23QhBQf/MkeeKZ7mHG8+z8aI3t1L1Wg==}
+  victory-voronoi-container@38.2.0:
+    resolution: {integrity: sha512-9t1HB+mNycffz2mb2Q/ptjmVlcyGlLzO6MMzuDiXIxsomY8SNeZWkpIxT07EdBMUMbUlusgQOWoukphGJvxpPw==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
-  victory-zoom-container@37.4.1:
-    resolution: {integrity: sha512-9aChrIoHdjDR4+zVssKX5qxdtQo95dQH8SfjAmE1rVRLrbhVi9Q3W4Yq3XQiFnjysKIbP7W93K0qM6wzc7bW2g==}
+  victory-zoom-container@38.2.0:
+    resolution: {integrity: sha512-lNpiJpXbGkcL+OprRtsV35Ulci/x0EGD/ZY7GIZK8ciFsueKANpBtdOuKzexyJUS+qlTTd83NduQi4QKcurt9w==}
     peerDependencies:
-      react: '>=16.6.0'
+      react: '>=18'
 
   vite-plus@1.10.0:
     resolution: {integrity: sha512-qJvGJOJLA+8dl7x0r9YPbMnLx8Np4AumgbEq+B/tth/ZcDQCkVevBoqsoqsboVn4f4aKCIKCDgjqptXKaxs5Pg==}
@@ -1668,7 +1668,7 @@ snapshots:
 
   '@oxlint/plugins@1.97.0': {}
 
-  '@patternfly/react-charts@8.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(victory-area@37.4.1(react@19.3.1))(victory-axis@37.4.1(react@19.3.1))(victory-bar@37.4.1(react@19.3.1))(victory-box-plot@37.4.1(react@19.3.1))(victory-chart@37.4.1(react@19.3.1))(victory-core@37.4.1(react@19.3.1))(victory-create-container@37.4.1(react@19.3.1))(victory-cursor-container@37.4.1(react@19.3.1))(victory-group@37.4.1(react@19.3.1))(victory-legend@37.4.1(react@19.3.1))(victory-line@37.4.1(react@19.3.1))(victory-pie@37.4.1(react@19.3.1))(victory-scatter@37.4.1(react@19.3.1))(victory-stack@37.4.1(react@19.3.1))(victory-tooltip@37.4.1(react@19.3.1))(victory-voronoi-container@37.4.1(react@19.3.1))(victory-zoom-container@37.4.1(react@19.3.1))':
+  '@patternfly/react-charts@8.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(victory-area@38.2.0(react@19.3.1))(victory-axis@38.2.0(react@19.3.1))(victory-bar@38.2.0(react@19.3.1))(victory-box-plot@38.2.0(react@19.3.1))(victory-chart@38.2.0(react@19.3.1))(victory-core@38.2.0(react@19.3.1))(victory-create-container@38.2.0(react@19.3.1))(victory-cursor-container@38.2.0(react@19.3.1))(victory-group@38.2.0(react@19.3.1))(victory-legend@38.2.0(react@19.3.1))(victory-line@38.2.0(react@19.3.1))(victory-pie@38.2.0(react@19.3.1))(victory-scatter@38.2.0(react@19.3.1))(victory-stack@38.2.0(react@19.3.1))(victory-tooltip@38.2.0(react@19.3.1))(victory-voronoi-container@38.2.0(react@19.3.1))(victory-zoom-container@38.2.0(react@19.3.1))':
     dependencies:
       '@patternfly/react-styles': 6.7.0
       '@patternfly/react-tokens': 6.7.0
@@ -1678,23 +1678,23 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
     optionalDependencies:
-      victory-area: 37.4.1(react@19.3.1)
-      victory-axis: 37.4.1(react@19.3.1)
-      victory-bar: 37.4.1(react@19.3.1)
-      victory-box-plot: 37.4.1(react@19.3.1)
-      victory-chart: 37.4.1(react@19.3.1)
-      victory-core: 37.4.1(react@19.3.1)
-      victory-create-container: 37.4.1(react@19.3.1)
-      victory-cursor-container: 37.4.1(react@19.3.1)
-      victory-group: 37.4.1(react@19.3.1)
-      victory-legend: 37.4.1(react@19.3.1)
-      victory-line: 37.4.1(react@19.3.1)
-      victory-pie: 37.4.1(react@19.3.1)
-      victory-scatter: 37.4.1(react@19.3.1)
-      victory-stack: 37.4.1(react@19.3.1)
-      victory-tooltip: 37.4.1(react@19.3.1)
-      victory-voronoi-container: 37.4.1(react@19.3.1)
-      victory-zoom-container: 37.4.1(react@19.3.1)
+      victory-area: 38.2.0(react@19.3.1)
+      victory-axis: 38.2.0(react@19.3.1)
+      victory-bar: 38.2.0(react@19.3.1)
+      victory-box-plot: 38.2.0(react@19.3.1)
+      victory-chart: 38.2.0(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-create-container: 38.2.0(react@19.3.1)
+      victory-cursor-container: 38.2.0(react@19.3.1)
+      victory-group: 38.2.0(react@19.3.1)
+      victory-legend: 38.2.0(react@19.3.1)
+      victory-line: 38.2.0(react@19.3.1)
+      victory-pie: 38.2.0(react@19.3.1)
+      victory-scatter: 38.2.0(react@19.3.1)
+      victory-stack: 38.2.0(react@19.3.1)
+      victory-tooltip: 38.2.0(react@19.3.1)
+      victory-voronoi-container: 38.2.0(react@19.3.1)
+      victory-zoom-container: 38.2.0(react@19.3.1)
 
   '@patternfly/react-styles@6.7.0': {}
 
@@ -2239,143 +2239,142 @@ snapshots:
       '@tsrs/win32-arm64': 7.1.0-rc.1
       '@tsrs/win32-x64': 7.1.0-rc.1
 
-  victory-area@37.4.1(react@19.3.1):
+  victory-area@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-      victory-vendor: 37.4.1
+      victory-core: 38.2.0(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-axis@37.4.1(react@19.3.1):
+  victory-axis@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-bar@37.4.1(react@19.3.1):
+  victory-bar@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-      victory-vendor: 37.4.1
+      victory-core: 38.2.0(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-box-plot@37.4.1(react@19.3.1):
+  victory-box-plot@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-      victory-vendor: 37.4.1
+      victory-core: 38.2.0(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-brush-container@37.4.1(react@19.3.1):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.3.1
-      react-fast-compare: 3.2.4
-      victory-core: 37.4.1(react@19.3.1)
-
-  victory-chart@37.4.1(react@19.3.1):
+  victory-brush-container@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-axis: 37.4.1(react@19.3.1)
-      victory-core: 37.4.1(react@19.3.1)
-      victory-polar-axis: 37.4.1(react@19.3.1)
-      victory-shared-events: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-core@37.4.1(react@19.3.1):
+  victory-chart@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-vendor: 37.4.1
+      victory-axis: 38.2.0(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-polar-axis: 38.2.0(react@19.3.1)
+      victory-shared-events: 38.2.0(react@19.3.1)
 
-  victory-create-container@37.4.1(react@19.3.1):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.3.1
-      victory-brush-container: 37.4.1(react@19.3.1)
-      victory-core: 37.4.1(react@19.3.1)
-      victory-cursor-container: 37.4.1(react@19.3.1)
-      victory-selection-container: 37.4.1(react@19.3.1)
-      victory-voronoi-container: 37.4.1(react@19.3.1)
-      victory-zoom-container: 37.4.1(react@19.3.1)
-
-  victory-cursor-container@37.4.1(react@19.3.1):
-    dependencies:
-      lodash: 4.18.1
-      react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-
-  victory-group@37.4.1(react@19.3.1):
+  victory-core@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-core: 37.4.1(react@19.3.1)
-      victory-shared-events: 37.4.1(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-legend@37.4.1(react@19.3.1):
+  victory-create-container@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-brush-container: 38.2.0(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-cursor-container: 38.2.0(react@19.3.1)
+      victory-selection-container: 38.2.0(react@19.3.1)
+      victory-voronoi-container: 38.2.0(react@19.3.1)
+      victory-zoom-container: 38.2.0(react@19.3.1)
 
-  victory-line@37.4.1(react@19.3.1):
+  victory-cursor-container@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-      victory-vendor: 37.4.1
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-pie@37.4.1(react@19.3.1):
+  victory-group@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
-      victory-vendor: 37.4.1
+      react-fast-compare: 3.2.4
+      victory-core: 38.2.0(react@19.3.1)
+      victory-shared-events: 38.2.0(react@19.3.1)
 
-  victory-polar-axis@37.4.1(react@19.3.1):
+  victory-legend@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-scatter@37.4.1(react@19.3.1):
+  victory-line@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-selection-container@37.4.1(react@19.3.1):
+  victory-pie@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-vendor: 38.2.0
 
-  victory-shared-events@37.4.1(react@19.3.1):
+  victory-polar-axis@38.2.0(react@19.3.1):
+    dependencies:
+      lodash: 4.18.1
+      react: 19.3.1
+      victory-core: 38.2.0(react@19.3.1)
+
+  victory-scatter@38.2.0(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      victory-core: 38.2.0(react@19.3.1)
+
+  victory-selection-container@38.2.0(react@19.3.1):
+    dependencies:
+      lodash: 4.18.1
+      react: 19.3.1
+      victory-core: 38.2.0(react@19.3.1)
+
+  victory-shared-events@38.2.0(react@19.3.1):
     dependencies:
       json-stringify-safe: 5.0.1
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-stack@37.4.1(react@19.3.1):
+  victory-stack@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-core: 37.4.1(react@19.3.1)
-      victory-shared-events: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-shared-events: 38.2.0(react@19.3.1)
 
-  victory-tooltip@37.4.1(react@19.3.1):
+  victory-tooltip@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
-  victory-vendor@37.4.1:
+  victory-vendor@38.2.0:
     dependencies:
       '@types/d3-array': 3.2.2
       '@types/d3-ease': 3.0.2
@@ -2392,20 +2391,20 @@ snapshots:
       d3-time: 3.1.1
       d3-timer: 3.0.2
 
-  victory-voronoi-container@37.4.1(react@19.3.1):
+  victory-voronoi-container@38.2.0(react@19.3.1):
     dependencies:
       delaunay-find: 0.0.6
       lodash: 4.18.1
       react: 19.3.1
       react-fast-compare: 3.2.4
-      victory-core: 37.4.1(react@19.3.1)
-      victory-tooltip: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
+      victory-tooltip: 38.2.0(react@19.3.1)
 
-  victory-zoom-container@37.4.1(react@19.3.1):
+  victory-zoom-container@38.2.0(react@19.3.1):
     dependencies:
       lodash: 4.18.1
       react: 19.3.1
-      victory-core: 37.4.1(react@19.3.1)
+      victory-core: 38.2.0(react@19.3.1)
 
   vite-plus@1.10.0(@vitest/ui@5.1.2):
     dependencies:
