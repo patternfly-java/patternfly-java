@@ -55,7 +55,7 @@
     "victory-zoom-container": "37.4.1"
   },
   "devDependencies": {
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
