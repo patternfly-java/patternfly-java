@@ -36,5 +36,5 @@
   "peerDependencies": {
     "@patternfly/patternfly": "^6.6.1"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
