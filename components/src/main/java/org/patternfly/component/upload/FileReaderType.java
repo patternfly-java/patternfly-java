@@ -15,7 +15,15 @@
  */
 package org.patternfly.component.upload;
 
+/**
+ * Defines how the content of an uploaded file is read. Without a file reader type, the file is not read at all and only the
+ * file change handlers are called.
+ */
 public enum FileReaderType {
 
-    text, dataURL;
+    /** Reads the file content as text. */
+    text,
+
+    /** Reads the file content as data URL (base64 encoded). */
+    dataURL
 }

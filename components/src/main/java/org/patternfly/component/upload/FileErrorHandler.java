@@ -22,8 +22,21 @@ import elemental2.dom.Event;
 import elemental2.dom.File;
 import elemental2.dom.HTMLElement;
 
+/**
+ * Handler called when reading the content of a file failed.
+ *
+ * @param <T> the type of the file upload component
+ */
 @FunctionalInterface
 public interface FileErrorHandler<T extends BaseComponent<HTMLElement, T>> {
 
+    /**
+     * Called when the file reader reports an error.
+     *
+     * @param event     the event that triggered the read operation (the change event of the file input or the drop event)
+     * @param component the file upload component
+     * @param file      the file that could not be read
+     * @param error     the error reported by the file reader
+     */
     void onRead(Event event, T component, File file, DOMError error);
 }

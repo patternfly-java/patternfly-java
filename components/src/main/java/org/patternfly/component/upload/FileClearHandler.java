@@ -21,8 +21,21 @@ import elemental2.dom.Event;
 import elemental2.dom.File;
 import elemental2.dom.HTMLElement;
 
+/**
+ * Handler called when a file upload component is cleared, either by clicking the clear button or by calling the clear API of
+ * the component.
+ *
+ * @param <T> the type of the file upload component
+ */
 @FunctionalInterface
 public interface FileClearHandler<T extends BaseComponent<HTMLElement, T>> {
 
+    /**
+     * Called for each file that is cleared.
+     *
+     * @param event     the event that triggered the clear operation
+     * @param component the file upload component
+     * @param file      the file that has been cleared
+     */
     void onClear(Event event, T component, File file);
 }

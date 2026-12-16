@@ -40,6 +40,14 @@ import static org.jboss.elemento.EventType.drop;
 import static org.jboss.elemento.InputType.file;
 import static org.patternfly.style.Classes.modifier;
 
+/**
+ * Internal helper that implements the file handling shared by the file upload components: the hidden file input, drag and
+ * drop support, validation of the file type and size, reading the file content, and managing the event handlers.
+ * <p>
+ * Only the first selected or dropped file is processed.
+ *
+ * @param <T> the type of the file upload component
+ */
 class FileUpload<T extends BaseComponent<HTMLElement, T>> {
 
     private static final String FILE_INPUT_STYLE = "border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: 0px -1px -1px 0px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;";

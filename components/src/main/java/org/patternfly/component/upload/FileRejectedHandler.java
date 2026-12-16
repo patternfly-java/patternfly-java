@@ -21,9 +21,21 @@ import elemental2.dom.Event;
 import elemental2.dom.File;
 import elemental2.dom.HTMLElement;
 
-/** Handler called when a file was rejected because of its type or size. */
+/**
+ * Handler called when a file was rejected because of its type or size.
+ *
+ * @param <T> the type of the file upload component
+ */
 @FunctionalInterface
 public interface FileRejectedHandler<T extends BaseComponent<HTMLElement, T>> {
 
+    /**
+     * Called when a selected or dropped file has been rejected.
+     *
+     * @param event     the event that triggered the upload (the change event of the file input or the drop event)
+     * @param component the file upload component
+     * @param file      the rejected file
+     * @param reason    the reason why the file has been rejected
+     */
     void onRejected(Event event, T component, File file, FileRejectionReason reason);
 }

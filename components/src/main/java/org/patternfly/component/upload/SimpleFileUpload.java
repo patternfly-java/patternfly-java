@@ -80,9 +80,14 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         Required<HTMLElement, SimpleFileUpload>,
         Validatable<HTMLElement, SimpleFileUpload> {
 
-
     // ------------------------------------------------------ factory
 
+    /**
+     * Creates a new simple file upload component. The ID is used for the hidden file input and to derive the IDs of the
+     * filename input, the upload and clear buttons, and the file details textarea.
+     *
+     * @param id the ID of the file input
+     */
     public static SimpleFileUpload simpleFileUpload(String id) {
         return new SimpleFileUpload(id);
     }
@@ -156,13 +161,11 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
             detailsTextArea.textArea().element().readOnly = false;
             clearButton.disabled();
         });
-
         onFileReadStart((e, c, f) -> {
             resetValidation();
             clearButton.disabled();
             handle = setTimeout(__ -> loading(true), LOADING_TIMEOUT);
         });
-
         onFileChange((e, c, file) -> {
             clearButton.disabled(false);
             filenameInput.value(file.name);
@@ -177,14 +180,12 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
             }
             details(data);
         });
-
         onFileRejected((e, c, f, r) -> {
             clearTimeout(handle);
             loading(false);
             fileUpload.fileInput.value("");
             validated(error);
         });
-
         onFileReadFailed((e, c, f, de) -> {
             clearTimeout(handle);
             loading(false);
@@ -230,10 +231,15 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
 
     // ------------------------------------------------------ builder
 
+    /** Same as {@linkplain #allowEditingUploadedText(boolean) allowEditingUploadedText(true)} */
     public SimpleFileUpload allowEditingUploadedText() {
         return allowEditingUploadedText(true);
     }
 
+    /**
+     * Defines whether the file details textarea stays editable after a file has been read. By default, the textarea is
+     * read-only once the content of a file has been loaded.
+     */
     public SimpleFileUpload allowEditingUploadedText(boolean allowEdit) {
         this.allowEditingUploadedText = allowEdit;
         return this;
@@ -286,6 +292,11 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         return fileUpload.maxSize(maxSize);
     }
 
+    /**
+     * Sets how the content of the uploaded file is read and shows the file details textarea, which displays the content.
+     * Without a type, the file content is not read: only the {@linkplain #onFileChange(ChangeHandler) file change handlers} are
+     * called, but no read or {@linkplain #onDataChange(ChangeHandler) data change handlers}.
+     */
     public SimpleFileUpload type(FileReaderType type) {
         setVisible(detailsContainer, true);
         return fileUpload.type(type);
@@ -334,18 +345,34 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
 
     // ------------------------------------------------------ events
 
+    /**
+     * Adds a handler that is called when the file has been cleared, either by clicking the clear button or by calling
+     * {@link #clear()}.
+     */
     public SimpleFileUpload onFileClear(FileClearHandler<SimpleFileUpload> handler) {
         return fileUpload.onFileClear(handler);
     }
 
+    /**
+     * Adds a handler that is called before the content of the file is read. Only called if a
+     * {@linkplain #type(FileReaderType) file reader type} has been set.
+     */
     public SimpleFileUpload onFileReadStart(FileReadHandler<SimpleFileUpload> handler) {
         return fileUpload.onFileReadStart(handler);
     }
 
+    /**
+     * Adds a handler that is called after the content of the file has been read successfully. Only called if a
+     * {@linkplain #type(FileReaderType) file reader type} has been set.
+     */
     public SimpleFileUpload onFileReadFinished(FileReadHandler<SimpleFileUpload> handler) {
         return fileUpload.onFileReadFinished(handler);
     }
 
+    /**
+     * Adds a handler that is called when reading the content of the file failed. Only called if a
+     * {@linkplain #type(FileReaderType) file reader type} has been set.
+     */
     public SimpleFileUpload onFileReadFailed(FileErrorHandler<SimpleFileUpload> handler) {
         return fileUpload.onFileReadFailed(handler);
     }
@@ -358,10 +385,20 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         return fileUpload.onFileRejected(handler);
     }
 
+    /**
+     * Adds a handler that is called when a file has been selected or dropped and was not
+     * {@linkplain #onFileRejected(FileRejectedHandler) rejected}. The handler is called whether or not a
+     * {@linkplain #type(FileReaderType) file reader type} has been set.
+     */
     public SimpleFileUpload onFileChange(ChangeHandler<SimpleFileUpload, File> handler) {
         return fileUpload.onFileChange(handler);
     }
 
+    /**
+     * Adds a handler that is called with the content of the file after it has been read. Depending on the
+     * {@linkplain #type(FileReaderType) file reader type}, the content is either text or a data URL. Only called if a file
+     * reader type has been set. Changes made in the file details textarea don't trigger this handler.
+     */
     public SimpleFileUpload onDataChange(ChangeHandler<SimpleFileUpload, String> handler) {
         return fileUpload.onDataChange(handler);
     }
@@ -378,6 +415,7 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         validated(ValidationStatus.default_);
     }
 
+    /** Returns the hidden file input that is used to select files. */
     public HTMLInputElementBuilder<HTMLInputElement> fileInput() {
         return fileUpload.fileInput;
     }
@@ -387,6 +425,7 @@ public class SimpleFileUpload extends BaseComponent<HTMLElement, SimpleFileUploa
         return detailsTextArea.value();
     }
 
+    /** Sets the file details text content. */
     public void details(String details) {
         detailsTextArea.value(details);
     }
