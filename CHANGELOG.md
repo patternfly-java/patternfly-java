@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Set `aria-expanded` on the trigger of a popover that opens on click, so assistive technology knows whether the popover is open
+
 ## [0.18.0] - 2026-12-10
 
 ### Added
