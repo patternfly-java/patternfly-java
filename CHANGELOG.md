@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Give the focus back to the element that opened a modal when the modal closes
+- Close popovers and other click-triggered overlays with Escape, and move the focus back to the trigger if it was inside the overlay. Escape in an overlay no longer closes a modal around it
+
 ## [0.18.0] - 2026-12-10
 
 ### Added

@@ -23,6 +23,7 @@ import org.gwtproject.event.shared.HandlerRegistration;
 import org.jboss.elemento.By;
 import org.jboss.elemento.Elements;
 import org.jboss.elemento.Id;
+import org.jboss.elemento.Key;
 import org.jboss.elemento.logger.Logger;
 import org.patternfly.handler.OverlayHandler;
 import org.patternfly.style.Classes;
@@ -32,6 +33,8 @@ import elemental2.dom.DOMRect;
 import elemental2.dom.Element;
 import elemental2.dom.Event;
 import elemental2.dom.HTMLElement;
+import elemental2.dom.KeyboardEvent;
+import elemental2.dom.Node;
 
 import static elemental2.dom.DomGlobal.clearTimeout;
 import static elemental2.dom.DomGlobal.document;
@@ -42,6 +45,7 @@ import static org.jboss.elemento.EventType.bind;
 import static org.jboss.elemento.EventType.click;
 import static org.jboss.elemento.EventType.focusin;
 import static org.jboss.elemento.EventType.focusout;
+import static org.jboss.elemento.EventType.keydown;
 import static org.jboss.elemento.EventType.mouseenter;
 import static org.jboss.elemento.EventType.mouseleave;
 import static org.jboss.elemento.EventType.scroll;
@@ -104,6 +108,7 @@ public class Overlay {
     private HandlerRegistration triggerHandlers;
     private HandlerRegistration overlayHandlers;
     private HandlerRegistration outsideClickHandler;
+    private HandlerRegistration escapeHandler;
     private HandlerRegistration scrollHandler;
 
     Overlay(HTMLElement overlayElement, Placement placement) {
@@ -392,6 +397,18 @@ public class Overlay {
         }
     }
 
+    private void onEscape(KeyboardEvent event) {
+        if (visible && Key.Escape.match(event)) {
+            event.stopPropagation();
+            boolean focusInside = overlayElement.contains((Node) document.activeElement);
+            hide(event);
+            // The focus would be lost with the hidden overlay.
+            if (focusInside && trigger != null) {
+                trigger.focus();
+            }
+        }
+    }
+
     // ------------------------------------------------------ internal show / hide
 
     private void scheduleShow() {
@@ -423,6 +440,8 @@ public class Overlay {
         visible = true;
         if (triggerMode == TriggerMode.click) {
             outsideClickHandler = bind(document, click.name, this::onOutsideClick);
+            // In the capture phase, so that Escape closes the overlay but not a modal around it.
+            escapeHandler = bind(document, keydown, true, this::onEscape);
         }
         for (OverlayHandler handler : toggleHandlers) {
             handler.handle(event, true);
@@ -439,6 +458,10 @@ public class Overlay {
         if (outsideClickHandler != null) {
             outsideClickHandler.removeHandler();
             outsideClickHandler = null;
+        }
+        if (escapeHandler != null) {
+            escapeHandler.removeHandler();
+            escapeHandler = null;
         }
         for (OverlayHandler handler : toggleHandlers) {
             handler.handle(event, false);
