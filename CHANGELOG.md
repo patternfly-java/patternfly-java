@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Show a validation status again after `resetValidation()`. The form control kept the old status, so `validated()` with the same status did nothing and the field stayed without it
+
 ## [0.18.0] - 2026-12-10
 
 ### Added
