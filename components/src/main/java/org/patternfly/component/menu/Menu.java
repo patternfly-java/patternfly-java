@@ -303,6 +303,17 @@ public class Menu extends BaseComponent<HTMLDivElement, Menu> implements
         }
     }
 
+    /** Moves the focus to the first navigable menu item, if there is one. */
+    void focusFirstItem() {
+        JsArray<HTMLElement> navigableElements = navigableElement(element());
+        if (navigableElements.length > 0) {
+            HTMLElement target = getFocusableElement(navigableElements.at(0));
+            if (target != null) {
+                target.focus();
+            }
+        }
+    }
+
     public MenuItem findItem(String identifier) {
         MenuItem menuItem = null;
         if (content != null) {
