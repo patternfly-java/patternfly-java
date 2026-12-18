@@ -99,6 +99,7 @@ public class Modal extends ComponentDelegate<HTMLElement, Modal> implements Atta
     private ModalFooter footer;
     private HTMLElement target;
     private HandlerRegistration escapeHandler;
+    private HTMLElement focusBeforeOpen;
     boolean closeOnEsc;
     boolean autoClose;
 
@@ -298,6 +299,8 @@ public class Modal extends ComponentDelegate<HTMLElement, Modal> implements Atta
             logger.warn("Modal %o already open", element());
         } else {
             storeComponent();
+            // The element that opened the modal gets the focus back when the modal closes.
+            focusBeforeOpen = (HTMLElement) document.activeElement;
             HTMLElement failSafeTarget = failSafeTarget();
             failSafeTarget.appendChild(backdrop.element());
             failSafeTarget.classList.add(component(Classes.backdrop, Classes.open));
@@ -322,6 +325,7 @@ public class Modal extends ComponentDelegate<HTMLElement, Modal> implements Atta
             }
             fireEvent(this, closeHandler, event, fireEvent);
             open = false;
+            restoreFocus();
         }
     }
 
@@ -330,6 +334,13 @@ public class Modal extends ComponentDelegate<HTMLElement, Modal> implements Atta
     }
 
     // ------------------------------------------------------ internal
+
+    private void restoreFocus() {
+        if (focusBeforeOpen != null && focusBeforeOpen.isConnected && focusBeforeOpen != document.body) {
+            focusBeforeOpen.focus();
+        }
+        focusBeforeOpen = null;
+    }
 
     private HTMLElement failSafeTarget() {
         return target == null ? document.body : target;
