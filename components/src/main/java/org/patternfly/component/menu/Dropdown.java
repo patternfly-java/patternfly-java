@@ -94,4 +94,19 @@ public class Dropdown extends MenuToggleMenu<Dropdown> {
     public Dropdown that() {
         return this;
     }
+
+    // ------------------------------------------------------ api
+
+    /**
+     * Expands the dropdown and moves the focus to the first menu item, like PatternFly React does. Keyboard users can then
+     * choose an item with the arrow keys right away; escape moves the focus back to the toggle.
+     */
+    @Override
+    public void expand(boolean fireEvent) {
+        boolean wasExpanded = expanded();
+        super.expand(fireEvent);
+        if (!wasExpanded && expanded() && menu != null) {
+            menu.focusFirstItem();
+        }
+    }
 }
