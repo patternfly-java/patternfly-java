@@ -101,9 +101,13 @@ public abstract class FormControl<E extends HTMLElement, B extends BaseComponent
 
     public void resetValidation() {
         if (status != null) {
-            element().classList.remove(this.status.modifier);
+            if (status.modifier != null) {
+                element().classList.remove(status.modifier);
+            }
             failSafeRemoveFromParent(validationContainer);
             validationContainer = null;
+            // Forget the status, or validated() with the same status would do nothing.
+            status = null;
         }
     }
 
