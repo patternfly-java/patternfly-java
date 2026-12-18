@@ -53,6 +53,7 @@ import static org.patternfly.component.ComponentMessages.componentMessages;
 import static org.patternfly.component.button.Button.button;
 import static org.patternfly.component.popover.PopoverHeader.popoverHeader;
 import static org.patternfly.core.Aria.describedBy;
+import static org.patternfly.core.Aria.expanded;
 import static org.patternfly.core.Aria.label;
 import static org.patternfly.core.Aria.labelledBy;
 import static org.patternfly.core.Aria.modal;
@@ -152,16 +153,27 @@ public class Popover extends BaseComponent<HTMLDivElement, Popover> implements
 
         overlay.triggerMode(hoverable ? TriggerMode.hover : TriggerMode.click);
         overlay.onToggle((event, open) -> {
+            if (!hoverable) {
+                failSafeExpanded(overlay.trigger(), open);
+            }
             if (!open) {
                 fireEvent(this, closeHandler, event, true);
             }
         });
-        overlay.attach();
+        HTMLElement trigger = overlay.attach();
+        if (!hoverable) {
+            // A trigger that opens the popover on click tells assistive technology whether it is open.
+            failSafeExpanded(trigger, false);
+        }
     }
 
     @Override
     public void detach(MutationRecord mutationRecord) {
+        HTMLElement trigger = overlay.trigger();
         overlay.detach();
+        if (trigger != null) {
+            trigger.removeAttribute(expanded);
+        }
     }
 
     // ------------------------------------------------------ add
@@ -378,5 +390,11 @@ public class Popover extends BaseComponent<HTMLDivElement, Popover> implements
             add(popoverHeader());
         }
         return header;
+    }
+
+    private static void failSafeExpanded(HTMLElement trigger, boolean open) {
+        if (trigger != null) {
+            trigger.setAttribute(expanded, String.valueOf(open));
+        }
     }
 }
