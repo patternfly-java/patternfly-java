@@ -218,8 +218,8 @@ importers:
         version: 12.2.1
     devDependencies:
       '@patternfly/documentation-framework':
-        specifier: 6.55.4
-        version: 6.55.4(@patternfly/patternfly@6.7.0)(@patternfly/react-code-editor@6.7.0(monaco-editor@0.58.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-core@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-icons@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-table@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(selfsigned@5.5.0)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(uglify-js@3.19.3))
+        specifier: 6.56.0
+        version: 6.56.0(@patternfly/patternfly@6.7.0)(@patternfly/react-code-editor@6.7.0(monaco-editor@0.58.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-core@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-icons@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-table@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(selfsigned@5.5.0)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(uglify-js@3.19.3))
       '@shikijs/rehype':
         specifier: 4.6.1
         version: 4.6.1
@@ -1615,8 +1615,8 @@ packages:
   '@patternfly/ast-helpers@1.26.2':
     resolution: {integrity: sha512-oN8pYX2Ekep0m6uFbTe4j+YjQhubWqDR0Yoj4jJSKp3gnbi+SknOEzvzMMqjCi1bWODjfmaerKBxN2WaW7c7dA==}
 
-  '@patternfly/documentation-framework@6.55.4':
-    resolution: {integrity: sha512-04EsNJa+vaUHukB8MsCWaAIDdw9QN1zxw1XWgfiPLgSm2cHGcIE3MrpoZ4UQ1lk/xQcJtT4f1UoA2QhU52T+sw==}
+  '@patternfly/documentation-framework@6.56.0':
+    resolution: {integrity: sha512-SYi18rw+6OS6dEwOm5tszyJStDADon9Z+Rl2N+TLh69Lp56xWB0sZI6F9GrDyDAR1nhKrljofGGhwbY8G37Kyg==}
     hasBin: true
     peerDependencies:
       '@patternfly/patternfly': ^6.7.0
@@ -7085,7 +7085,7 @@ snapshots:
       acorn-static-class-features: 1.0.0(acorn@8.19.2)
       astring: 1.9.0
 
-  '@patternfly/documentation-framework@6.55.4(@patternfly/patternfly@6.7.0)(@patternfly/react-code-editor@6.7.0(monaco-editor@0.58.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-core@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-icons@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-table@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(selfsigned@5.5.0)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(uglify-js@3.19.3))':
+  '@patternfly/documentation-framework@6.56.0(@patternfly/patternfly@6.7.0)(@patternfly/react-code-editor@6.7.0(monaco-editor@0.58.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-core@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-icons@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@patternfly/react-table@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/node@26.6.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(selfsigned@5.5.0)(supports-color@8.1.1)(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(uglify-js@3.19.3))':
     dependencies:
       '@babel/core': 7.29.20(supports-color@8.1.1)
       '@babel/preset-env': 7.29.0(@babel/core@7.29.20(supports-color@8.1.1))(supports-color@8.1.1)

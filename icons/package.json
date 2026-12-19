@@ -12,7 +12,7 @@
     "@patternfly/patternfly": "^6.7.0",
     "@patternfly/react-icons": "^6.7.0",
     "@types/node": "26.6.12",
-    "camelcase": "^10.0.0",
+    "camelcase": "10.0.1",
     "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.30.1"
