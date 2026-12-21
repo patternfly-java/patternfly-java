@@ -196,7 +196,7 @@ importers:
     dependencies:
       '@elemento-java/i18n':
         specifier: ^2.8.1
-        version: 2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)
+        version: 2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2)
       '@patternfly/patternfly':
         specifier: ^6.6.1
         version: 6.7.0
@@ -842,8 +842,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@12.2.2:
+    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -1017,8 +1017,8 @@ packages:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.5.1:
-    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -1104,8 +1104,8 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1139,11 +1139,11 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)':
+  '@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2)':
     dependencies:
       '@elemento-java/safehtml': 2.8.2(dompurify@3.5.1)
       dompurify: 3.5.1
-      intl-messageformat: 12.2.1
+      intl-messageformat: 12.2.2
 
   '@elemento-java/safehtml@2.8.2(dompurify@3.5.1)':
     dependencies:
@@ -1366,7 +1366,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.1
       vitest: 5.1.2(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001)
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -1517,7 +1517,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@12.2.2:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
@@ -1670,7 +1670,7 @@ snapshots:
 
   tinybench@6.2.5: {}
 
-  tinyexec@1.5.1: {}
+  tinyexec@1.6.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -1768,7 +1768,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.5.1
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       vite: '@voidzero-dev/vite-plus-core@8.4.4001'
       why-is-node-running: 3.2.1
@@ -1780,7 +1780,7 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  ws@8.23.3: {}
+  ws@8.23.4: {}
 
   yuku@0.30.1:
     optionalDependencies:

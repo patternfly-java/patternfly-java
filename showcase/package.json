@@ -17,10 +17,10 @@
     "@github/relative-time-element": "^5.5.0",
     "@patternfly/patternfly": "^6.7.0",
     "dompurify": "^3.5.1",
-    "intl-messageformat": "^12.2.1"
+    "intl-messageformat": "^13.0.0"
   },
   "devDependencies": {
-    "@patternfly/documentation-framework": "6.55.4",
+    "@patternfly/documentation-framework": "6.56.0",
     "@shikijs/rehype": "4.6.1",
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
