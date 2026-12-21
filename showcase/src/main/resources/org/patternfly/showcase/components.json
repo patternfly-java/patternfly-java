@@ -375,6 +375,7 @@
     "name": "multiple-file-upload",
     "title": "Multiple file upload",
     "route": "/components/file-upload/multiple-file-upload",
+    "clazz": "org.patternfly.component.upload.MultipleFileUpload",
     "illustration": "file-upload-multiple.png",
     "summary": "A <b>multiple file upload</b> component allows users to select and upload multiple files to a specific location."
   },

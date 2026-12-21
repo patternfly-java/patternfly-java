@@ -41,7 +41,7 @@ public class MultipleFileUpload extends BaseComponent<HTMLElement, MultipleFileU
      *
      * @param id the ID of the component
      */
-    public static MultipleFileUpload multiFileUpload(String id) {
+    public static MultipleFileUpload multipleFileUpload(String id) {
         return new MultipleFileUpload(id);
     }
 

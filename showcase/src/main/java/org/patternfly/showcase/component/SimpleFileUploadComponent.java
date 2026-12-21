@@ -17,6 +17,7 @@ package org.patternfly.showcase.component;
 
 import org.jboss.elemento.router.Route;
 import org.patternfly.component.help.HelperTextItem;
+import org.patternfly.component.upload.FileClearHandler;
 import org.patternfly.component.upload.FileErrorHandler;
 import org.patternfly.component.upload.FileReadHandler;
 import org.patternfly.component.upload.FileReaderType;
@@ -157,11 +158,12 @@ public class SimpleFileUploadComponent extends SnippetPage {
         }));
 
         startApiDocs(SimpleFileUpload.class);
-        addApiDoc(SimpleFileUpload.class, component);
+        addApiDoc(FileClearHandler.class, handler);
         addApiDoc(FileErrorHandler.class, handler);
+        addApiDoc(FileReaderType.class, other);
         addApiDoc(FileReadHandler.class, handler);
         addApiDoc(FileRejectedHandler.class, handler);
-        addApiDoc(FileReaderType.class, other);
-        addApiDoc(FileRejectionReason.class, other);
+        addApiDoc(FileRejectionReason.class, handler);
+        addApiDoc(SimpleFileUpload.class, component);
     }
 }
