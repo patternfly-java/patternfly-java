@@ -329,8 +329,8 @@ importers:
         version: 37.4.1(react@19.3.1)
     devDependencies:
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001'
@@ -1319,8 +1319,8 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
-  rimraf@6.1.5:
-    resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
+  rimraf@6.1.6:
+    resolution: {integrity: sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -2229,7 +2229,7 @@ snapshots:
 
   react@19.3.1: {}
 
-  rimraf@6.1.5:
+  rimraf@6.1.6:
     dependencies:
       glob: 15.0.9
       package-json-from-dist: 1.0.1
