@@ -182,6 +182,13 @@ ChartPieElement.prototype.data;
 /** @type {!Array<string>} */
 ChartPieElement.prototype.colorScale;
 
+/** @constructor */
+function ChartScatterElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartScatterElement.prototype.data;
+
 
 // ------------------------------------------------------ data classes (a-z)
 

@@ -48,6 +48,13 @@
     "clazz": "org.patternfly.chart.pie.ChartPie",
     "summary": "A pie chart is commonly used to show percentages or proportional data."
   },
+  "scatter": {
+    "name": "scatter",
+    "title": "Scatter",
+    "route": "/charts/scatter",
+    "clazz": "org.patternfly.chart.cartesian.ChartScatter",
+    "summary": "A scatter chart shows individual data points, for example to show the relationship between two values or to add interactive data points to line and area charts."
+  },
   "sparkline": {
     "name": "sparkline",
     "title": "Sparkline",

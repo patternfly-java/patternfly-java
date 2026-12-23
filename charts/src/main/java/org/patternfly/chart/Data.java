@@ -116,6 +116,16 @@ public class Data {
         return Js.asPropertyMap(this).getAsAny("y").asDouble();
     }
 
+    /**
+     * Returns the name of the series of this data point, or {@code null} if the series has no name. The charts add the
+     * child name to the data points passed to labels functions.
+     */
+    @JsOverlay
+    public final String childName() {
+        Any childName = Js.asPropertyMap(this).getAsAny("childName");
+        return childName != null ? childName.asString() : null;
+    }
+
     /** Returns the name or {@code null} if this data point has no name. */
     @JsOverlay
     public final String name() {

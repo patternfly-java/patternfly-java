@@ -33,6 +33,7 @@ import "./components/pfj-chart-group.js";
 import "./components/pfj-chart-label.js";
 import "./components/pfj-chart-line.js";
 import "./components/pfj-chart-pie.js";
+import "./components/pfj-chart-scatter.js";
 import "./components/pfj-chart-stack.js";
 
 export { ChartWebComponent } from "./components/pfj-chart.js";
@@ -48,4 +49,5 @@ export { ChartGroupWebComponent } from "./components/pfj-chart-group.js";
 export { ChartLabelWebComponent } from "./components/pfj-chart-label.js";
 export { ChartLineWebComponent } from "./components/pfj-chart-line.js";
 export { ChartPieWebComponent } from "./components/pfj-chart-pie.js";
+export { ChartScatterWebComponent } from "./components/pfj-chart-scatter.js";
 export { ChartStackWebComponent } from "./components/pfj-chart-stack.js";

@@ -28,8 +28,8 @@ import jsinterop.base.Js;
 import static org.jboss.elemento.Elements.createHtmlElement;
 
 /**
- * Groups series like {@link ChartArea}, {@link ChartBar} or {@link ChartLine} so that they share the same domain and
- * theme. Use a group on its own for charts without axes, for example a sparkline:
+ * Groups series like {@link ChartArea}, {@link ChartBar}, {@link ChartLine} or {@link ChartScatter} so that they share
+ * the same domain and theme. Use a group on its own for charts without axes, for example a sparkline:
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
@@ -98,6 +98,14 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
 
     public ChartGroup add(ChartLine line) {
         return add(line.element());
+    }
+
+    public ChartGroup addScatter(ChartScatter scatter) {
+        return add(scatter);
+    }
+
+    public ChartGroup add(ChartScatter scatter) {
+        return add(scatter.element());
     }
 
     /** Sets the container of this group. A group has at most one container: an existing container is replaced. */

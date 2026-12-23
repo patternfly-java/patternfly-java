@@ -21,6 +21,7 @@ The following web components are available:
 - `<pfj-chart-label>` → `ChartLabel`
 - `<pfj-chart-line>` → [`ChartLine`](https://www.patternfly.org/charts/line-chart). The attribute `stroke-dasharray` (for example `3,3`) draws a dashed line, the property `chartStyle` sets the Victory `style` prop
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
+- `<pfj-chart-scatter>` → [`ChartScatter`](https://www.patternfly.org/charts/scatter-chart)
 - `<pfj-chart-stack>` → [`ChartStack`](https://www.patternfly.org/charts/stack-chart): stacks bars or areas
 
 ## Installation
@@ -212,6 +213,35 @@ A stack chart replaces the group with `<pfj-chart-stack>`. Use `horizontal` for 
     const stack = document.getElementById("stack");
     stack.legendData = [{ name: "Cats" }, { name: "Dogs" }];
     stack.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
+</script>
+```
+
+### Scatter chart
+
+To add interactive data points to a line or area chart, add a group of scatter series and a group of lines with the same data. The labels function can use `datum.childName` to show tooltips for the lines only:
+
+```html
+<pfj-chart id="scatter" aria-title="Line chart example" height="275">
+    <pfj-chart-container type="voronoi" constrain-to-visible-area></pfj-chart-container>
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group>
+        <pfj-chart-scatter name="scatter-0"></pfj-chart-scatter>
+    </pfj-chart-group>
+    <pfj-chart-group>
+        <pfj-chart-line name="line-0"></pfj-chart-line>
+    </pfj-chart-group>
+</pfj-chart>
+
+<script type="module">
+    const chart = document.getElementById("scatter");
+    const data = [
+        { name: "Cats", x: "2015", y: 1 },
+        { name: "Cats", x: "2016", y: 2 },
+    ];
+    chart.querySelectorAll("pfj-chart-scatter, pfj-chart-line").forEach((series) => (series.data = data));
+    chart.querySelector("pfj-chart-container").labels = ({ datum }) =>
+        datum.childName.startsWith("line-") ? `${datum.name}: ${datum.y}` : null;
 </script>
 ```
 
