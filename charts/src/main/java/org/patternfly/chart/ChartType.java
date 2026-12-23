@@ -18,13 +18,21 @@ package org.patternfly.chart;
 /** Enumerates the chart types with their short ID and OUIA component name. */
 public enum ChartType {
 
+    ChartArea("ca", "PF6/Chart/ChartArea"),
+
     ChartBullet("cb", "PF6/Chart/ChartBullet"),
+
+    ChartContainer("cc", "PF6/Chart/ChartContainer"),
 
     ChartDonut("cd", "PF6/Chart/ChartDonut"),
 
     ChartDonutThreshold("cdt", "PF6/Chart/ChartDonutThreshold"),
 
     ChartDonutUtilization("cdu", "PF6/Chart/ChartDonutUtilization"),
+
+    ChartGroup("cg", "PF6/Chart/ChartGroup"),
+
+    ChartLabel("cl", "PF6/Chart/ChartLabel"),
 
     ChartPie("cp", "PF6/Chart/ChartPie");
 

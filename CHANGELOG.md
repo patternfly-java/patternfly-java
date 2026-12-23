@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Add the sparkline chart, composed of the new building blocks `ChartGroup`, `ChartArea`, `ChartContainer` (plain or voronoi) and `ChartLabel` in `org.patternfly.chart.cartesian`. See the new [sparkline](https://patternfly-java.github.io/charts/sparkline) showcase page ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
+- Add `Domain` and the capability interface `DomainSupport` for `maxDomain()` and `minDomain()`, and `Padding.padding(double)` for the same padding on all sides ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
+- Set the CSS custom property `--pfj-chart-svg-overflow: visible` on a chart to let its tooltips overflow the chart ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
+
 ### Changed
 
 - **Breaking:** Rename the charts to match PatternFly React: `Pie`/`pie()` → `ChartPie`/`chartPie()`, `Donut`/`donut()` → `ChartDonut`/`chartDonut()`, `DonutUtilization`/`donutUtilization()` → `ChartDonutUtilization`/`chartDonutUtilization()`, `DonutThreshold`/`donutThreshold()` → `ChartDonutThreshold`/`chartDonutThreshold()` and `Bullet`/`bullet()` → `ChartBullet`/`chartBullet()`. The interface `org.patternfly.chart.Chart` is now `ChartComponent`, and the `ChartType` constants and OUIA component types follow the new names (for example `PF6/Chart/ChartPie`) ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))

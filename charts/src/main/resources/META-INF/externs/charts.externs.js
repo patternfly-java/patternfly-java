@@ -27,6 +27,13 @@
 // ------------------------------------------------------ elements (a-z)
 
 /** @constructor */
+function ChartAreaElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartAreaElement.prototype.data;
+
+/** @constructor */
 function ChartBulletElement() {
 }
 
@@ -78,6 +85,12 @@ ChartElement.prototype.legendOrientation;
 
 /** @type {string} */
 ChartElement.prototype.legendPosition;
+
+/** @type {!Domain} */
+ChartElement.prototype.maxDomain;
+
+/** @type {!Domain} */
+ChartElement.prototype.minDomain;
 
 /** @type {!Padding} */
 ChartElement.prototype.padding;
@@ -157,6 +170,16 @@ Data.prototype.y;
 
 /** @type {string} */
 Data.prototype.name;
+
+/** @constructor */
+function Domain() {
+}
+
+/** @type {number} */
+Domain.prototype.x;
+
+/** @type {number} */
+Domain.prototype.y;
 
 /** @constructor */
 function LegendData() {

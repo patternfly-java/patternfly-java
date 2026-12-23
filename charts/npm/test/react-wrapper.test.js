@@ -246,6 +246,14 @@ describe("root", () => {
         expect(root.reactProps().width).toBe(500);
     });
 
+    it("lets the page control the SVG overflow with a custom property", () => {
+        const root = attach(document.createElement("test-root"));
+
+        const css = root.shadowRoot.querySelector("style").textContent;
+
+        expect(css).toContain("overflow: var(--pfj-chart-svg-overflow, hidden)");
+    });
+
     it("limits the render container to an explicit width", () => {
         const root = attach(document.createElement("test-root"));
         const mount = root.shadowRoot.querySelector(".container");
