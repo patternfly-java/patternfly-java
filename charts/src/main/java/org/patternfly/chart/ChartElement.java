@@ -33,6 +33,7 @@ public class ChartElement extends HTMLElement {
     public double height;
     public LabelsFn labels;
     public JsArray<LegendData> legendData;
+    public ItemsPerRowFn legendItemsPerRow;
     public String legendOrientation;
     public String legendPosition;
     public Domain maxDomain;

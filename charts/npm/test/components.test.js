@@ -21,6 +21,7 @@ import {
     ChartAxis,
     ChartBar,
     ChartBoxPlot,
+    ChartBullet,
     ChartContainer,
     ChartCursorContainer,
     ChartGroup,
@@ -420,6 +421,72 @@ describe("box plot chart", () => {
             labelOrientation: "right",
             data: [{ x: "2015", y: [1, 2, 3, 5] }],
         });
+    });
+});
+
+describe("bullet chart", () => {
+    it("passes the bullet attributes and resolves the legend items per row", () => {
+        const bullet = create("pfj-chart-bullet", { horizontal: "false", "bullet-size": "160", "legend-allow-wrap": "" });
+        bullet.legendItemsPerRow = (width) => (width < 500 ? 1 : 3);
+        bullet.width = 600;
+
+        const tree = buildReactElement(bullet);
+
+        expect(tree.type).toBe(ChartBullet);
+        expect(tree.props).toMatchObject({ horizontal: false, bulletSize: 160, legendAllowWrap: true, legendItemsPerRow: 3 });
+    });
+
+    it("keeps group titles as text", () => {
+        const bullet = create("pfj-chart-bullet", { "group-title": "2024", "group-sub-title": "007" });
+        bullet.groupTitle = "Text label";
+
+        expect(buildReactElement(bullet).props).toMatchObject({ groupTitle: "Text label", groupSubTitle: "007" });
+    });
+
+    it("passes the title position and data starting below zero", () => {
+        const bullet = create("pfj-chart-bullet");
+        bullet.titlePosition = "top-left";
+        bullet.qualitativeRangeData = [{ name: "Range", y: 25, y0: -25 }];
+
+        expect(buildReactElement(bullet).props).toMatchObject({
+            titlePosition: "top-left",
+            qualitativeRangeData: [{ name: "Range", y: 25, y0: -25 }],
+        });
+    });
+
+    it("maps a nested axis to the axis component", () => {
+        const bullet = create("pfj-chart-bullet");
+        const axis = create("pfj-chart-axis");
+        axis.tickValues = [0, 75, 150];
+        bullet.append(axis);
+
+        const tree = buildReactElement(bullet);
+
+        expect(tree.props.axisComponent.type).toBe(ChartAxis);
+        expect(tree.props.axisComponent.props.tickValues).toEqual([0, 75, 150]);
+        expect(React.Children.toArray(tree.props.children)).toHaveLength(0);
+    });
+
+    it("isn't standalone when grouped in a container", () => {
+        const container = create("pfj-chart-container", { height: "600", width: "600" });
+        const bullet1 = create("pfj-chart-bullet");
+        const bullet2 = create("pfj-chart-bullet", { standalone: "true" });
+        container.append(bullet1, bullet2);
+        document.body.append(container);
+
+        const tree = buildReactElement(container);
+
+        const [first, second] = React.Children.toArray(tree.props.children);
+        expect(first.type).toBe(ChartBullet);
+        expect(first.props.standalone).toBe(false);
+        expect(second.props.standalone).toBe(true);
+    });
+
+    it("is standalone on its own", () => {
+        const bullet = create("pfj-chart-bullet");
+        document.body.append(bullet);
+
+        expect(bullet.reactProps().standalone).toBeUndefined();
     });
 });
 

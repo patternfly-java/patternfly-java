@@ -59,6 +59,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
         AriaSupport<ChartElement, ChartGroup>,
         DomainSupport<ChartElement, ChartGroup>,
+        HorizontalSupport<ChartElement, ChartGroup>,
         SizeSupport<ChartElement, ChartGroup>,
         ThemeSupport<ChartElement, ChartGroup> {
 
@@ -115,12 +116,6 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
     }
 
     // ------------------------------------------------------ builder
-
-    /** Draws the series horizontally, for example horizontal bars. */
-    public ChartGroup horizontal() {
-        element().setAttribute("horizontal", true);
-        return this;
-    }
 
     /** Sets the offset in pixels between the series of the group, for example to show bars side by side. */
     public ChartGroup offset(double offset) {

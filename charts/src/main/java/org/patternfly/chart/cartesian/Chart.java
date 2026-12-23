@@ -15,12 +15,11 @@
  */
 package org.patternfly.chart.cartesian;
 
-import java.util.function.IntUnaryOperator;
-
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.DomainSupport;
+import org.patternfly.chart.LegendItemsPerRowSupport;
 import org.patternfly.chart.LegendSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
@@ -62,6 +61,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 public class Chart extends BaseChart<CartesianChartElement, Chart> implements
         AriaSupport<CartesianChartElement, Chart>,
         DomainSupport<CartesianChartElement, Chart>,
+        LegendItemsPerRowSupport<CartesianChartElement, Chart>,
         LegendSupport<CartesianChartElement, Chart>,
         SizeSupport<CartesianChartElement, Chart>,
         ThemeSupport<CartesianChartElement, Chart> {
@@ -137,21 +137,6 @@ public class Chart extends BaseChart<CartesianChartElement, Chart> implements
     }
 
     // ------------------------------------------------------ builder
-
-    /** Sets the number of legend items per row. */
-    public Chart legendItemsPerRow(int items) {
-        element().legendItemsPerRow = width -> items;
-        return this;
-    }
-
-    /**
-     * Sets a function that returns the number of legend items per row for the width of the chart in pixels, for example
-     * fewer items per row on narrow charts. The chart calls the function again when its width changes.
-     */
-    public Chart legendItemsPerRow(IntUnaryOperator itemsPerWidth) {
-        element().legendItemsPerRow = width -> itemsPerWidth.applyAsInt((int) width);
-        return this;
-    }
 
     @Override
     public Chart that() {

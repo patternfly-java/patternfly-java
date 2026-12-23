@@ -16,6 +16,7 @@
 import React from "react";
 import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import { Chart, ChartLegend } from "@patternfly/react-charts/victory";
+import { resolveItemsPerRow } from "../legend.js";
 
 /**
  * The root of axis-based charts. The property legendItemsPerRow sets the number of legend items per row: either a number
@@ -30,7 +31,7 @@ export class ChartWebComponent extends ReactWrapperElement {
         if (legendItemsPerRow === undefined) {
             return props;
         }
-        const itemsPerRow = typeof legendItemsPerRow === "function" ? legendItemsPerRow(props.width) : legendItemsPerRow;
+        const itemsPerRow = resolveItemsPerRow(legendItemsPerRow, props.width);
         return { ...props, legendComponent: React.createElement(ChartLegend, { itemsPerRow }) };
     }
 }

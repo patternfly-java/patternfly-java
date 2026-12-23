@@ -15,15 +15,26 @@
  */
 import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartBullet } from "@patternfly/react-charts/victory";
+import { resolveItemsPerRow } from "../legend.js";
 
+/**
+ * A bullet chart. A nested pfj-chart-axis becomes the axisComponent, for example for custom ticks. Nested inside another
+ * chart element, for example a pfj-chart-container that groups several bullet charts, the bullet chart isn't standalone
+ * and renders into the SVG of its parent. The property legendItemsPerRow is either a number or a function that receives
+ * the width of the chart.
+ */
 export class ChartBulletWebComponent extends ReactWrapperElement {
     static reactComponent = ChartBullet;
+    static childProps = { "pfj-chart-axis": "axisComponent" };
     static properties = [
         ...COMMON_PROPERTIES,
         "comparativeErrorMeasureData",
         "comparativeErrorMeasureLegendData",
         "comparativeWarningMeasureData",
         "comparativeWarningMeasureLegendData",
+        "groupSubTitle",
+        "groupTitle",
+        "legendItemsPerRow",
         "maxDomain",
         "minDomain",
         "primaryDotMeasureData",
@@ -32,7 +43,19 @@ export class ChartBulletWebComponent extends ReactWrapperElement {
         "primarySegmentedMeasureLegendData",
         "qualitativeRangeData",
         "qualitativeRangeLegendData",
+        "titlePosition",
     ];
+
+    reactProps() {
+        const { legendItemsPerRow, ...props } = super.reactProps();
+        if (legendItemsPerRow !== undefined) {
+            props.legendItemsPerRow = resolveItemsPerRow(legendItemsPerRow, props.width);
+        }
+        if (props.standalone === undefined && this._parentWrapper()) {
+            props.standalone = false;
+        }
+        return props;
+    }
 }
 
 defineChartElement("pfj-chart-bullet", ChartBulletWebComponent);

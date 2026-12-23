@@ -47,7 +47,9 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/stack-chart">PatternFly stack chart</a>
  */
-public class ChartStack extends BaseChart<ChartElement, ChartStack> implements DomainSupport<ChartElement, ChartStack> {
+public class ChartStack extends BaseChart<ChartElement, ChartStack> implements
+        DomainSupport<ChartElement, ChartStack>,
+        HorizontalSupport<ChartElement, ChartStack> {
 
     // ------------------------------------------------------ factory
 
@@ -80,12 +82,6 @@ public class ChartStack extends BaseChart<ChartElement, ChartStack> implements D
     }
 
     // ------------------------------------------------------ builder
-
-    /** Draws the stack horizontally, for example horizontal bars. */
-    public ChartStack horizontal() {
-        element().setAttribute("horizontal", true);
-        return this;
-    }
 
     @Override
     public ChartStack that() {

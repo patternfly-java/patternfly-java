@@ -22,7 +22,7 @@ import jsinterop.base.Any;
 import jsinterop.base.Js;
 import jsinterop.base.JsPropertyMap;
 
-/** A data point of a bullet chart with a name and a y value. */
+/** A data point of a bullet chart with a name, a y value and an optional start value y0. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class BulletData {
 
@@ -32,6 +32,12 @@ public class BulletData {
     @JsOverlay
     public static BulletData bulletData(String name, double y) {
         return Js.cast(JsPropertyMap.of("name", name, "y", y));
+    }
+
+    /** Creates a bullet data point that starts at {@code y0} instead of zero, for example for a negative range. */
+    @JsOverlay
+    public static BulletData bulletData(String name, double y, double y0) {
+        return Js.cast(JsPropertyMap.of("name", name, "y", y, "y0", y0));
     }
 
     // ------------------------------------------------------ api
@@ -47,5 +53,12 @@ public class BulletData {
     @JsOverlay
     public final double y() {
         return Js.asPropertyMap(this).getAsAny("y").asDouble();
+    }
+
+    /** Returns the start value or {@code 0} if this data point starts at zero. */
+    @JsOverlay
+    public final double y0() {
+        Any y0 = Js.asPropertyMap(this).getAsAny("y0");
+        return y0 != null ? y0.asDouble() : 0;
     }
 }

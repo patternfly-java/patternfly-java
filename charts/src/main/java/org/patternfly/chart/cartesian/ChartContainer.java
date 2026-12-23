@@ -19,6 +19,7 @@ import java.util.function.Function;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.SizeSupport;
@@ -40,6 +41,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/about-charts">PatternFly charts</a>
  */
 public class ChartContainer extends BaseChart<ChartContainerElement, ChartContainer> implements
+        ConstrainToVisibleAreaSupport<ChartContainerElement, ChartContainer>,
         LabelsSupport<ChartContainerElement, ChartContainer, Data>,
         SizeSupport<ChartContainerElement, ChartContainer> {
 
@@ -76,12 +78,6 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
     }
 
     // ------------------------------------------------------ builder
-
-    /** Keeps tooltips inside the visible area of the chart. */
-    public ChartContainer constrainToVisibleArea() {
-        element().setAttribute("constrain-to-visible-area", true);
-        return this;
-    }
 
     /** Sets the dimension of the cursor line. Used by the types {@code cursor} and {@code voronoiCursor}. */
     public ChartContainer cursorDimension(Dimension dimension) {

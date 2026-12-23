@@ -19,6 +19,7 @@ import java.util.function.Function;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.LabelsSupport;
 
@@ -34,6 +35,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/bar-chart">PatternFly bar chart</a>
  */
 public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
+        ConstrainToVisibleAreaSupport<ChartBarElement, ChartBar>,
         LabelsSupport<ChartBarElement, ChartBar, Data>,
         SeriesSupport<ChartBarElement, ChartBar> {
 
@@ -51,12 +53,6 @@ public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
 
     // ------------------------------------------------------ builder
 
-    /** Keeps the tooltips inside the visible area of the chart. Use it together with {@link #tooltip()}. */
-    public ChartBar constrainToVisibleArea() {
-        element().setAttribute("constrain-to-visible-area", true);
-        return this;
-    }
-
     /** Sets a function that returns the fill color of the bar of a data point, for example a color per severity. */
     public ChartBar fill(Function<Data, String> fill) {
         element().fill = datum -> fill.apply(Js.cast(datum));
@@ -69,7 +65,10 @@ public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
         return this;
     }
 
-    /** Shows the labels as tooltips when the mouse hovers a bar. */
+    /**
+     * Shows the labels as tooltips when the mouse hovers a bar. Use {@link #constrainToVisibleArea()} to keep the tooltips
+     * inside the chart.
+     */
     public ChartBar tooltip() {
         element().setAttribute("tooltip", true);
         return this;

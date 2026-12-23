@@ -13,14 +13,14 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package org.patternfly.chart.cartesian;
 
-import jsinterop.annotations.JsFunction;
-
-/** Returns the number of legend items per row for the given width of the chart. */
-@JsFunction
-@FunctionalInterface
-public interface ItemsPerRowFn {
-
-    int itemsPerRow(double width);
-}
+/**
+ * Resolves the number of legend items per row. The value is either a number or a function that receives the width of
+ * the chart, for example to show fewer items per row on narrow charts.
+ *
+ * @param {number|function(number): number} itemsPerRow the number of items per row or a function of the width
+ * @param {number|undefined} width the width of the chart
+ * @returns {number} the number of items per row
+ */
+export const resolveItemsPerRow = (itemsPerRow, width) =>
+    typeof itemsPerRow === "function" ? itemsPerRow(width) : itemsPerRow;

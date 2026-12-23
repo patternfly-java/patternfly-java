@@ -29,10 +29,13 @@ public class ChartBulletElement extends ChartElement {
     public JsArray<LegendData> comparativeErrorMeasureLegendData;
     public JsArray<BulletData> comparativeWarningMeasureData;
     public JsArray<LegendData> comparativeWarningMeasureLegendData;
+    public String groupSubTitle;
+    public String groupTitle;
     public JsArray<BulletData> primaryDotMeasureData;
     public JsArray<LegendData> primaryDotMeasureLegendData;
     public JsArray<BulletData> primarySegmentedMeasureData;
     public JsArray<LegendData> primarySegmentedMeasureLegendData;
     public JsArray<BulletData> qualitativeRangeData;
     public JsArray<LegendData> qualitativeRangeLegendData;
+    public String titlePosition;
 }
