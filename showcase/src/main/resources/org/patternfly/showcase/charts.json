@@ -54,5 +54,12 @@
     "route": "/charts/sparkline",
     "clazz": "org.patternfly.chart.cartesian.ChartGroup",
     "summary": "A sparkline chart is a small area chart without axes that shows the general trend of data over time."
+  },
+  "stack": {
+    "name": "stack",
+    "title": "Stack",
+    "route": "/charts/stack",
+    "clazz": "org.patternfly.chart.cartesian.ChartStack",
+    "summary": "A stack chart shows the composition of totals: each bar or area stacks the values of several series on top of each other."
   }
 }

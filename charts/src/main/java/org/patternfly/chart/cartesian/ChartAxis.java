@@ -61,6 +61,12 @@ public class ChartAxis extends BaseChart<ChartAxisElement, ChartAxis> {
         return this;
     }
 
+    /** Hides tick labels that would overlap, for example for many categories on a narrow chart. */
+    public ChartAxis fixLabelOverlap() {
+        element().setAttribute("fix-label-overlap", true);
+        return this;
+    }
+
     /** Sets the label of the axis. */
     public ChartAxis label(String label) {
         element().setAttribute("label", label);

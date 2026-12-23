@@ -21,6 +21,7 @@ The following web components are available:
 - `<pfj-chart-label>` → `ChartLabel`
 - `<pfj-chart-line>` → [`ChartLine`](https://www.patternfly.org/charts/line-chart). The attribute `stroke-dasharray` (for example `3,3`) draws a dashed line, the property `chartStyle` sets the Victory `style` prop
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
+- `<pfj-chart-stack>` → [`ChartStack`](https://www.patternfly.org/charts/stack-chart): stacks bars or areas
 
 ## Installation
 
@@ -190,6 +191,27 @@ Bars are separate shapes, so they can show their own tooltips without a containe
     bar.legendData = [{ name: "Cats" }, { name: "Dogs" }];
     bar.domainPadding = { x: [30, 25] };
     bar.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
+</script>
+```
+
+### Stack chart
+
+A stack chart replaces the group with `<pfj-chart-stack>`. Use `horizontal` for horizontal bars:
+
+```html
+<pfj-chart id="stack" aria-title="Stack chart example" height="275" width="450" legend-position="bottom-left">
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-stack horizontal>
+        <pfj-chart-bar tooltip data='[{"name":"Cats","x":"2015","y":1},{"name":"Cats","x":"2016","y":2}]'></pfj-chart-bar>
+        <pfj-chart-bar tooltip data='[{"name":"Dogs","x":"2015","y":2},{"name":"Dogs","x":"2016","y":1}]'></pfj-chart-bar>
+    </pfj-chart-stack>
+</pfj-chart>
+
+<script type="module">
+    const stack = document.getElementById("stack");
+    stack.legendData = [{ name: "Cats" }, { name: "Dogs" }];
+    stack.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
 </script>
 ```
 
