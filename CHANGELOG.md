@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
 This release completes the PatternFly charts: all chart types of PatternFly are now available in PatternFly Java, including the new axis-based [area](https://patternfly-java.github.io/charts/area), [bar](https://patternfly-java.github.io/charts/bar), [box plot](https://patternfly-java.github.io/charts/box-plot), [line](https://patternfly-java.github.io/charts/line), [scatter](https://patternfly-java.github.io/charts/scatter), [sparkline](https://patternfly-java.github.io/charts/sparkline), [stack](https://patternfly-java.github.io/charts/stack) and [threshold](https://patternfly-java.github.io/charts/threshold) charts, composed of the same building blocks as in PatternFly React. The [bullet chart](https://patternfly-java.github.io/charts/bullet) now covers all PatternFly examples.
 
 > [!IMPORTANT]
@@ -1585,7 +1587,8 @@ Stay tuned for more to come...
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/patternfly-java/patternfly-java/compare/v0.16.0...v0.16.1
