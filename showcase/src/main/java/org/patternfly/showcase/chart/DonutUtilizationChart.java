@@ -124,7 +124,7 @@ public class DonutUtilizationChart extends SnippetPage {
             // @code-end:du-inv-ral
         }));
 
-        addSnippet("donut-utilization", new Snippet("du-bavl", "Bottom aligned vertical legend",
+        addSnippet("donut-utilization", new Snippet("du-bavl", "Right aligned vertical legend",
                 code("du-bavl"), () -> {
             // @code-start:du-bavl
             ChartDonutUtilization du = chartDonutUtilization()

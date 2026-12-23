@@ -35,7 +35,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 /**
  * A pie chart displays proportional data as slices of a circle.
  *
- * @see <a href="https://www.patternfly.org/charts/pie-chart">https://www.patternfly.org/charts/pie-chart</a>
+ * @see <a href="https://www.patternfly.org/charts/pie-chart">PatternFly pie chart</a>
  */
 public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
         AriaSupport<ChartPieElement, ChartPie>,

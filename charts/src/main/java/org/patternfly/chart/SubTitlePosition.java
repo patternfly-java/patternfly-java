@@ -15,6 +15,7 @@
  */
 package org.patternfly.chart;
 
+/** The position of the subtitle of donut and donut utilization charts relative to the title. */
 public enum SubTitlePosition {
 
     bottom, center, right

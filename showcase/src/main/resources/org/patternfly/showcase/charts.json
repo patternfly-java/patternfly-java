@@ -3,7 +3,7 @@
     "name": "area",
     "title": "Area",
     "route": "/charts/area",
-    "clazz": "org.patternfly.chart.cartesian.Chart",
+    "clazz": "org.patternfly.chart.cartesian.ChartArea",
     "summary": "An area chart is used to display a quantitative change over time or categories, with the area below the line filled."
   },
   "bar": {
@@ -25,7 +25,7 @@
     "title": "Bullet",
     "route": "/charts/bullet",
     "clazz": "org.patternfly.chart.bullet.ChartBullet",
-    "summary": "A bullet chart can be thought of as an extension to a bar chart that measures a dynamic value with thresholds and target values. "
+    "summary": "A bullet chart can be thought of as an extension to a bar chart that measures a dynamic value with thresholds and target values."
   },
   "donut": {
     "name": "donut",

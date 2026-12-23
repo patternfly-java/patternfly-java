@@ -65,8 +65,8 @@ public class NotificationBadgeComponent extends SnippetPage {
         ));
 
         addSnippet(new Snippet("notification-badge-with-animation", "With animation",
-                code("notification-badge-with-count"), () -> {
-            // @code-start:notification-badge-with-count
+                code("notification-badge-with-animation"), () -> {
+            // @code-start:notification-badge-with-animation
             ObservableValue<Integer> readValue = ov(10);
             NotificationBadge readBadge = notificationBadge().ariaLabel("10 read notifications").bind(readValue);
             readValue.subscribe((current, __) -> readBadge.ariaLabel(current + " read notifications"));
@@ -100,7 +100,7 @@ public class NotificationBadgeComponent extends SnippetPage {
                                         attentionBadge.triggerNotification();
                                     })))
                     .element();
-            // @code-end:notification-badge-with-count
+            // @code-end:notification-badge-with-animation
         }));
 
         startApiDocs(NotificationBadge.class);

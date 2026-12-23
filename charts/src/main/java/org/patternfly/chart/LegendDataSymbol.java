@@ -18,6 +18,7 @@ package org.patternfly.chart;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
+/** The symbol of a legend entry with a type, for example {@code "dash"}, and a fill color. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class LegendDataSymbol {
 

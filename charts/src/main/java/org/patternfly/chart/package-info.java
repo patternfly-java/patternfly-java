@@ -17,7 +17,7 @@
  * Provides PatternFly chart implementations for building data visualizations in Java.
  * <p>
  * This package contains the core chart infrastructure of PatternFly Java, wrapping
- * <a href="https://www.patternfly.org/charts/about">PatternFly chart</a> web components. Charts are built using the same
+ * <a href="https://www.patternfly.org/charts/about-charts">PatternFly chart</a> web components. Charts are built using the same
  * fluent builder API as other PatternFly Java components and work with both GWT and J2CL. Without an explicit width, a
  * chart adapts its width to the width of its container.
  *
@@ -96,7 +96,7 @@
  *         .labels(data -> data.xAsString() + ": " + data.y() + "%");
  *}
  *
- * @see <a href="https://www.patternfly.org/charts/about">PatternFly Charts</a>
+ * @see <a href="https://www.patternfly.org/charts/about-charts">PatternFly Charts</a>
  * @see <a href="https://patternfly-java.github.io/">PatternFly Java Showcase</a>
  * @see org.patternfly.chart.BaseChart
  * @see org.patternfly.chart.Data

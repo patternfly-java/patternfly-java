@@ -19,6 +19,9 @@ import org.jboss.elemento.TypedBuilder;
 
 /**
  * Capability interface for charts with a legend.
+ *
+ * @param <E> the type of the chart element
+ * @param <B> the type of the chart (builder)
  */
 public interface LegendSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends LegendLayoutSupport<E, B> {
 
