@@ -21,20 +21,34 @@
     "url": "git+https://github.com/patternfly-java/patternfly-java.git"
   },
   "type": "module",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/charts.js",
+  "module": "./dist/charts.js",
+  "exports": {
+    ".": "./dist/charts.js",
+    "./dist/charts": "./dist/charts.js",
+    "./dist/charts.js": "./dist/charts.js"
+  },
   "scripts": {
     "build": "vp build",
     "clean": "rimraf dist",
     "dev": "vp dev",
+    "prepublishOnly": "pnpm run clean && pnpm run build",
     "test": "vp test run"
   },
-  "dependencies": {
+  "devDependencies": {
     "@patternfly/react-charts": "8.7.0",
     "@patternfly/react-styles": "6.7.0",
     "@patternfly/react-tokens": "6.7.0",
+    "happy-dom": "21.0.4",
     "hoist-non-react-statics": "^3.3.2",
     "lodash": "^4.18.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "rimraf": "6.1.6",
     "tslib": "2.9.1",
     "victory-area": "catalog:victory",
     "victory-axis": "catalog:victory",
@@ -52,11 +66,7 @@
     "victory-stack": "catalog:victory",
     "victory-tooltip": "catalog:victory",
     "victory-voronoi-container": "catalog:victory",
-    "victory-zoom-container": "catalog:victory"
-  },
-  "devDependencies": {
-    "happy-dom": "21.0.4",
-    "rimraf": "6.1.6",
+    "victory-zoom-container": "catalog:victory",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
