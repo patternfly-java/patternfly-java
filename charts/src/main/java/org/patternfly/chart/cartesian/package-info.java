@@ -15,9 +15,9 @@
  */
 /**
  * Provides the building blocks of axis-based charts. The building blocks mirror the composition of PatternFly React
- * charts: series like {@link org.patternfly.chart.cartesian.ChartArea} are added to a
- * {@link org.patternfly.chart.cartesian.ChartGroup}, and a {@link org.patternfly.chart.cartesian.ChartContainer} adds
- * interactions like tooltips.
+ * charts: a {@link org.patternfly.chart.cartesian.Chart} contains {@link org.patternfly.chart.cartesian.ChartAxis axes}
+ * and a {@link org.patternfly.chart.cartesian.ChartGroup} of series like {@link org.patternfly.chart.cartesian.ChartArea}.
+ * A {@link org.patternfly.chart.cartesian.ChartContainer} adds interactions like tooltips.
  *
  * @see <a href="https://www.patternfly.org/charts/about-charts">PatternFly charts</a>
  */

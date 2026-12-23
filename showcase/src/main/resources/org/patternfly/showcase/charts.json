@@ -1,4 +1,11 @@
 {
+  "area": {
+    "name": "area",
+    "title": "Area",
+    "route": "/charts/area",
+    "clazz": "org.patternfly.chart.cartesian.Chart",
+    "summary": "An area chart is used to display a quantitative change over time or categories, with the area below the line filled."
+  },
   "bullet": {
     "name": "bullet",
     "title": "Bullet",

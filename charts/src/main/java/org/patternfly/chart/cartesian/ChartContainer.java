@@ -15,8 +15,9 @@
  */
 package org.patternfly.chart.cartesian;
 
+import java.util.function.Function;
+
 import org.patternfly.chart.BaseChart;
-import org.patternfly.chart.ChartElement;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.LabelsSupport;
@@ -32,12 +33,15 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * A chart container. Added to a chart like {@link ChartGroup}, the container handles the interactions of the chart, for
  * example tooltips with type {@link ChartContainerType#voronoi voronoi}. On its own, a container with type
  * {@link ChartContainerType#container container} renders its children, for example a {@link ChartLabel} used as caption.
+ * <p>
+ * A container with type {@link ChartContainerType#voronoiCursor voronoiCursor} and {@link #legendTooltip()} shows the
+ * values of all series at the hovered x value in a tooltip that uses the legend of the chart.
  *
  * @see <a href="https://www.patternfly.org/charts/about-charts">PatternFly charts</a>
  */
-public class ChartContainer extends BaseChart<ChartElement, ChartContainer> implements
-        LabelsSupport<ChartElement, ChartContainer, Data>,
-        SizeSupport<ChartElement, ChartContainer> {
+public class ChartContainer extends BaseChart<ChartContainerElement, ChartContainer> implements
+        LabelsSupport<ChartContainerElement, ChartContainer, Data>,
+        SizeSupport<ChartContainerElement, ChartContainer> {
 
     // ------------------------------------------------------ factory
 
@@ -56,7 +60,7 @@ public class ChartContainer extends BaseChart<ChartElement, ChartContainer> impl
     private final ChartContainerType type;
 
     ChartContainer(ChartContainerType type) {
-        super(ChartType.ChartContainer, Js.uncheckedCast(createHtmlElement(TAG, ChartElement.class)));
+        super(ChartType.ChartContainer, Js.uncheckedCast(createHtmlElement(TAG, ChartContainerElement.class)));
         this.type = type;
         element().setAttribute("type", type.name());
     }
@@ -76,6 +80,47 @@ public class ChartContainer extends BaseChart<ChartElement, ChartContainer> impl
     /** Keeps tooltips inside the visible area of the chart. */
     public ChartContainer constrainToVisibleArea() {
         element().setAttribute("constrain-to-visible-area", true);
+        return this;
+    }
+
+    /** Sets the dimension of the cursor line. Used by the types {@code cursor} and {@code voronoiCursor}. */
+    public ChartContainer cursorDimension(Dimension dimension) {
+        element().setAttribute("cursor-dimension", dimension.name());
+        return this;
+    }
+
+    /**
+     * Shows the tooltip as legend tooltip: a tooltip with the legend entries of the chart and the values returned by the
+     * labels function. The title of the tooltip is the x value of the hovered data point. Link the legend entries to the
+     * series using {@link org.patternfly.chart.LegendData#legendData(String, String)} and
+     * {@link ChartArea#name(String)}.
+     */
+    public ChartContainer legendTooltip() {
+        element().setAttribute("legend-tooltip", true);
+        return this;
+    }
+
+    /** Shows the tooltip as legend tooltip with a title returned by the given function. */
+    public ChartContainer legendTooltip(Function<Data, String> title) {
+        element().legendTooltipTitle = datum -> title.apply(Js.cast(datum));
+        return legendTooltip();
+    }
+
+    /** Lets the tooltips follow the mouse. */
+    public ChartContainer mouseFollowTooltips() {
+        element().setAttribute("mouse-follow-tooltips", true);
+        return this;
+    }
+
+    /** Sets the dimension used to find the data points nearest to the mouse. Used by the types with voronoi. */
+    public ChartContainer voronoiDimension(Dimension dimension) {
+        element().setAttribute("voronoi-dimension", dimension.name());
+        return this;
+    }
+
+    /** Sets the padding in pixels around the data area in which the mouse still activates the tooltips. */
+    public ChartContainer voronoiPadding(double padding) {
+        element().setAttribute("voronoi-padding", padding);
         return this;
     }
 

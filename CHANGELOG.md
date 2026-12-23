@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add the sparkline chart, composed of the new building blocks `ChartGroup`, `ChartArea`, `ChartContainer` (plain or voronoi) and `ChartLabel` in `org.patternfly.chart.cartesian`. See the new [sparkline](https://patternfly-java.github.io/charts/sparkline) showcase page ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
 - Add `Domain` and the capability interface `DomainSupport` for `maxDomain()` and `minDomain()`, and `Padding.padding(double)` for the same padding on all sides ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
 - Set the CSS custom property `--pfj-chart-svg-overflow: visible` on a chart to let its tooltips overflow the chart ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
+- Add the area chart, composed of the new building blocks `Chart` and `ChartAxis` in `org.patternfly.chart.cartesian`. `ChartArea` supports `name()` and `interpolation()`, and `ChartContainer` supports the types `cursor` and `voronoiCursor` and a legend tooltip (`legendTooltip()`). See the new [area chart](https://patternfly-java.github.io/charts/area) showcase page ([#106](https://github.com/patternfly-java/patternfly-java/issues/106))
+- Add `Tick` for the tick format function of `ChartAxis.tickFormat()`, `LegendData.legendData(String, String)` to link a legend entry to a series, and `LegendPosition.bottomLeft` ([#106](https://github.com/patternfly-java/patternfly-java/issues/106))
 
 ### Changed
 

@@ -20,7 +20,9 @@ import { ReactWrapperElement } from "./react-wrapper.js";
 // with instanceof, so it must be the actual base class of all chart elements.
 window.ChartElement = ReactWrapperElement;
 
+import "./components/pfj-chart.js";
 import "./components/pfj-chart-area.js";
+import "./components/pfj-chart-axis.js";
 import "./components/pfj-chart-bullet.js";
 import "./components/pfj-chart-container.js";
 import "./components/pfj-chart-donut.js";
@@ -30,7 +32,9 @@ import "./components/pfj-chart-group.js";
 import "./components/pfj-chart-label.js";
 import "./components/pfj-chart-pie.js";
 
+export { ChartWebComponent } from "./components/pfj-chart.js";
 export { ChartAreaWebComponent } from "./components/pfj-chart-area.js";
+export { ChartAxisWebComponent } from "./components/pfj-chart-axis.js";
 export { ChartBulletWebComponent } from "./components/pfj-chart-bullet.js";
 export { ChartContainerWebComponent } from "./components/pfj-chart-container.js";
 export { ChartDonutWebComponent } from "./components/pfj-chart-donut.js";
