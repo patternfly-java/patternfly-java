@@ -26,6 +26,7 @@ import {
     ChartLabel,
     ChartLegendTooltip,
     ChartLine,
+    ChartStack,
     ChartTooltip,
     ChartVoronoiContainer,
 } from "@patternfly/react-charts/victory";
@@ -310,5 +311,33 @@ describe("bar chart", () => {
         bar.labels = () => "label";
 
         expect(buildReactElement(bar).props).not.toHaveProperty("labelComponent");
+    });
+});
+
+describe("stack chart", () => {
+    it("builds a stack of bars inside a chart", () => {
+        const chart = create("pfj-chart");
+        const stack = create("pfj-chart-stack", { horizontal: "" });
+        stack.domainPadding = { x: [10, 2] };
+        const bar = create("pfj-chart-bar");
+        bar.data = [{ x: "2015", y: 1 }];
+        stack.append(bar);
+        chart.append(create("pfj-chart-axis", { "fix-label-overlap": "" }), stack);
+
+        const [axis, stackElement] = React.Children.toArray(buildReactElement(chart).props.children);
+
+        expect(axis.props).toEqual({ fixLabelOverlap: true });
+        expect(stackElement.type).toBe(ChartStack);
+        expect(stackElement.props).toMatchObject({ horizontal: true, domainPadding: { x: [10, 2] } });
+        expect(React.Children.only(stackElement.props.children).type).toBe(ChartBar);
+    });
+
+    it("stacks areas", () => {
+        const stack = create("pfj-chart-stack");
+        stack.append(create("pfj-chart-area", { name: "cats" }), create("pfj-chart-area", { name: "dogs" }));
+
+        const children = React.Children.toArray(buildReactElement(stack).props.children);
+
+        expect(children.map((child) => child.type)).toEqual([ChartArea, ChartArea]);
     });
 });

@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add `Tick` for the tick format function of `ChartAxis.tickFormat()`, `LegendData.legendData(String, String)` to link a legend entry to a series, and `LegendPosition.bottomLeft` ([#106](https://github.com/patternfly-java/patternfly-java/issues/106))
 - Add the line chart with the new series `ChartLine` (`name()`, `strokeDasharray()` for dashed lines) and the container type `zoom` (`zoomDimension()`). `LegendData.symbol(String)` sets the legend symbol, for example `dash`. See the new [line chart](https://patternfly-java.github.io/charts/line) showcase page ([#112](https://github.com/patternfly-java/patternfly-java/issues/112))
 - Add the bar chart with the new series `ChartBar` (tooltips per bar with `labels()` and `tooltip()`). `Chart` accepts a single bar series without a group, `ChartGroup` supports `offset()` and `horizontal()`, and `DomainSupport` adds `domain()` and `domainPadding()` with the new `Range` type. See the new [bar chart](https://patternfly-java.github.io/charts/bar) showcase page ([#107](https://github.com/patternfly-java/patternfly-java/issues/107))
+- Add the stack chart with the new building block `ChartStack` for stacked bars or areas (`horizontal()`, `domainPadding()`) and `ChartAxis.fixLabelOverlap()`. See the new [stack chart](https://patternfly-java.github.io/charts/stack) showcase page ([#116](https://github.com/patternfly-java/patternfly-java/issues/116))
 
 ### Changed
 

@@ -22,8 +22,8 @@ window.ChartElement = ReactWrapperElement;
 
 import "./components/pfj-chart.js";
 import "./components/pfj-chart-area.js";
-import "./components/pfj-chart-bar.js";
 import "./components/pfj-chart-axis.js";
+import "./components/pfj-chart-bar.js";
 import "./components/pfj-chart-bullet.js";
 import "./components/pfj-chart-container.js";
 import "./components/pfj-chart-donut.js";
@@ -33,11 +33,12 @@ import "./components/pfj-chart-group.js";
 import "./components/pfj-chart-label.js";
 import "./components/pfj-chart-line.js";
 import "./components/pfj-chart-pie.js";
+import "./components/pfj-chart-stack.js";
 
 export { ChartWebComponent } from "./components/pfj-chart.js";
 export { ChartAreaWebComponent } from "./components/pfj-chart-area.js";
-export { ChartBarWebComponent } from "./components/pfj-chart-bar.js";
 export { ChartAxisWebComponent } from "./components/pfj-chart-axis.js";
+export { ChartBarWebComponent } from "./components/pfj-chart-bar.js";
 export { ChartBulletWebComponent } from "./components/pfj-chart-bullet.js";
 export { ChartContainerWebComponent } from "./components/pfj-chart-container.js";
 export { ChartDonutWebComponent } from "./components/pfj-chart-donut.js";
@@ -47,3 +48,4 @@ export { ChartGroupWebComponent } from "./components/pfj-chart-group.js";
 export { ChartLabelWebComponent } from "./components/pfj-chart-label.js";
 export { ChartLineWebComponent } from "./components/pfj-chart-line.js";
 export { ChartPieWebComponent } from "./components/pfj-chart-pie.js";
+export { ChartStackWebComponent } from "./components/pfj-chart-stack.js";

@@ -96,6 +96,14 @@ public class Chart extends BaseChart<ChartElement, Chart> implements
         return add(bar.element());
     }
 
+    public Chart addStack(ChartStack stack) {
+        return add(stack);
+    }
+
+    public Chart add(ChartStack stack) {
+        return add(stack.element());
+    }
+
     /** Sets the container of this chart. A chart has at most one container: an existing container is replaced. */
     public Chart addContainer(ChartContainer container) {
         ChartContainer.replaceContainer(element(), container);

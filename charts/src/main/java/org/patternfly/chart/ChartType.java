@@ -42,7 +42,9 @@ public enum ChartType {
 
     ChartLine("cln", "PF6/Chart/ChartLine"),
 
-    ChartPie("cp", "PF6/Chart/ChartPie");
+    ChartPie("cp", "PF6/Chart/ChartPie"),
+
+    ChartStack("cs", "PF6/Chart/ChartStack");
 
     public final String id;
     public final String chartName;
