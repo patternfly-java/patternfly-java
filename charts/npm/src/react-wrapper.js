@@ -162,7 +162,13 @@ export class ReactWrapperElement extends HTMLElement {
 
     connectedCallback() {
         this._upgradeProperties();
-        if (this._parentWrapper()) {
+        const parentWrapper = this._parentWrapper();
+        if (parentWrapper && this.parentElement !== parentWrapper) {
+            warnOnce(
+                `<${this.localName}> is ignored: nest it directly inside <${parentWrapper.localName}>, not inside <${this.parentElement.localName}>`,
+            );
+        }
+        if (parentWrapper) {
             this._unmount();
             this._requestRender();
         } else {
@@ -216,7 +222,7 @@ export class ReactWrapperElement extends HTMLElement {
         if (this._reactRoot) {
             // Victory scales the SVG to the width of its container. Limit the container to an explicit width, so that the
             // chart doesn't grow beyond it.
-            const width = Number(this._explicitProps().width);
+            const width = Number(this._props.width ?? this.getAttribute("width"));
             this._mount.style.maxWidth = width > 0 ? `${width}px` : "";
             this._reactRoot.render(buildReactElement(this));
         }
@@ -224,6 +230,7 @@ export class ReactWrapperElement extends HTMLElement {
 
     // ------------------------------------------------------ internal
 
+    /** Returns the parsed attributes, overridden by the properties, without the props that depend on the element state. */
     _explicitProps() {
         const props = propsFromAttributes(this);
         for (const [name, value] of Object.entries(this._props)) {
@@ -266,7 +273,18 @@ export class ReactWrapperElement extends HTMLElement {
             });
             this._resizeObserver.observe(this);
         }
+        // The resize observer reports the width only after the first frame. Measure it now, so that the first render
+        // doesn't use the default width of Victory.
+        this._observedWidth = this._contentWidth();
         this._scheduleRender();
+    }
+
+    _contentWidth() {
+        const style = getComputedStyle(this);
+        const horizontal = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]
+            .map((name) => parseFloat(style[name]) || 0)
+            .reduce((sum, value) => sum + value, 0);
+        return Math.max(0, Math.floor(this.getBoundingClientRect().width - horizontal));
     }
 
     _unmount() {
@@ -373,6 +391,9 @@ export const defineChartElement = (tag, elementClass) => {
     }
     return elementClass;
 };
+
+/** Properties of the charts with a domain: the chart, groups and stacks. Add them to COMMON_PROPERTIES. */
+export const DOMAIN_PROPERTIES = ["domain", "domainPadding", "maxDomain", "minDomain"];
 
 /** Properties shared by the PatternFly React chart components. */
 export const COMMON_PROPERTIES = [

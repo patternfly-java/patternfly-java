@@ -13,12 +13,12 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, DOMAIN_PROPERTIES, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartGroup } from "@patternfly/react-charts/victory";
 
 export class ChartGroupWebComponent extends ReactWrapperElement {
     static reactComponent = ChartGroup;
-    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "maxDomain", "minDomain"];
+    static properties = [...COMMON_PROPERTIES, ...DOMAIN_PROPERTIES];
 }
 
 defineChartElement("pfj-chart-group", ChartGroupWebComponent);

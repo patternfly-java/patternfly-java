@@ -279,6 +279,19 @@ describe("root", () => {
         expect(outer.isRoot()).toBe(true);
     });
 
+    it("warns about a chart element behind a plain element", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const root = document.createElement("test-root");
+        const wrapper = document.createElement("div");
+        wrapper.append(document.createElement("test-child"));
+        root.append(wrapper);
+
+        attach(root);
+
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls[0][0]).toContain("<test-child> is ignored");
+    });
+
     it("demotes nested roots when the parent is upgraded later", () => {
         const parent = document.createElement("test-late-parent");
         const child = document.createElement("test-child");
@@ -357,6 +370,29 @@ describe("root", () => {
         expect(root.reactProps().legendAllowWrap).toBe(true);
     });
 
+    it("measures its width before the first render", () => {
+        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ width: 640.6 });
+        const root = document.createElement("test-root");
+        root.style.padding = "0 10px";
+
+        attach(root);
+
+        expect(root.reactProps().width).toBe(620);
+    });
+
+    it("doesn't re-render for an unchanged legend height", async () => {
+        const root = attach(document.createElement("test-root"));
+        await nextFrame();
+        const render = vi.spyOn(root, "renderNow");
+
+        root._onLegendWrap(40);
+        await nextFrame();
+        root._onLegendWrap(40);
+        await nextFrame();
+
+        expect(render).toHaveBeenCalledTimes(1);
+    });
+
     it("ignores the observed width for nested elements", () => {
         const root = document.createElement("test-root");
         const child = document.createElement("test-child");
@@ -382,6 +418,19 @@ describe("rendering", () => {
         child.data = [2];
         child.setAttribute("name", "n");
         root.append(document.createElement("test-child"));
+        await nextFrame();
+
+        expect(render).toHaveBeenCalledTimes(1);
+    });
+
+    it("re-renders when only an attribute changes", async () => {
+        const root = attach(document.createElement("test-root"));
+        await nextFrame();
+        const render = vi.spyOn(root, "renderNow");
+
+        root.setAttribute("height", "300");
+        // the mutation observer schedules the render in a microtask, after nextFrame() registered its callback
+        await nextFrame();
         await nextFrame();
 
         expect(render).toHaveBeenCalledTimes(1);

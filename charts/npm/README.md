@@ -11,7 +11,7 @@ The following web components are available:
 - `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts. The property `legendItemsPerRow` sets the legend items per row: a number or a function of the chart width
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-axis>` → `ChartAxis`. The attribute `hide-axis` hides the axis line, ticks and tick labels but keeps the axis label; `label-angle` and `label-dy` rotate and move the axis label
-- `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover. The properties `fill` and `stroke` accept a function of the datum, for example a color per data point
+- `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover. The properties `fill` and `stroke` accept a function of the datum, for example a color per data point, and the property `chartStyle` sets the Victory `style` prop
 - `<pfj-chart-box-plot>` → [`ChartBoxPlot`](https://www.patternfly.org/charts/box-plot-chart)
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart). A nested `<pfj-chart-axis>` becomes the `axisComponent`, for example for custom ticks. Several bullet charts nested in a `<pfj-chart-container>` form a group: they aren't standalone and render into the container. The property `legendItemsPerRow` is a number or a function of the chart width
 - `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart. The attributes `tooltip-orientation`, `tooltip-dy`, `tooltip-label-dx`, `tooltip-label-text-anchor` and `tooltip-center-on-range` customize the `ChartTooltip` of the container; `tooltip-center-on-range` centers the tooltip on range bars from `y0` to `y`
@@ -24,7 +24,7 @@ The following web components are available:
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
 - `<pfj-chart-scatter>` → [`ChartScatter`](https://www.patternfly.org/charts/scatter-chart)
 - `<pfj-chart-stack>` → [`ChartStack`](https://www.patternfly.org/charts/stack-chart): stacks bars or areas
-- `<pfj-chart-threshold>` → [`ChartThreshold`](https://www.patternfly.org/charts/threshold-chart). The attribute `stroke` sets the color of the line
+- `<pfj-chart-threshold>` → [`ChartThreshold`](https://www.patternfly.org/charts/threshold-chart). The attribute `stroke` sets the color of the line and `stroke-dasharray` its dash pattern, the property `chartStyle` sets the Victory `style` prop
 
 ## Installation
 
@@ -42,14 +42,14 @@ import "@patternfly-java/charts";
 
 ## How it works
 
-Each web component maps to exactly one PatternFly React chart component. Elements can be nested to mirror the composition of PatternFly React charts. For example, a `<pfj-chart-donut-utilization>` inside a `<pfj-chart-donut-threshold>` corresponds to a `ChartDonutUtilization` inside a `ChartDonutThreshold`.
+Each web component maps to one PatternFly React chart component (`<pfj-chart-container>` to one of several containers, depending on its `type`). Elements can be nested to mirror the composition of PatternFly React charts. For example, a `<pfj-chart-donut-utilization>` inside a `<pfj-chart-donut-threshold>` corresponds to a `ChartDonutUtilization` inside a `ChartDonutThreshold`.
 
-- **Root:** the outermost chart element mounts the React root and renders the whole tree into its shadow root. Nested chart elements don't render anything themselves.
-- **Attributes and properties:** attributes are turned into props, using the camel case name (`sub-title` → `subTitle`). Values are parsed as booleans, numbers, or JSON arrays and objects where possible. Text attributes (`aria-desc`, `aria-title`, `label`, `name`, `sub-title`, `text`, `title`) always stay strings, so a series named `2024` doesn't become a number. Functions such as `labels` and structured data can always be set as properties. Properties take precedence over attributes.
+- **Root:** the outermost chart element mounts the React root and renders the whole tree into its shadow root. Nested chart elements don't render anything themselves. Nest chart elements directly inside each other: a chart element behind a plain element like a `<div>` is ignored, and a warning is logged.
+- **Attributes and properties:** attributes are turned into props, using the camel case name (`sub-title` → `subTitle`). Values are parsed as booleans, numbers, or JSON arrays and objects where possible. Text attributes (`aria-desc`, `aria-title`, `group-sub-title`, `group-title`, `label`, `name`, `sub-title`, `text`, `title`) always stay strings, so a series named `2024` doesn't become a number. Functions such as `labels` and structured data can always be set as properties. Properties take precedence over attributes.
 - **Re-rendering:** any change in the tree (attribute, property, or child element) re-renders the tree from the root, at most once per animation frame.
 - **Containers:** a `<pfj-chart-container>` nested inside another chart element becomes its `containerComponent`, for example a voronoi container for tooltips. On its own, it renders its children, for example a `<pfj-chart-label>` as caption or a group of bullet charts.
 - **Component props:** some nested elements become a prop of their parent instead of a child, for example a `<pfj-chart-axis>` inside a `<pfj-chart-bullet>` becomes its `axisComponent`.
-- **Responsive:** without an explicit `width`, a root chart adapts its width to the width of its container. With the attribute `legend-allow-wrap` and a `height`, the chart grows by the height of the wrapped legend rows. Charts are block elements.
+- **Responsive:** without an explicit `width`, a root chart adapts its width to the width of its container. A root `<pfj-chart-container>` only does so if it has a `height`, since Victory needs both dimensions. With the attribute `legend-allow-wrap` and a `height`, the chart grows by the height of the wrapped legend rows. Charts are block elements.
 - **Overflow:** set the CSS custom property `--pfj-chart-svg-overflow: visible` on a chart to let tooltips overflow the chart.
 
 The HTML attribute `title` also shows a native browser tooltip. Set the title as a property to avoid that.

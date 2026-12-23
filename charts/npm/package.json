@@ -23,6 +23,7 @@
   "type": "module",
   "files": [
     "dist",
+    "LICENSE",
     "README.md"
   ],
   "main": "./dist/charts.js",

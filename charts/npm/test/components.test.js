@@ -23,12 +23,16 @@ import {
     ChartBoxPlot,
     ChartBullet,
     ChartContainer,
+    ChartDonut,
+    ChartDonutThreshold,
+    ChartDonutUtilization,
     ChartCursorContainer,
     ChartGroup,
     ChartLabel,
     ChartLegend,
     ChartLegendTooltip,
     ChartLine,
+    ChartPie,
     ChartScatter,
     ChartStack,
     ChartThreshold,
@@ -79,6 +83,48 @@ describe("sparkline", () => {
         expect(children).toHaveLength(1);
         expect(children[0].type).toBe(ChartArea);
         expect(children[0].props.data).toBe(data);
+    });
+});
+
+describe("pie and donut charts", () => {
+    it("builds a pie chart with a color scale", () => {
+        const pie = create("pfj-chart-pie", { "legend-position": "right" });
+        pie.data = [{ x: "Cats", y: 35 }];
+        pie.colorScale = ["#06c", "#4cb140"];
+
+        const tree = buildReactElement(pie);
+
+        expect(tree.type).toBe(ChartPie);
+        expect(tree.props).toMatchObject({ legendPosition: "right", colorScale: ["#06c", "#4cb140"] });
+    });
+
+    it("builds a donut chart with title and subtitle", () => {
+        const donut = create("pfj-chart-donut", { title: "100", "sub-title": "Pets" });
+
+        const tree = buildReactElement(donut);
+
+        expect(tree.type).toBe(ChartDonut);
+        expect(tree.props).toMatchObject({ title: "100", subTitle: "Pets" });
+    });
+
+    it("nests a donut utilization inside a donut threshold", () => {
+        const threshold = create("pfj-chart-donut-threshold", { "constrain-to-visible-area": "" });
+        threshold.data = [{ x: "Warning at 60%", y: 60 }];
+        const utilization = create("pfj-chart-donut-utilization", { title: "45%" });
+        utilization.data = { x: "Storage capacity", y: 45 };
+        utilization.thresholds = [{ value: 60 }];
+        threshold.append(utilization);
+        document.body.append(threshold);
+
+        const tree = buildReactElement(threshold);
+
+        expect(threshold.isRoot()).toBe(true);
+        expect(utilization.isRoot()).toBe(false);
+        expect(tree.type).toBe(ChartDonutThreshold);
+        expect(tree.props).toMatchObject({ constrainToVisibleArea: true, data: [{ x: "Warning at 60%", y: 60 }] });
+        const child = React.Children.only(tree.props.children);
+        expect(child.type).toBe(ChartDonutUtilization);
+        expect(child.props).toMatchObject({ title: "45%", thresholds: [{ value: 60 }] });
     });
 });
 

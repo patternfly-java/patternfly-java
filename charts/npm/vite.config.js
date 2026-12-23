@@ -26,6 +26,11 @@ export default defineConfig({
         environment: "happy-dom",
         include: ["test/**/*.test.js"],
     },
+    // React and Victory read process.env.NODE_ENV. Replace it, so that the bundle runs without a bundler and doesn't
+    // ship the development builds.
+    define: {
+        "process.env.NODE_ENV": JSON.stringify("production"),
+    },
     build: {
         lib: {
             entry: "src/charts.js",

@@ -13,13 +13,13 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, DOMAIN_PROPERTIES, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartStack } from "@patternfly/react-charts/victory";
 
 /** Stacks series like bars or areas on top of each other. */
 export class ChartStackWebComponent extends ReactWrapperElement {
     static reactComponent = ChartStack;
-    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "maxDomain", "minDomain"];
+    static properties = [...COMMON_PROPERTIES, ...DOMAIN_PROPERTIES];
 }
 
 defineChartElement("pfj-chart-stack", ChartStackWebComponent);
