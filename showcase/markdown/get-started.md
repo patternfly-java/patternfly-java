@@ -65,7 +65,7 @@ npm install @patternfly-java/charts
 ```
 
 ```js
-import "@patternfly-java/charts/dist/charts";
+import "@patternfly-java/charts";
 ```
 
 ### @patternfly-java/codeeditor

@@ -35,8 +35,21 @@ const DISALLOWED_PROPS = new Set([
     "titleComponent",
 ]);
 
-/** Parses an attribute value to a boolean, number, JSON array or object, or string. */
-export const parseAttrValue = (value) => {
+// Warnings already logged, to log each warning only once and not on every render
+const warnings = new Set();
+
+const warnOnce = (message) => {
+    if (!warnings.has(message)) {
+        warnings.add(message);
+        console.warn(message);
+    }
+};
+
+/**
+ * Parses an attribute value to a boolean, number, JSON array or object, or string. A value that looks like JSON but
+ * can't be parsed is returned as string, and a warning is logged.
+ */
+export const parseAttrValue = (value, name = "") => {
     if (value === "" || value === undefined || value === null) {
         // boolean attribute presence => true
         return true;
@@ -48,8 +61,8 @@ export const parseAttrValue = (value) => {
     if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
         try {
             return JSON.parse(trimmed);
-        } catch {
-            // not JSON, use the string as is
+        } catch (error) {
+            warnOnce(`pfj-chart: attribute "${name}" looks like JSON but can't be parsed (${error.message}): ${trimmed}`);
         }
     }
     return value;
@@ -62,8 +75,10 @@ const propsFromAttributes = (el) => {
     for (const attr of el.attributes) {
         if (IGNORED_ATTRIBUTES.has(attr.name) || attr.name.startsWith("data-")) continue;
         const name = dashToCamel(attr.name);
-        if (!DISALLOWED_PROPS.has(name)) {
-            props[name] = parseAttrValue(attr.value);
+        if (DISALLOWED_PROPS.has(name)) {
+            warnOnce(`<${el.localName}>: attribute "${attr.name}" is ignored, "${name}" expects a React element`);
+        } else {
+            props[name] = parseAttrValue(attr.value, attr.name);
         }
     }
     return props;

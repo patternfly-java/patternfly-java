@@ -84,6 +84,25 @@ describe("parseAttrValue", () => {
         expect(parseAttrValue("{oops}")).toBe("{oops}");
         expect(parseAttrValue("blue")).toBe("blue");
     });
+
+    it("warns once about a value that looks like JSON but can't be parsed", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        parseAttrValue("[1, 2,]", "data");
+        parseAttrValue("[1, 2,]", "data");
+
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls[0][0]).toContain('attribute "data"');
+    });
+
+    it("doesn't warn about valid JSON or plain strings", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        parseAttrValue("[1, 2]", "data");
+        parseAttrValue("blue", "color");
+
+        expect(warn).not.toHaveBeenCalled();
+    });
 });
 
 describe("reactProps", () => {
@@ -103,8 +122,21 @@ describe("reactProps", () => {
         el.setAttribute("style", "color: red");
         el.setAttribute("data-ouia-component-type", "PF6/ChartPie");
         el.setAttribute("container-component", "x");
+        vi.spyOn(console, "warn").mockImplementation(() => {});
 
         expect(el.reactProps()).toEqual({});
+    });
+
+    it("warns once about an attribute that expects a React element", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const el = document.createElement("test-root");
+        el.setAttribute("label-component", "x");
+
+        el.reactProps();
+        el.reactProps();
+
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls[0][0]).toContain('"label-component" is ignored');
     });
 
     it("lets properties win over attributes", () => {
