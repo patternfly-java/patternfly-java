@@ -118,6 +118,12 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
         return this;
     }
 
+    /** Sets the dimension in which the user can zoom and pan. Used by the type {@code zoom}. */
+    public ChartContainer zoomDimension(Dimension dimension) {
+        element().setAttribute("zoom-dimension", dimension.name());
+        return this;
+    }
+
     /** Sets the padding in pixels around the data area in which the mouse still activates the tooltips. */
     public ChartContainer voronoiPadding(double padding) {
         element().setAttribute("voronoi-padding", padding);

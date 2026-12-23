@@ -29,4 +29,7 @@ public enum ChartContainerType {
 
     /** Combines {@link #voronoi} and {@link #cursor}: tooltips for the nearest data points and a cursor line. */
     voronoiCursor,
+
+    /** Lets the user zoom and pan the chart. */
+    zoom,
 }

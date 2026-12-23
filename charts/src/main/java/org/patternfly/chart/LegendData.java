@@ -42,6 +42,15 @@ public class LegendData {
         return legendData;
     }
 
+    /** Sets the type of the symbol of this legend entry, for example {@code "dash"} for a dashed series. */
+    @JsOverlay
+    public final LegendData symbol(String type) {
+        LegendDataSymbol legendDataSymbol = symbol != null ? symbol : new LegendDataSymbol();
+        legendDataSymbol.type = type;
+        symbol = legendDataSymbol;
+        return this;
+    }
+
     public String childName;
     public String name;
     public LegendDataSymbol symbol;

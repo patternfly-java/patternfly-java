@@ -12,12 +12,13 @@ The following web components are available:
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-axis>` → `ChartAxis`
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
-- `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer` or a combined voronoi and cursor container, depending on the `type` attribute (`container` (default), `cursor`, `voronoi` or `voronoiCursor`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
+- `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
 - `<pfj-chart-donut-threshold>` → [`ChartDonutThreshold`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-threshold-examples)
 - `<pfj-chart-donut-utilization>` → [`ChartDonutUtilization`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-examples)
 - `<pfj-chart-group>` → `ChartGroup`
 - `<pfj-chart-label>` → `ChartLabel`
+- `<pfj-chart-line>` → [`ChartLine`](https://www.patternfly.org/charts/line-chart). The attribute `stroke-dasharray` (for example `3,3`) draws a dashed line, the property `chartStyle` sets the Victory `style` prop
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
 
 ## Installation
@@ -135,6 +136,29 @@ An area chart combines axes, a group of areas and a container. The legend toolti
         { childName: "dogs", name: "Dogs" },
     ];
     area.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.y}`;
+</script>
+```
+
+### Line chart
+
+A line chart has the same structure with `<pfj-chart-line>` as series. This one uses a zoom container for the x-axis and a dashed line:
+
+```html
+<pfj-chart id="line" aria-title="Line chart example" height="275" legend-position="bottom-left">
+    <pfj-chart-container type="zoom" zoom-dimension="x"></pfj-chart-container>
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group>
+        <pfj-chart-line data='[{"x":"2015","y":1},{"x":"2016","y":2},{"x":"2017","y":5}]'></pfj-chart-line>
+        <pfj-chart-line
+            stroke-dasharray="3,3"
+            data='[{"x":"2015","y":2},{"x":"2016","y":1},{"x":"2017","y":7}]'
+        ></pfj-chart-line>
+    </pfj-chart-group>
+</pfj-chart>
+
+<script type="module">
+    document.getElementById("line").legendData = [{ name: "Cats" }, { name: "Dogs", symbol: { type: "dash" } }];
 </script>
 ```
 
