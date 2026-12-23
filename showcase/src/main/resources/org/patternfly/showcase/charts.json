@@ -6,6 +6,13 @@
     "clazz": "org.patternfly.chart.cartesian.Chart",
     "summary": "An area chart is used to display a quantitative change over time or categories, with the area below the line filled."
   },
+  "bar": {
+    "name": "bar",
+    "title": "Bar",
+    "route": "/charts/bar",
+    "clazz": "org.patternfly.chart.cartesian.ChartBar",
+    "summary": "A bar chart is used to compare values across categories, with the length of each bar showing its value."
+  },
   "bullet": {
     "name": "bullet",
     "title": "Bullet",

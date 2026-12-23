@@ -87,6 +87,15 @@ public class Chart extends BaseChart<ChartElement, Chart> implements
         return add(axis.element());
     }
 
+    /** Adds a single bar series without a group. */
+    public Chart addBar(ChartBar bar) {
+        return add(bar);
+    }
+
+    public Chart add(ChartBar bar) {
+        return add(bar.element());
+    }
+
     /** Sets the container of this chart. A chart has at most one container: an existing container is replaced. */
     public Chart addContainer(ChartContainer container) {
         ChartContainer.replaceContainer(element(), container);

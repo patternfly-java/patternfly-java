@@ -11,6 +11,7 @@ The following web components are available:
 - `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-axis>` → `ChartAxis`
+- `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
 - `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
@@ -159,6 +160,36 @@ A line chart has the same structure with `<pfj-chart-line>` as series. This one 
 
 <script type="module">
     document.getElementById("line").legendData = [{ name: "Cats" }, { name: "Dogs", symbol: { type: "dash" } }];
+</script>
+```
+
+### Bar chart
+
+Bars are separate shapes, so they can show their own tooltips without a container. `offset` places the bars of a group side by side:
+
+```html
+<pfj-chart id="bar" aria-title="Bar chart example" height="275" width="450" legend-position="bottom">
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group offset="11">
+        <pfj-chart-bar
+            tooltip
+            constrain-to-visible-area
+            data='[{"name":"Cats","x":"2015","y":1},{"name":"Cats","x":"2016","y":2}]'
+        ></pfj-chart-bar>
+        <pfj-chart-bar
+            tooltip
+            constrain-to-visible-area
+            data='[{"name":"Dogs","x":"2015","y":2},{"name":"Dogs","x":"2016","y":1}]'
+        ></pfj-chart-bar>
+    </pfj-chart-group>
+</pfj-chart>
+
+<script type="module">
+    const bar = document.getElementById("bar");
+    bar.legendData = [{ name: "Cats" }, { name: "Dogs" }];
+    bar.domainPadding = { x: [30, 25] };
+    bar.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
 </script>
 ```
 

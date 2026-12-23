@@ -18,7 +18,7 @@ import { ChartGroup } from "@patternfly/react-charts/victory";
 
 export class ChartGroupWebComponent extends ReactWrapperElement {
     static reactComponent = ChartGroup;
-    static properties = [...COMMON_PROPERTIES, "maxDomain", "minDomain"];
+    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "maxDomain", "minDomain"];
 }
 
 defineChartElement("pfj-chart-group", ChartGroupWebComponent);

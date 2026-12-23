@@ -44,6 +44,13 @@ ChartAxisElement.prototype.tickFormat;
 ChartAxisElement.prototype.tickValues;
 
 /** @constructor */
+function ChartBarElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartBarElement.prototype.data;
+
+/** @constructor */
 function ChartBulletElement() {
 }
 
@@ -87,6 +94,12 @@ ChartContainerElement.prototype.legendTooltipTitle;
 /** @constructor */
 function ChartElement() {
 }
+
+/** @type {!ChartRange} */
+ChartElement.prototype.domain;
+
+/** @type {!ChartRange} */
+ChartElement.prototype.domainPadding;
 
 /** @type {number} */
 ChartElement.prototype.height;
@@ -243,6 +256,17 @@ Padding.prototype.bottom;
 
 /** @type {number} */
 Padding.prototype.left;
+
+// Java class org.patternfly.chart.Range. Declared as ChartRange, because Range is a DOM global.
+/** @constructor */
+function ChartRange() {
+}
+
+/** @type {!Array<number>} */
+ChartRange.prototype.x;
+
+/** @type {!Array<number>} */
+ChartRange.prototype.y;
 
 /** @constructor */
 function Threshold() {

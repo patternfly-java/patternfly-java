@@ -28,8 +28,8 @@ import jsinterop.base.Js;
 import static org.jboss.elemento.Elements.createHtmlElement;
 
 /**
- * Groups series like {@link ChartArea} or {@link ChartLine} so that they share the same domain and theme. Use a group on
- * its own for charts without axes, for example a sparkline:
+ * Groups series like {@link ChartArea}, {@link ChartBar} or {@link ChartLine} so that they share the same domain and
+ * theme. Use a group on its own for charts without axes, for example a sparkline:
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
@@ -84,6 +84,14 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
         return add(area.element());
     }
 
+    public ChartGroup addBar(ChartBar bar) {
+        return add(bar);
+    }
+
+    public ChartGroup add(ChartBar bar) {
+        return add(bar.element());
+    }
+
     public ChartGroup addLine(ChartLine line) {
         return add(line);
     }
@@ -99,6 +107,18 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
     }
 
     // ------------------------------------------------------ builder
+
+    /** Draws the series horizontally, for example horizontal bars. */
+    public ChartGroup horizontal() {
+        element().setAttribute("horizontal", true);
+        return this;
+    }
+
+    /** Sets the offset in pixels between the series of the group, for example to show bars side by side. */
+    public ChartGroup offset(double offset) {
+        element().setAttribute("offset", offset);
+        return this;
+    }
 
     @Override
     public ChartGroup that() {

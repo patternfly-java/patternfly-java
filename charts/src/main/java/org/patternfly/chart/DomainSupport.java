@@ -23,6 +23,21 @@ import org.jboss.elemento.TypedBuilder;
  */
 public interface DomainSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
 
+    /** Sets the domain, for example {@code domain(Range.y(0, 9))}. The domain wins over the minimum and maximum domain. */
+    default B domain(Range domain) {
+        element().domain = domain;
+        return that();
+    }
+
+    /**
+     * Sets the padding in pixels between the axes and the data, for example {@code domainPadding(Range.x(30, 25))} to keep
+     * the first and last bar away from the axes.
+     */
+    default B domainPadding(Range domainPadding) {
+        element().domainPadding = domainPadding;
+        return that();
+    }
+
     /** Sets the maximum domain values, for example {@code maxDomain(Domain.y(9))}. */
     default B maxDomain(Domain maxDomain) {
         element().maxDomain = maxDomain;

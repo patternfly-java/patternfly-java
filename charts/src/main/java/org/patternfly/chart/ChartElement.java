@@ -27,6 +27,8 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = JsPackage.GLOBAL)
 public class ChartElement extends HTMLElement {
 
+    public Range domain;
+    public Range domainPadding;
     public double height;
     public LabelsFn labels;
     public JsArray<LegendData> legendData;
