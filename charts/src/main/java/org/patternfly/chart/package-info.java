@@ -31,7 +31,8 @@
  *     {@link org.patternfly.chart.LegendSupport}, {@link org.patternfly.chart.LegendLayoutSupport},
  *     {@link org.patternfly.chart.ThemeSupport}, {@link org.patternfly.chart.TitleSupport},
  *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport},
- *     {@link org.patternfly.chart.DomainSupport}, and
+ *     {@link org.patternfly.chart.DataSupport}, {@link org.patternfly.chart.ColorScaleSupport},
+ *     {@link org.patternfly.chart.InvertSupport}, {@link org.patternfly.chart.DomainSupport}, and
  *     {@link org.patternfly.chart.AriaSupport}. Series of axis-based charts implement
  *     {@link org.patternfly.chart.cartesian.SeriesSupport}</li>
  *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an

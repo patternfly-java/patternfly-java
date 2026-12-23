@@ -118,30 +118,29 @@ public class ChartAxis extends BaseChart<ChartAxisElement, ChartAxis> {
 
     /** Sets the values of the ticks of a categorical axis. */
     public ChartAxis tickValues(String... values) {
-        JsArray<Any> array = new JsArray<>();
-        if (values != null) {
-            for (String value : values) {
-                array.push(Js.asAny(value));
-            }
-        }
-        element().tickValues = array;
-        return this;
+        return objectTickValues(values);
     }
 
     /** Sets the values of the ticks of a time axis. */
     public ChartAxis tickValues(JsDate... values) {
-        JsArray<Any> array = new JsArray<>();
-        if (values != null) {
-            for (JsDate value : values) {
-                array.push(Js.asAny(value));
-            }
-        }
-        element().tickValues = array;
-        return this;
+        return objectTickValues(values);
     }
 
     @Override
     public ChartAxis that() {
+        return this;
+    }
+
+    // ------------------------------------------------------ internal
+
+    private ChartAxis objectTickValues(Object[] values) {
+        JsArray<Any> array = new JsArray<>();
+        if (values != null) {
+            for (Object value : values) {
+                array.push(Js.asAny(value));
+            }
+        }
+        element().tickValues = array;
         return this;
     }
 }

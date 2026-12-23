@@ -15,16 +15,11 @@
  */
 package org.patternfly.chart.pie;
 
-import org.patternfly.chart.ChartElement;
-import org.patternfly.chart.Data;
+import org.patternfly.chart.DataElement;
 
-import elemental2.core.JsArray;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "HTMLElement")
-public class ChartPieElement extends ChartElement {
-
-    public JsArray<Data> data;
-    public JsArray<String> colorScale;
+public class ChartPieElement extends DataElement {
 }

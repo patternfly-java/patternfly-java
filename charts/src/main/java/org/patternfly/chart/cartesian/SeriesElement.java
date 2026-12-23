@@ -15,16 +15,12 @@
  */
 package org.patternfly.chart.cartesian;
 
-import org.patternfly.chart.ChartElement;
-import org.patternfly.chart.Data;
+import org.patternfly.chart.DataElement;
 
-import elemental2.core.JsArray;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
 /** Base element of the series of an axis-based chart. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "HTMLElement")
-public class SeriesElement extends ChartElement {
-
-    public JsArray<Data> data;
+public class SeriesElement extends DataElement {
 }

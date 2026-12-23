@@ -19,6 +19,7 @@ import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Domain;
+import org.patternfly.chart.InvertSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendData;
 import org.patternfly.chart.LegendLayoutSupport;
@@ -40,6 +41,7 @@ import static org.patternfly.chart.LegendData.legendData;
  */
 public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> implements
         AriaSupport<ChartBulletElement, ChartBullet>,
+        InvertSupport<ChartBulletElement, ChartBullet>,
         LabelsSupport<ChartBulletElement, ChartBullet, BulletData>,
         LegendLayoutSupport<ChartBulletElement, ChartBullet>,
         SizeSupport<ChartBulletElement, ChartBullet>,
@@ -87,11 +89,6 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     public ChartBullet comparativeWarningMeasureLegendData(LegendData... legend) {
         element().comparativeWarningMeasureLegendData = legend(legend);
-        return this;
-    }
-
-    public ChartBullet invert() {
-        element().setAttribute("invert", true);
         return this;
     }
 
