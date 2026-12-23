@@ -114,6 +114,14 @@ public class Chart extends BaseChart<CartesianChartElement, Chart> implements
         return add(threshold.element());
     }
 
+    public Chart addBoxPlot(ChartBoxPlot boxPlot) {
+        return add(boxPlot);
+    }
+
+    public Chart add(ChartBoxPlot boxPlot) {
+        return add(boxPlot.element());
+    }
+
     /** Sets the container of this chart. A chart has at most one container: an existing container is replaced. */
     public Chart addContainer(ChartContainer container) {
         ChartContainer.replaceContainer(element(), container);

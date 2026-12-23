@@ -13,6 +13,13 @@
     "clazz": "org.patternfly.chart.cartesian.ChartBar",
     "summary": "A bar chart is used to compare values across categories, with the length of each bar showing its value."
   },
+  "box-plot": {
+    "name": "box-plot",
+    "title": "Box plot",
+    "route": "/charts/box-plot",
+    "clazz": "org.patternfly.chart.cartesian.ChartBoxPlot",
+    "summary": "A box plot summarizes the distribution of values with minimum, quartiles, median and maximum."
+  },
   "bullet": {
     "name": "bullet",
     "title": "Bullet",

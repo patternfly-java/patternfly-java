@@ -58,6 +58,13 @@ function ChartBarElement() {
 ChartBarElement.prototype.data;
 
 /** @constructor */
+function ChartBoxPlotElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartBoxPlotElement.prototype.data;
+
+/** @constructor */
 function ChartBulletElement() {
 }
 
@@ -223,7 +230,7 @@ function Data() {
 /** @type {*} */
 Data.prototype.x;
 
-/** @type {number} */
+/** @type {*} */
 Data.prototype.y;
 
 /** @type {string} */

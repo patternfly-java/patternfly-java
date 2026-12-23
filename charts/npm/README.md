@@ -12,6 +12,7 @@ The following web components are available:
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-axis>` → `ChartAxis`
 - `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover
+- `<pfj-chart-box-plot>` → [`ChartBoxPlot`](https://www.patternfly.org/charts/box-plot-chart)
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
 - `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
@@ -270,6 +271,30 @@ Thresholds are added to the chart next to the group. The legend entries use the 
         { name: "Cats Threshold", symbol: { fill: "var(--pf-t--chart--color--blue--300)", type: "threshold" } },
     ];
     chart.legendItemsPerRow = (width) => (width > 650 ? 4 : 2);
+</script>
+```
+
+### Box plot chart
+
+The y value of each data point of a box plot is an array of values. Victory adds the statistics (`_min`, `_q1`, `_median`, `_q3`, `_max`) to the data points passed to labels functions:
+
+```html
+<pfj-chart id="box-plot" aria-title="Box plot example" height="300" width="600" legend-position="bottom">
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-box-plot
+        min-labels
+        max-labels
+        label-orientation="right"
+        data='[{"name":"Cats","x":"2015","y":[1,2,3,5]},{"name":"Cats","x":"2016","y":[3,2,8,10]}]'
+    ></pfj-chart-box-plot>
+</pfj-chart>
+
+<script type="module">
+    const chart = document.getElementById("box-plot");
+    chart.legendData = [{ name: "Cats" }];
+    chart.domain = { y: [0, 12] };
+    chart.domainPadding = { x: [30, 25] };
 </script>
 ```
 
