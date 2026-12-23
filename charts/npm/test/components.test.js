@@ -19,12 +19,14 @@ import {
     Chart,
     ChartArea,
     ChartAxis,
+    ChartBar,
     ChartContainer,
     ChartCursorContainer,
     ChartGroup,
     ChartLabel,
     ChartLegendTooltip,
     ChartLine,
+    ChartTooltip,
     ChartVoronoiContainer,
 } from "@patternfly/react-charts/victory";
 import { VictoryZoomContainer } from "victory-zoom-container";
@@ -267,5 +269,46 @@ describe("line chart", () => {
 
         expect(container.type).toBe(VictoryZoomContainer);
         expect(container.props).toMatchObject({ zoomDimension: "x" });
+    });
+});
+
+describe("bar chart", () => {
+    it("passes domain and domain padding of the chart, offset and horizontal of the group", () => {
+        const chart = create("pfj-chart");
+        chart.domain = { y: [0, 9] };
+        chart.domainPadding = { x: [30, 25] };
+        const group = create("pfj-chart-group", { offset: "11", horizontal: "" });
+        const bar = create("pfj-chart-bar");
+        bar.data = [{ x: "2015", y: 1 }];
+        group.append(bar);
+        chart.append(group);
+
+        const tree = buildReactElement(chart);
+
+        expect(tree.props).toMatchObject({ domain: { y: [0, 9] }, domainPadding: { x: [30, 25] } });
+        const groupElement = React.Children.only(tree.props.children);
+        expect(groupElement.props).toMatchObject({ offset: 11, horizontal: true });
+        expect(React.Children.only(groupElement.props.children).type).toBe(ChartBar);
+    });
+
+    it("renders the labels of a bar as tooltip", () => {
+        const bar = create("pfj-chart-bar", { tooltip: "", "constrain-to-visible-area": "" });
+        const labels = ({ datum }) => `${datum.y}`;
+        bar.labels = labels;
+
+        const props = buildReactElement(bar).props;
+
+        expect(props.labels).toBe(labels);
+        expect(props.labelComponent.type).toBe(ChartTooltip);
+        expect(props.labelComponent.props).toEqual({ constrainToVisibleArea: true });
+        expect(props).not.toHaveProperty("tooltip");
+        expect(props).not.toHaveProperty("constrainToVisibleArea");
+    });
+
+    it("keeps plain labels without the tooltip attribute", () => {
+        const bar = create("pfj-chart-bar");
+        bar.labels = () => "label";
+
+        expect(buildReactElement(bar).props).not.toHaveProperty("labelComponent");
     });
 });
