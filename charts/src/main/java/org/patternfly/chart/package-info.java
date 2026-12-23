@@ -32,7 +32,8 @@
  *     {@link org.patternfly.chart.ThemeSupport}, {@link org.patternfly.chart.TitleSupport},
  *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport},
  *     {@link org.patternfly.chart.DomainSupport}, and
- *     {@link org.patternfly.chart.AriaSupport}</li>
+ *     {@link org.patternfly.chart.AriaSupport}. Series of axis-based charts implement
+ *     {@link org.patternfly.chart.cartesian.SeriesSupport}</li>
  *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an
  *     optional name</li>
  *     <li>{@link org.patternfly.chart.ChartThemeColor} - Theme color presets for charts</li>
@@ -44,7 +45,8 @@
  * </ul>
  *
  * <h2>Available Chart Types</h2>
- *
+ * <p>
+ * Standalone charts:
  * <ul>
  *     <li>{@link org.patternfly.chart.bullet.ChartBullet} - Bullet charts for comparing a measure against ranges and
  *     markers</li>
@@ -55,9 +57,22 @@
  *     levels</li>
  * </ul>
  * <p>
- * Axis-based charts are composed of the building blocks in {@link org.patternfly.chart.cartesian}. For example, a sparkline
- * is a {@link org.patternfly.chart.cartesian.ChartGroup} with a {@link org.patternfly.chart.cartesian.ChartArea} and a
- * voronoi {@link org.patternfly.chart.cartesian.ChartContainer}.
+ * Axis-based charts are composed of the building blocks in {@link org.patternfly.chart.cartesian}: a
+ * {@link org.patternfly.chart.cartesian.Chart} with {@link org.patternfly.chart.cartesian.ChartAxis axes}, an optional
+ * {@link org.patternfly.chart.cartesian.ChartContainer} for tooltips, cursors or zoom, and one or more series:
+ * <ul>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartArea} - Area charts</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartBar} - Bar charts, also horizontal or as a timeline</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartBoxPlot} - Box plot charts</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartLine} - Line charts</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartScatter} - Scatter charts</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartThreshold} - Threshold lines</li>
+ *     <li>{@link org.patternfly.chart.cartesian.ChartGroup} and {@link org.patternfly.chart.cartesian.ChartStack} - Several
+ *     series side by side or stacked</li>
+ * </ul>
+ * <p>
+ * A sparkline is a {@link org.patternfly.chart.cartesian.ChartGroup} with a {@link org.patternfly.chart.cartesian.ChartArea}
+ * and a voronoi {@link org.patternfly.chart.cartesian.ChartContainer}, without axes.
  *
  * <h2>Quick Start</h2>
  * <p>

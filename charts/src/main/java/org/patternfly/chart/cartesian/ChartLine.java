@@ -17,9 +17,7 @@ package org.patternfly.chart.cartesian;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
-import org.patternfly.chart.Data;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -29,7 +27,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/line-chart">PatternFly line chart</a>
  */
-public class ChartLine extends BaseChart<ChartLineElement, ChartLine> {
+public class ChartLine extends BaseChart<ChartLineElement, ChartLine> implements
+        SeriesSupport<ChartLineElement, ChartLine> {
 
     // ------------------------------------------------------ factory
 
@@ -45,14 +44,9 @@ public class ChartLine extends BaseChart<ChartLineElement, ChartLine> {
 
     // ------------------------------------------------------ builder
 
-    public ChartLine data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
-    /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
-    public ChartLine name(String name) {
-        element().setAttribute("name", name);
+    /** Sets the interpolation between the data points. */
+    public ChartLine interpolation(Interpolation interpolation) {
+        element().setAttribute("interpolation", interpolation.name());
         return this;
     }
 
@@ -68,11 +62,5 @@ public class ChartLine extends BaseChart<ChartLineElement, ChartLine> {
     @Override
     public ChartLine that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

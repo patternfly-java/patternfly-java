@@ -25,6 +25,7 @@ export class ChartBulletWebComponent extends ReactWrapperElement {
         "comparativeWarningMeasureData",
         "comparativeWarningMeasureLegendData",
         "maxDomain",
+        "minDomain",
         "primaryDotMeasureData",
         "primaryDotMeasureLegendData",
         "primarySegmentedMeasureData",

@@ -42,6 +42,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.patternfly.chart.ChartThemeColor.multiOrdered;
 import static org.patternfly.chart.ChartThemeColor.purple;
 import static org.patternfly.chart.Data.data;
+import static org.patternfly.chart.Data.range;
 import static org.patternfly.chart.LegendData.legendData;
 import static org.patternfly.chart.LegendOrientation.vertical;
 import static org.patternfly.chart.LegendPosition.bottom;
@@ -269,7 +270,7 @@ public class BarChart extends SnippetPage {
                 Data[] points = new Data[alerts[i].length];
                 for (int j = 0; j < alerts[i].length; j++) {
                     String[] alert = alerts[i][j];
-                    points[j] = data(alerts.length - i, new JsDate(alert[0]), new JsDate(alert[1]), alert[2]);
+                    points[j] = range(alerts.length - i, new JsDate(alert[0]), new JsDate(alert[1]), alert[2]);
                 }
                 group.addBar(chartBar().fill(severityColor).stroke(severityColor).data(points));
             }

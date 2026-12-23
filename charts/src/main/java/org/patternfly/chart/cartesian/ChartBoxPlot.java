@@ -19,19 +19,19 @@ import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
 
 /**
  * A box plot series: summarizes the values of each data point with minimum, first quartile, median, third quartile and
- * maximum. Create the data points with {@link Data#data(String, double[], String)} and add the box plot to a
+ * maximum. Create the data points with {@link Data#boxPlot(String, double[], String)} and add the box plot to a
  * {@link Chart}. In labels functions, the data points provide the statistics, for example {@link Data#median()}.
  *
  * @see <a href="https://www.patternfly.org/charts/box-plot-chart">PatternFly box plot chart</a>
  */
-public class ChartBoxPlot extends BaseChart<ChartBoxPlotElement, ChartBoxPlot> {
+public class ChartBoxPlot extends BaseChart<ChartBoxPlotElement, ChartBoxPlot> implements
+        SeriesSupport<ChartBoxPlotElement, ChartBoxPlot> {
 
     // ------------------------------------------------------ factory
 
@@ -46,11 +46,6 @@ public class ChartBoxPlot extends BaseChart<ChartBoxPlotElement, ChartBoxPlot> {
     }
 
     // ------------------------------------------------------ builder
-
-    public ChartBoxPlot data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
 
     /** Sets the position of the labels relative to the box plot. */
     public ChartBoxPlot labelOrientation(LabelOrientation orientation) {
@@ -70,20 +65,8 @@ public class ChartBoxPlot extends BaseChart<ChartBoxPlotElement, ChartBoxPlot> {
         return this;
     }
 
-    /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
-    public ChartBoxPlot name(String name) {
-        element().setAttribute("name", name);
-        return this;
-    }
-
     @Override
     public ChartBoxPlot that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

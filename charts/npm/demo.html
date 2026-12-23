@@ -47,8 +47,11 @@
         <header>
             <h1 class="pf-v5-c-title pf-m-xl">PatternFly Charts Web Components</h1>
             <p>
-                Demo of <code>pfj-chart-donut</code>, <code>pfj-chart-donut-utilization</code>,
-                <code>pfj-chart-donut-threshold</code>, <code>pfj-chart-bullet</code>, and <code>pfj-chart-pie</code>.
+                Demo of the standalone charts (<code>pfj-chart-donut</code>, <code>pfj-chart-donut-utilization</code>,
+                <code>pfj-chart-donut-threshold</code>, <code>pfj-chart-bullet</code>, <code>pfj-chart-pie</code>) and of
+                axis-based charts composed of <code>pfj-chart</code>, <code>pfj-chart-axis</code>,
+                <code>pfj-chart-container</code>, <code>pfj-chart-group</code> and series like
+                <code>pfj-chart-area</code> and <code>pfj-chart-bar</code>.
             </p>
         </header>
 
@@ -119,6 +122,78 @@
             </div>
         </section>
 
+        <section class="card">
+            <h2 class="pf-v5-c-title pf-m-lg">Sparkline</h2>
+            <pfj-chart-group id="sparkline" aria-title="Sparkline chart example" height="100" width="400" padding="0">
+                <pfj-chart-container type="voronoi" constrain-to-visible-area></pfj-chart-container>
+                <pfj-chart-area
+                    data='[{"name":"Cats","x":"2015","y":3},{"name":"Cats","x":"2016","y":4},{"name":"Cats","x":"2017","y":8},{"name":"Cats","x":"2018","y":6}]'
+                ></pfj-chart-area>
+            </pfj-chart-group>
+        </section>
+
+        <section class="card">
+            <h2 class="pf-v5-c-title pf-m-lg">Area (legend tooltip)</h2>
+            <pfj-chart
+                id="area"
+                aria-title="Area chart example"
+                height="250"
+                width="650"
+                legend-position="bottom"
+                padding='{"bottom": 100, "left": 50, "right": 50, "top": 50}'
+            >
+                <pfj-chart-container
+                    type="voronoiCursor"
+                    cursor-dimension="x"
+                    voronoi-dimension="x"
+                    voronoi-padding="50"
+                    mouse-follow-tooltips
+                    legend-tooltip
+                ></pfj-chart-container>
+                <pfj-chart-axis label="Years" fix-axis-label-height></pfj-chart-axis>
+                <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+                <pfj-chart-group>
+                    <pfj-chart-area
+                        name="cats"
+                        interpolation="monotoneX"
+                        data='[{"x":"2015","y":3},{"x":"2016","y":4},{"x":"2017","y":8},{"x":"2018","y":6}]'
+                    ></pfj-chart-area>
+                    <pfj-chart-area
+                        name="dogs"
+                        interpolation="monotoneX"
+                        data='[{"x":"2015","y":2},{"x":"2016","y":3},{"x":"2017","y":4},{"x":"2018","y":5}]'
+                    ></pfj-chart-area>
+                </pfj-chart-group>
+            </pfj-chart>
+        </section>
+
+        <section class="card">
+            <h2 class="pf-v5-c-title pf-m-lg">Bar (tooltips per bar)</h2>
+            <pfj-chart
+                id="bar"
+                aria-title="Bar chart example"
+                height="275"
+                width="450"
+                legend-position="bottom"
+                padding='{"bottom": 75, "left": 50, "right": 50, "top": 50}'
+            >
+                <pfj-chart-axis></pfj-chart-axis>
+                <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+                <pfj-chart-group offset="11">
+                    <pfj-chart-bar
+                        tooltip
+                        constrain-to-visible-area
+                        data='[{"name":"Cats","x":"2015","y":1},{"name":"Cats","x":"2016","y":2},{"name":"Cats","x":"2017","y":5}]'
+                    ></pfj-chart-bar>
+                    <pfj-chart-bar
+                        tooltip
+                        constrain-to-visible-area
+                        data='[{"name":"Dogs","x":"2015","y":2},{"name":"Dogs","x":"2016","y":1},{"name":"Dogs","x":"2017","y":7}]'
+                    ></pfj-chart-bar>
+                </pfj-chart-group>
+            </pfj-chart>
+        </section>
+
         <script type="module">
             import "./src/charts.js";
 
@@ -150,6 +225,23 @@
 
                 const pc = document.getElementById("pie-chart-0");
                 pc.labels = ({ datum }) => `${datum.x}: ${datum.y}`;
+
+                await customElements.whenDefined("pfj-chart");
+                const sparkline = document.getElementById("sparkline");
+                sparkline.maxDomain = { y: 9 };
+                sparkline.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.name}: ${datum.y}`;
+
+                const area = document.getElementById("area");
+                area.legendData = [
+                    { childName: "cats", name: "Cats" },
+                    { childName: "dogs", name: "Dogs" },
+                ];
+                area.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.y}`;
+
+                const bar = document.getElementById("bar");
+                bar.legendData = [{ name: "Cats" }, { name: "Dogs" }];
+                bar.domainPadding = { x: [30, 25] };
+                bar.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
             })();
         </script>
     </body>

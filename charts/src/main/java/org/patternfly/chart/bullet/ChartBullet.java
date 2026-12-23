@@ -18,6 +18,7 @@ package org.patternfly.chart.bullet;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.Domain;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendData;
 import org.patternfly.chart.LegendLayoutSupport;
@@ -94,8 +95,21 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
         return this;
     }
 
-    public ChartBullet maxDomain(double maxDomain) {
-        element().setAttribute("max-domain", maxDomain);
+    /**
+     * Sets the maximum value of the bullet chart, for example {@code maxDomain(Domain.y(100))}. Only the y value is used,
+     * since the bullet chart sets the x domain itself.
+     */
+    public ChartBullet maxDomain(Domain maxDomain) {
+        element().maxDomain = maxDomain;
+        return this;
+    }
+
+    /**
+     * Sets the minimum value of the bullet chart, for example {@code minDomain(Domain.y(0))}. Only the y value is used,
+     * since the bullet chart sets the x domain itself.
+     */
+    public ChartBullet minDomain(Domain minDomain) {
+        element().minDomain = minDomain;
         return this;
     }
 
