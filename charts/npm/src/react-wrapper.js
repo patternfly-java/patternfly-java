@@ -23,6 +23,9 @@ const NUMBER = /^-?\d+(?:\.\d+)?$/;
 // Attributes that are never turned into React props
 const IGNORED_ATTRIBUTES = new Set(["class", "id", "slot", "style"]);
 
+// Attributes with free text, passed as strings: a series named "2024" or an axis label "007" must not become a number
+const TEXT_ATTRIBUTES = new Set(["aria-desc", "aria-title", "label", "name", "sub-title", "text", "title"]);
+
 // Props that expect React elements and can't be set as attributes
 const DISALLOWED_PROPS = new Set([
     "containerComponent",
@@ -77,6 +80,8 @@ const propsFromAttributes = (el) => {
         const name = dashToCamel(attr.name);
         if (DISALLOWED_PROPS.has(name)) {
             warnOnce(`<${el.localName}>: attribute "${attr.name}" is ignored, "${name}" expects a React element`);
+        } else if (TEXT_ATTRIBUTES.has(attr.name)) {
+            props[name] = attr.value;
         } else {
             props[name] = parseAttrValue(attr.value, attr.name);
         }
