@@ -35,6 +35,7 @@ import "./components/pfj-chart-line.js";
 import "./components/pfj-chart-pie.js";
 import "./components/pfj-chart-scatter.js";
 import "./components/pfj-chart-stack.js";
+import "./components/pfj-chart-threshold.js";
 
 export { ChartWebComponent } from "./components/pfj-chart.js";
 export { ChartAreaWebComponent } from "./components/pfj-chart-area.js";
@@ -51,3 +52,4 @@ export { ChartLineWebComponent } from "./components/pfj-chart-line.js";
 export { ChartPieWebComponent } from "./components/pfj-chart-pie.js";
 export { ChartScatterWebComponent } from "./components/pfj-chart-scatter.js";
 export { ChartStackWebComponent } from "./components/pfj-chart-stack.js";
+export { ChartThresholdWebComponent } from "./components/pfj-chart-threshold.js";

@@ -68,5 +68,12 @@
     "route": "/charts/stack",
     "clazz": "org.patternfly.chart.cartesian.ChartStack",
     "summary": "A stack chart shows the composition of totals: each bar or area stacks the values of several series on top of each other."
+  },
+  "threshold": {
+    "name": "threshold",
+    "title": "Threshold",
+    "route": "/charts/threshold",
+    "clazz": "org.patternfly.chart.cartesian.ChartThreshold",
+    "summary": "A threshold chart shows limits as lines, for example to compare values with a target that changes over time."
   }
 }

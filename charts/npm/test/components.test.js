@@ -24,10 +24,12 @@ import {
     ChartCursorContainer,
     ChartGroup,
     ChartLabel,
+    ChartLegend,
     ChartLegendTooltip,
     ChartLine,
     ChartScatter,
     ChartStack,
+    ChartThreshold,
     ChartTooltip,
     ChartVoronoiContainer,
 } from "@patternfly/react-charts/victory";
@@ -360,5 +362,37 @@ describe("scatter chart", () => {
         expect(scatterElement.type).toBe(ChartScatter);
         expect(scatterElement.props).toEqual({ name: "scatter-0", data: [{ x: "2015", y: 1 }] });
         expect(React.Children.only(second.props.children).type).toBe(ChartLine);
+    });
+});
+
+describe("threshold chart", () => {
+    it("maps the stroke of a threshold to the data style", () => {
+        const threshold = create("pfj-chart-threshold", { stroke: "var(--blue)" });
+        threshold.data = [{ x: 0, y: 4 }];
+
+        const element = buildReactElement(threshold);
+
+        expect(element.type).toBe(ChartThreshold);
+        expect(element.props).toEqual({ data: [{ x: 0, y: 4 }], style: { data: { stroke: "var(--blue)" } } });
+    });
+
+    it("sets the items per row of the legend", () => {
+        const chart = create("pfj-chart");
+        chart.legendItemsPerRow = 2;
+
+        const props = buildReactElement(chart).props;
+
+        expect(props.legendComponent.type).toBe(ChartLegend);
+        expect(props.legendComponent.props).toEqual({ itemsPerRow: 2 });
+        expect(props).not.toHaveProperty("legendItemsPerRow");
+    });
+
+    it("calls the items per row function with the width of the chart", () => {
+        const chart = create("pfj-chart", { width: "800" });
+        chart.legendItemsPerRow = (width) => (width > 650 ? 4 : 2);
+
+        expect(buildReactElement(chart).props.legendComponent.props.itemsPerRow).toBe(4);
+        chart.setAttribute("width", "400");
+        expect(buildReactElement(chart).props.legendComponent.props.itemsPerRow).toBe(2);
     });
 });

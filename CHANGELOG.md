@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add the bar chart with the new series `ChartBar` (tooltips per bar with `labels()` and `tooltip()`). `Chart` accepts a single bar series without a group, `ChartGroup` supports `offset()` and `horizontal()`, and `DomainSupport` adds `domain()` and `domainPadding()` with the new `Range` type. See the new [bar chart](https://patternfly-java.github.io/charts/bar) showcase page ([#107](https://github.com/patternfly-java/patternfly-java/issues/107))
 - Add the stack chart with the new building block `ChartStack` for stacked bars or areas (`horizontal()`, `domainPadding()`) and `ChartAxis.fixLabelOverlap()`. See the new [stack chart](https://patternfly-java.github.io/charts/stack) showcase page ([#116](https://github.com/patternfly-java/patternfly-java/issues/116))
 - Add the scatter chart with the new series `ChartScatter`, and `Data.childName()` for the name of the series in labels functions. See the new [scatter chart](https://patternfly-java.github.io/charts/scatter) showcase page ([#114](https://github.com/patternfly-java/patternfly-java/issues/114))
+- Add the threshold chart with the new building block `ChartThreshold` (`stroke()` for the color), `Chart.legendItemsPerRow()` (a number or a function of the chart width) and `LegendData.symbolFill()`. See the new [threshold chart](https://patternfly-java.github.io/charts/threshold) showcase page ([#117](https://github.com/patternfly-java/patternfly-java/issues/117))
 
 ### Changed
 

@@ -8,7 +8,7 @@ The package is a prerequisite if you want to use charts in [PatternFly Java](htt
 
 The following web components are available:
 
-- `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts
+- `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts. The property `legendItemsPerRow` sets the legend items per row: a number or a function of the chart width
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-axis>` → `ChartAxis`
 - `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover
@@ -23,6 +23,7 @@ The following web components are available:
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
 - `<pfj-chart-scatter>` → [`ChartScatter`](https://www.patternfly.org/charts/scatter-chart)
 - `<pfj-chart-stack>` → [`ChartStack`](https://www.patternfly.org/charts/stack-chart): stacks bars or areas
+- `<pfj-chart-threshold>` → [`ChartThreshold`](https://www.patternfly.org/charts/threshold-chart). The attribute `stroke` sets the color of the line
 
 ## Installation
 
@@ -242,6 +243,33 @@ To add interactive data points to a line or area chart, add a group of scatter s
     chart.querySelectorAll("pfj-chart-scatter, pfj-chart-line").forEach((series) => (series.data = data));
     chart.querySelector("pfj-chart-container").labels = ({ datum }) =>
         datum.childName.startsWith("line-") ? `${datum.name}: ${datum.y}` : null;
+</script>
+```
+
+### Threshold chart
+
+Thresholds are added to the chart next to the group. The legend entries use the `threshold` symbol, and `legendItemsPerRow` adapts the legend to the width of the chart:
+
+```html
+<pfj-chart id="threshold" aria-title="Threshold chart example" height="250" legend-position="bottom-left">
+    <pfj-chart-axis></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group>
+        <pfj-chart-area interpolation="monotoneX" data='[{"x":1,"y":3},{"x":2,"y":4},{"x":3,"y":8}]'></pfj-chart-area>
+    </pfj-chart-group>
+    <pfj-chart-threshold
+        stroke="var(--pf-t--chart--color--blue--300)"
+        data='[{"x":0,"y":4},{"x":2,"y":4},{"x":2,"y":6},{"x":3,"y":6}]'
+    ></pfj-chart-threshold>
+</pfj-chart>
+
+<script type="module">
+    const chart = document.getElementById("threshold");
+    chart.legendData = [
+        { name: "Cats" },
+        { name: "Cats Threshold", symbol: { fill: "var(--pf-t--chart--color--blue--300)", type: "threshold" } },
+    ];
+    chart.legendItemsPerRow = (width) => (width > 650 ? 4 : 2);
 </script>
 ```
 
