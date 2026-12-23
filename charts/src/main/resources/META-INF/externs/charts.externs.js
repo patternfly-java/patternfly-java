@@ -153,6 +153,13 @@ ChartDonutUtilizationElement.prototype.thresholds;
 
 
 /** @constructor */
+function ChartLineElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartLineElement.prototype.data;
+
+/** @constructor */
 function ChartPieElement() {
 }
 

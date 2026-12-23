@@ -27,6 +27,13 @@
     "clazz": "org.patternfly.chart.utilization.ChartDonutUtilization",
     "summary": "A donut utilization chart is a donut chart used specifically to show utilization metrics."
   },
+  "line": {
+    "name": "line",
+    "title": "Line",
+    "route": "/charts/line",
+    "clazz": "org.patternfly.chart.cartesian.ChartLine",
+    "summary": "A line chart is used to display trends and relationships between data points, connected by lines."
+  },
   "pie": {
     "name": "pie",
     "title": "Pie",

@@ -22,6 +22,7 @@ import {
     ChartVoronoiContainer,
     createContainer,
 } from "@patternfly/react-charts/victory";
+import { VictoryZoomContainer } from "victory-zoom-container";
 
 /** Maps the type attribute to the PatternFly React container component. */
 export const CONTAINER_TYPES = {
@@ -30,6 +31,7 @@ export const CONTAINER_TYPES = {
     voronoi: ChartVoronoiContainer,
     // the order is important: voronoi for the tooltips, cursor for the cursor line
     voronoiCursor: createContainer("voronoi", "cursor"),
+    zoom: VictoryZoomContainer,
 };
 
 const DEFAULT_LEGEND_TOOLTIP_TITLE = (datum) => datum.x;

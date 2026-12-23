@@ -24,8 +24,10 @@ import {
     ChartGroup,
     ChartLabel,
     ChartLegendTooltip,
+    ChartLine,
     ChartVoronoiContainer,
 } from "@patternfly/react-charts/victory";
+import { VictoryZoomContainer } from "victory-zoom-container";
 import { buildReactElement } from "../src/react-wrapper.js";
 import { CONTAINER_TYPES } from "../src/components/pfj-chart-container.js";
 import "../src/charts.js";
@@ -222,5 +224,48 @@ describe("area chart", () => {
 
         expect(props.tickFormat).toBe(tickFormat);
         expect(props.tickValues).toEqual([0, 5, 10]);
+    });
+});
+
+describe("line chart", () => {
+    it("builds a group of lines with name and data", () => {
+        const group = create("pfj-chart-group");
+        const line = create("pfj-chart-line", { name: "cats" });
+        line.data = [{ x: "2015", y: 1 }];
+        group.append(line);
+
+        const child = React.Children.only(buildReactElement(group).props.children);
+
+        expect(child.type).toBe(ChartLine);
+        expect(child.props).toEqual({ name: "cats", data: [{ x: "2015", y: 1 }] });
+    });
+
+    it("maps stroke-dasharray to the data style", () => {
+        const line = create("pfj-chart-line", { "stroke-dasharray": "3,3" });
+
+        const props = buildReactElement(line).props;
+
+        expect(props.style).toEqual({ data: { strokeDasharray: "3,3" } });
+        expect(props).not.toHaveProperty("strokeDasharray");
+    });
+
+    it("merges the chart style with stroke-dasharray", () => {
+        const line = create("pfj-chart-line", { "stroke-dasharray": "3,3" });
+        line.chartStyle = { data: { strokeWidth: 3 }, labels: { fill: "red" } };
+
+        const props = buildReactElement(line).props;
+
+        expect(props.style).toEqual({ data: { strokeWidth: 3, strokeDasharray: "3,3" }, labels: { fill: "red" } });
+        expect(props).not.toHaveProperty("chartStyle");
+    });
+
+    it("maps the zoom container and its dimension", () => {
+        const chart = create("pfj-chart");
+        chart.append(create("pfj-chart-container", { type: "zoom", "zoom-dimension": "x" }));
+
+        const container = buildReactElement(chart).props.containerComponent;
+
+        expect(container.type).toBe(VictoryZoomContainer);
+        expect(container.props).toMatchObject({ zoomDimension: "x" });
     });
 });

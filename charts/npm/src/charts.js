@@ -30,6 +30,7 @@ import "./components/pfj-chart-donut-utilization.js";
 import "./components/pfj-chart-donut-threshold.js";
 import "./components/pfj-chart-group.js";
 import "./components/pfj-chart-label.js";
+import "./components/pfj-chart-line.js";
 import "./components/pfj-chart-pie.js";
 
 export { ChartWebComponent } from "./components/pfj-chart.js";
@@ -42,4 +43,5 @@ export { ChartDonutUtilizationWebComponent } from "./components/pfj-chart-donut-
 export { ChartDonutThresholdWebComponent } from "./components/pfj-chart-donut-threshold.js";
 export { ChartGroupWebComponent } from "./components/pfj-chart-group.js";
 export { ChartLabelWebComponent } from "./components/pfj-chart-label.js";
+export { ChartLineWebComponent } from "./components/pfj-chart-line.js";
 export { ChartPieWebComponent } from "./components/pfj-chart-pie.js";

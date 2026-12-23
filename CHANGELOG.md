@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Set the CSS custom property `--pfj-chart-svg-overflow: visible` on a chart to let its tooltips overflow the chart ([#115](https://github.com/patternfly-java/patternfly-java/issues/115))
 - Add the area chart, composed of the new building blocks `Chart` and `ChartAxis` in `org.patternfly.chart.cartesian`. `ChartArea` supports `name()` and `interpolation()`, and `ChartContainer` supports the types `cursor` and `voronoiCursor` and a legend tooltip (`legendTooltip()`). See the new [area chart](https://patternfly-java.github.io/charts/area) showcase page ([#106](https://github.com/patternfly-java/patternfly-java/issues/106))
 - Add `Tick` for the tick format function of `ChartAxis.tickFormat()`, `LegendData.legendData(String, String)` to link a legend entry to a series, and `LegendPosition.bottomLeft` ([#106](https://github.com/patternfly-java/patternfly-java/issues/106))
+- Add the line chart with the new series `ChartLine` (`name()`, `strokeDasharray()` for dashed lines) and the container type `zoom` (`zoomDimension()`). `LegendData.symbol(String)` sets the legend symbol, for example `dash`. See the new [line chart](https://patternfly-java.github.io/charts/line) showcase page ([#112](https://github.com/patternfly-java/patternfly-java/issues/112))
 
 ### Changed
 
