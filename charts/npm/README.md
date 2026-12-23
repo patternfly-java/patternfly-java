@@ -8,9 +8,11 @@ The package is a prerequisite if you want to use charts in [PatternFly Java](htt
 
 The following web components are available:
 
+- `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
+- `<pfj-chart-axis>` → `ChartAxis`
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
-- `<pfj-chart-container>` → `ChartContainer` or `ChartVoronoiContainer`, depending on the `type` attribute (`container` (default) or `voronoi`)
+- `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer` or a combined voronoi and cursor container, depending on the `type` attribute (`container` (default), `cursor`, `voronoi` or `voronoiCursor`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
 - `<pfj-chart-donut-threshold>` → [`ChartDonutThreshold`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-threshold-examples)
 - `<pfj-chart-donut-utilization>` → [`ChartDonutUtilization`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-examples)
@@ -101,6 +103,38 @@ A sparkline is a group with an area and a voronoi container, without axes:
     const sparkline = document.getElementById("sparkline");
     sparkline.maxDomain = { y: 9 };
     sparkline.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.name}: ${datum.y}`;
+</script>
+```
+
+### Area chart
+
+An area chart combines axes, a group of areas and a container. The legend tooltip shows the values of all areas at the hovered x value and links the legend entries to the areas by `childName` and `name`:
+
+```html
+<pfj-chart id="area" aria-title="Area chart example" height="250" width="650" legend-position="bottom" theme-color="teal">
+    <pfj-chart-container
+        type="voronoiCursor"
+        cursor-dimension="x"
+        voronoi-dimension="x"
+        voronoi-padding="50"
+        mouse-follow-tooltips
+        legend-tooltip
+    ></pfj-chart-container>
+    <pfj-chart-axis label="Years" fix-axis-label-height></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group>
+        <pfj-chart-area name="cats" interpolation="monotoneX" data='[{"x":"2015","y":3},{"x":"2016","y":4}]'></pfj-chart-area>
+        <pfj-chart-area name="dogs" interpolation="monotoneX" data='[{"x":"2015","y":2},{"x":"2016","y":3}]'></pfj-chart-area>
+    </pfj-chart-group>
+</pfj-chart>
+
+<script type="module">
+    const area = document.getElementById("area");
+    area.legendData = [
+        { childName: "cats", name: "Cats" },
+        { childName: "dogs", name: "Dogs" },
+    ];
+    area.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.y}`;
 </script>
 ```
 

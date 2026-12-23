@@ -13,23 +13,38 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+import React from "react";
 import { defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
-import { ChartContainer, ChartVoronoiContainer } from "@patternfly/react-charts/victory";
+import {
+    ChartContainer,
+    ChartCursorContainer,
+    ChartLegendTooltip,
+    ChartVoronoiContainer,
+    createContainer,
+} from "@patternfly/react-charts/victory";
 
 /** Maps the type attribute to the PatternFly React container component. */
 export const CONTAINER_TYPES = {
     container: ChartContainer,
+    cursor: ChartCursorContainer,
     voronoi: ChartVoronoiContainer,
+    // the order is important: voronoi for the tooltips, cursor for the cursor line
+    voronoiCursor: createContainer("voronoi", "cursor"),
 };
+
+const DEFAULT_LEGEND_TOOLTIP_TITLE = (datum) => datum.x;
 
 /**
  * A container element. Nested inside another chart element, it becomes the containerComponent of its parent. As root,
  * it renders its children, for example a ChartLabel used as caption. The attribute type selects the container
  * component (see CONTAINER_TYPES) and defaults to "container".
+ *
+ * With the attribute legend-tooltip, the tooltip is a ChartLegendTooltip that uses the legend data of the parent chart.
+ * The property legendTooltipTitle sets the function for the tooltip title (default: the x value of the datum).
  */
 export class ChartContainerWebComponent extends ReactWrapperElement {
     static container = true;
-    static properties = ["height", "labels", "title", "width"];
+    static properties = ["height", "labels", "legendTooltipTitle", "title", "width"];
 
     reactComponent() {
         const type = this.getAttribute("type") ?? "container";
@@ -47,7 +62,13 @@ export class ChartContainerWebComponent extends ReactWrapperElement {
     }
 
     reactProps() {
-        const { type: _type, ...props } = super.reactProps();
+        const { type: _type, legendTooltip, legendTooltipTitle, ...props } = super.reactProps();
+        if (legendTooltip) {
+            props.labelComponent = React.createElement(ChartLegendTooltip, {
+                legendData: this._parentWrapper()?.reactProps().legendData,
+                title: legendTooltipTitle ?? DEFAULT_LEGEND_TOOLTIP_TITLE,
+            });
+        }
         // Without dimensions, Victory renders an invalid viewBox ("0 0 undefined undefined") for responsive containers.
         if (this.isRoot() && props.width === undefined && props.height === undefined && props.responsive === undefined) {
             props.responsive = false;

@@ -51,6 +51,18 @@ public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> {
         return this;
     }
 
+    /** Sets the interpolation between the data points. */
+    public ChartArea interpolation(Interpolation interpolation) {
+        element().setAttribute("interpolation", interpolation.name());
+        return this;
+    }
+
+    /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
+    public ChartArea name(String name) {
+        element().setAttribute("name", name);
+        return this;
+    }
+
     @Override
     public ChartArea that() {
         return this;

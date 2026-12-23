@@ -31,6 +31,18 @@ public class LegendData {
         return legendData;
     }
 
+    /**
+     * Creates a legend entry with the given name for the series with the given name. The child name links the legend entry
+     * to the series, for example in a legend tooltip.
+     */
+    @JsOverlay
+    public static LegendData legendData(String name, String childName) {
+        LegendData legendData = legendData(name);
+        legendData.childName = childName;
+        return legendData;
+    }
+
+    public String childName;
     public String name;
     public LegendDataSymbol symbol;
 }

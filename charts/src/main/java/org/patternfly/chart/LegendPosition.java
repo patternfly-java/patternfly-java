@@ -15,7 +15,18 @@
  */
 package org.patternfly.chart;
 
+/** The position of the legend relative to the chart. */
 public enum LegendPosition {
 
-    bottom, right
+    bottom("bottom"),
+
+    bottomLeft("bottom-left"),
+
+    right("right");
+
+    public final String value;
+
+    LegendPosition(String value) {
+        this.value = value;
+    }
 }

@@ -32,7 +32,7 @@ public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuil
 
     /** Sets the position of the legend relative to the chart. */
     default B legendPosition(LegendPosition position) {
-        element().legendPosition = position.name().toLowerCase();
+        element().legendPosition = position.value;
         return that();
     }
 }

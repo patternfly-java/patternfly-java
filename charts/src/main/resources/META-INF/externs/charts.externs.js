@@ -34,6 +34,16 @@ function ChartAreaElement() {
 ChartAreaElement.prototype.data;
 
 /** @constructor */
+function ChartAxisElement() {
+}
+
+/** @type {!TickFormatFn} */
+ChartAxisElement.prototype.tickFormat;
+
+/** @type {!Array<*>} */
+ChartAxisElement.prototype.tickValues;
+
+/** @constructor */
 function ChartBulletElement() {
 }
 
@@ -66,6 +76,13 @@ ChartBulletElement.prototype.qualitativeRangeData;
 
 /** @type {!Array<!LegendData>} */
 ChartBulletElement.prototype.qualitativeRangeLegendData;
+
+/** @constructor */
+function ChartContainerElement() {
+}
+
+/** @type {!LabelsFn} */
+ChartContainerElement.prototype.legendTooltipTitle;
 
 /** @constructor */
 function ChartElement() {
@@ -186,6 +203,9 @@ function LegendData() {
 }
 
 /** @type {string} */
+LegendData.prototype.childName;
+
+/** @type {string} */
 LegendData.prototype.name;
 
 /** @type {!LegendDataSymbol} */
@@ -233,3 +253,8 @@ Threshold.prototype.color;
  * @typedef {function(*): string}
  */
 var LabelsFn;
+
+/**
+ * @typedef {function(*, number): string}
+ */
+var TickFormatFn;

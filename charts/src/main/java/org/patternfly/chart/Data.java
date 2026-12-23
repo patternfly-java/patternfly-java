@@ -89,11 +89,7 @@ public class Data {
      */
     @JsOverlay
     public final String xAsString() {
-        Any x = x(this);
-        if (x == null) {
-            return null;
-        }
-        return "string".equals(Js.typeof(x)) ? x.asString() : String.valueOf((Object) x);
+        return Values.asString(x(this));
     }
 
     /**
@@ -102,13 +98,7 @@ public class Data {
      */
     @JsOverlay
     public final double xAsNumber() {
-        Any x = x(this);
-        if (x instanceof JsDate) {
-            return Js.<JsDate>cast(x).getTime();
-        } else if ("number".equals(Js.typeof(x))) {
-            return x.asDouble();
-        }
-        return Double.NaN;
+        return Values.asNumber(x(this));
     }
 
     /**
@@ -117,13 +107,7 @@ public class Data {
      */
     @JsOverlay
     public final JsDate xAsDate() {
-        Any x = x(this);
-        if (x instanceof JsDate) {
-            return Js.cast(x);
-        } else if ("number".equals(Js.typeof(x))) {
-            return new JsDate(x.asDouble());
-        }
-        return null;
+        return Values.asDate(x(this));
     }
 
     /** Returns the y value. */

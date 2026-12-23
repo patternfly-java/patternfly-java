@@ -15,8 +15,19 @@
  */
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import React from "react";
-import { ChartArea, ChartContainer, ChartGroup, ChartLabel, ChartVoronoiContainer } from "@patternfly/react-charts/victory";
+import {
+    Chart,
+    ChartArea,
+    ChartAxis,
+    ChartContainer,
+    ChartCursorContainer,
+    ChartGroup,
+    ChartLabel,
+    ChartLegendTooltip,
+    ChartVoronoiContainer,
+} from "@patternfly/react-charts/victory";
 import { buildReactElement } from "../src/react-wrapper.js";
+import { CONTAINER_TYPES } from "../src/components/pfj-chart-container.js";
 import "../src/charts.js";
 
 afterEach(() => {
@@ -115,5 +126,101 @@ describe("pfj-chart-container", () => {
         const label = React.Children.only(tree.props.children);
         expect(label.type).toBe(ChartLabel);
         expect(label.props).toEqual({ text: "CPU utilization", dy: 15 });
+    });
+});
+
+describe("area chart", () => {
+    const legendData = [
+        { childName: "cats", name: "Cats" },
+        { childName: "dogs", name: "Dogs" },
+    ];
+
+    const areaChart = () => {
+        const chart = create("pfj-chart", { "legend-position": "bottom", height: "250" });
+        chart.legendData = legendData;
+        const container = create("pfj-chart-container", {
+            type: "voronoiCursor",
+            "cursor-dimension": "x",
+            "voronoi-dimension": "x",
+            "voronoi-padding": "50",
+            "mouse-follow-tooltips": "",
+            "legend-tooltip": "",
+        });
+        const xAxis = create("pfj-chart-axis", { label: "Years", "fix-axis-label-height": "" });
+        const yAxis = create("pfj-chart-axis", { "dependent-axis": "", "show-grid": "" });
+        const group = create("pfj-chart-group");
+        const cats = create("pfj-chart-area", { name: "cats", interpolation: "monotoneX" });
+        cats.data = [{ x: "2015", y: 3 }];
+        group.append(cats);
+        chart.append(container, xAxis, yAxis, group);
+        return { chart, container, xAxis, yAxis };
+    };
+
+    it("builds a chart with axes, a group of areas and a container", () => {
+        const { chart } = areaChart();
+
+        const tree = buildReactElement(chart);
+
+        expect(tree.type).toBe(Chart);
+        expect(tree.props).toMatchObject({ legendData, legendPosition: "bottom", height: 250 });
+        const [xAxis, yAxis, group] = React.Children.toArray(tree.props.children);
+        expect(xAxis.type).toBe(ChartAxis);
+        expect(xAxis.props).toEqual({ label: "Years", fixAxisLabelHeight: true });
+        expect(yAxis.props).toEqual({ dependentAxis: true, showGrid: true });
+        expect(group.type).toBe(ChartGroup);
+        const area = React.Children.only(group.props.children);
+        expect(area.type).toBe(ChartArea);
+        expect(area.props).toMatchObject({ name: "cats", interpolation: "monotoneX" });
+    });
+
+    it("maps the voronoi cursor container and its dimensions", () => {
+        const { chart } = areaChart();
+
+        const container = buildReactElement(chart).props.containerComponent;
+
+        expect(container.type).toBe(CONTAINER_TYPES.voronoiCursor);
+        expect(container.props).toMatchObject({
+            cursorDimension: "x",
+            voronoiDimension: "x",
+            voronoiPadding: 50,
+            mouseFollowTooltips: true,
+        });
+        expect(container.props).not.toHaveProperty("legendTooltip");
+    });
+
+    it("uses the legend data of the chart for the legend tooltip", () => {
+        const { chart } = areaChart();
+
+        const { labelComponent } = buildReactElement(chart).props.containerComponent.props;
+
+        expect(labelComponent.type).toBe(ChartLegendTooltip);
+        expect(labelComponent.props.legendData).toBe(legendData);
+        expect(labelComponent.props.title({ x: "2016", y: 4 })).toBe("2016");
+    });
+
+    it("uses a custom title for the legend tooltip", () => {
+        const { chart, container } = areaChart();
+        container.legendTooltipTitle = (datum) => `Year ${datum.x}`;
+
+        const { labelComponent } = buildReactElement(chart).props.containerComponent.props;
+
+        expect(labelComponent.props.title({ x: "2016" })).toBe("Year 2016");
+        expect(buildReactElement(chart).props.containerComponent.props).not.toHaveProperty("legendTooltipTitle");
+    });
+
+    it("maps the cursor container", () => {
+        expect(buildReactElement(create("pfj-chart-container", { type: "cursor" })).type).toBe(ChartCursorContainer);
+    });
+
+    it("passes tick format and tick values of an axis", () => {
+        const { yAxis } = areaChart();
+        const tickFormat = (tick) => `${tick}%`;
+        yAxis.tickFormat = tickFormat;
+        yAxis.tickValues = [0, 5, 10];
+
+        const props = buildReactElement(yAxis).props;
+
+        expect(props.tickFormat).toBe(tickFormat);
+        expect(props.tickValues).toEqual([0, 5, 10]);
     });
 });

@@ -18,7 +18,11 @@ package org.patternfly.chart;
 /** Enumerates the chart types with their short ID and OUIA component name. */
 public enum ChartType {
 
+    Chart("c", "PF6/Chart/Chart"),
+
     ChartArea("ca", "PF6/Chart/ChartArea"),
+
+    ChartAxis("cax", "PF6/Chart/ChartAxis"),
 
     ChartBullet("cb", "PF6/Chart/ChartBullet"),
 
