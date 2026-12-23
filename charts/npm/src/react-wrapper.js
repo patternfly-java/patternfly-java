@@ -24,7 +24,17 @@ const NUMBER = /^-?\d+(?:\.\d+)?$/;
 const IGNORED_ATTRIBUTES = new Set(["class", "id", "slot", "style"]);
 
 // Attributes with free text, passed as strings: a series named "2024" or an axis label "007" must not become a number
-const TEXT_ATTRIBUTES = new Set(["aria-desc", "aria-title", "label", "name", "sub-title", "text", "title"]);
+const TEXT_ATTRIBUTES = new Set([
+    "aria-desc",
+    "aria-title",
+    "group-sub-title",
+    "group-title",
+    "label",
+    "name",
+    "sub-title",
+    "text",
+    "title",
+]);
 
 // Props that expect React elements and can't be set as attributes
 const DISALLOWED_PROPS = new Set([
@@ -92,16 +102,18 @@ const propsFromAttributes = (el) => {
 // ------------------------------------------------------ tree
 
 /**
- * Builds the React element for a wrapper element and its nested wrapper elements. A nested element whose class is
- * marked as container becomes the containerComponent prop of its parent, all other nested elements become children.
+ * Builds the React element for a wrapper element and its nested wrapper elements. A nested element becomes a prop of its
+ * parent if the parent maps its tag in childProps (for example an axis that becomes the axisComponent of a bullet chart)
+ * or if its class is marked as container (it becomes the containerComponent). All other nested elements become children.
  */
 export const buildReactElement = (el) => {
     const props = el.reactProps();
     const children = [];
     for (const child of el.children) {
         if (!(child instanceof ReactWrapperElement)) continue;
-        if (child.constructor.container) {
-            props.containerComponent = buildReactElement(child);
+        const prop = el.constructor.childProps[child.localName] ?? (child.constructor.container ? "containerComponent" : null);
+        if (prop) {
+            props[prop] = buildReactElement(child);
         } else {
             children.push(buildReactElement(child));
         }
@@ -131,6 +143,9 @@ export class ReactWrapperElement extends HTMLElement {
     /** Whether this element becomes the containerComponent of its parent instead of a child. */
     static container = false;
 
+    /** Maps the tags of nested elements to the props they become instead of children, for example "axisComponent". */
+    static childProps = {};
+
     constructor() {
         super();
         this._props = {};
@@ -138,6 +153,7 @@ export class ReactWrapperElement extends HTMLElement {
         this._mount = null;
         this._frame = 0;
         this._observedWidth = 0;
+        this._legendExtraHeight = 0;
         this._mutationObserver = null;
         this._resizeObserver = null;
     }
@@ -165,11 +181,18 @@ export class ReactWrapperElement extends HTMLElement {
         return this.constructor.reactComponent;
     }
 
-    /** Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. */
+    /**
+     * Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. A
+     * root with legendAllowWrap and a height grows by the extra height of the wrapped legend.
+     */
     reactProps() {
         const props = this._explicitProps();
         if (this.isRoot() && props.width === undefined && this._observedWidth > 0 && this.acceptsObservedWidth(props)) {
             props.width = this._observedWidth;
+        }
+        if (this.isRoot() && props.legendAllowWrap === true && props.height !== undefined) {
+            props.legendAllowWrap = (extraHeight) => this._onLegendWrap(extraHeight);
+            props.height = Number(props.height) + this._legendExtraHeight;
         }
         return props;
     }
@@ -266,6 +289,13 @@ export class ReactWrapperElement extends HTMLElement {
         const rounded = Math.floor(width);
         if (rounded !== this._observedWidth) {
             this._observedWidth = rounded;
+            this._scheduleRender();
+        }
+    }
+
+    _onLegendWrap(extraHeight) {
+        if (extraHeight !== this._legendExtraHeight) {
+            this._legendExtraHeight = extraHeight;
             this._scheduleRender();
         }
     }

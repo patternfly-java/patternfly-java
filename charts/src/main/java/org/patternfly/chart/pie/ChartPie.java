@@ -19,6 +19,7 @@ import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.ColorScaleSupport;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
@@ -38,6 +39,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
         AriaSupport<ChartPieElement, ChartPie>,
         ColorScaleSupport<ChartPieElement, ChartPie>,
+        ConstrainToVisibleAreaSupport<ChartPieElement, ChartPie>,
         DataSupport<ChartPieElement, ChartPie>,
         LabelsSupport<ChartPieElement, ChartPie, Data>,
         LegendSupport<ChartPieElement, ChartPie>,

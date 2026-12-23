@@ -216,6 +216,22 @@ describe("buildReactElement", () => {
         expect(leafElement.props.data).toEqual(["leaf"]);
     });
 
+    it("maps a child to the prop declared by the parent", () => {
+        class Mapping extends ReactWrapperElement {
+            static reactComponent = Root;
+            static childProps = { "test-child": "axisComponent" };
+        }
+        defineChartElement("test-mapping", Mapping);
+        const parent = document.createElement("test-mapping");
+        parent.append(document.createElement("test-child"), document.createElement("test-container"));
+
+        const tree = buildReactElement(parent);
+
+        expect(tree.props.axisComponent.type).toBe(Child);
+        expect(tree.props.containerComponent.type).toBe(Container);
+        expect(React.Children.toArray(tree.props.children)).toHaveLength(0);
+    });
+
     it("maps a container child to the containerComponent prop", () => {
         const root = document.createElement("test-root");
         const container = document.createElement("test-container");
@@ -319,6 +335,26 @@ describe("root", () => {
 
         root._onResize(0);
         expect(root.reactProps().width).toBeUndefined();
+    });
+
+    it("grows by the extra height of a wrapped legend", () => {
+        const root = attach(document.createElement("test-root"));
+        root.setAttribute("legend-allow-wrap", "");
+        root.setAttribute("height", "200");
+
+        const props = root.reactProps();
+        expect(props.height).toBe(200);
+        expect(typeof props.legendAllowWrap).toBe("function");
+
+        props.legendAllowWrap(40);
+        expect(root.reactProps().height).toBe(240);
+    });
+
+    it("passes legendAllowWrap as is without height", () => {
+        const root = attach(document.createElement("test-root"));
+        root.setAttribute("legend-allow-wrap", "");
+
+        expect(root.reactProps().legendAllowWrap).toBe(true);
     });
 
     it("ignores the observed width for nested elements", () => {

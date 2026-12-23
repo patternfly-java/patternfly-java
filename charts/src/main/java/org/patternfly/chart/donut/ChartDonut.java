@@ -19,6 +19,7 @@ import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.ColorScaleSupport;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
@@ -40,6 +41,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 public class ChartDonut extends BaseChart<ChartDonutElement, ChartDonut> implements
         AriaSupport<ChartDonutElement, ChartDonut>,
         ColorScaleSupport<ChartDonutElement, ChartDonut>,
+        ConstrainToVisibleAreaSupport<ChartDonutElement, ChartDonut>,
         DataSupport<ChartDonutElement, ChartDonut>,
         LabelsSupport<ChartDonutElement, ChartDonut, Data>,
         LegendSupport<ChartDonutElement, ChartDonut>,

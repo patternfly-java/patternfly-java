@@ -18,16 +18,20 @@ package org.patternfly.chart.bullet;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Domain;
 import org.patternfly.chart.InvertSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendData;
+import org.patternfly.chart.LegendItemsPerRowSupport;
 import org.patternfly.chart.LegendLayoutSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 import org.patternfly.chart.TitleSupport;
+import org.patternfly.chart.cartesian.ChartAxis;
 
 import elemental2.core.JsArray;
+import elemental2.dom.Element;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -36,13 +40,36 @@ import static org.patternfly.chart.LegendData.legendData;
 /**
  * A bullet chart compares a primary measure against qualitative ranges and comparative measures, for example to show
  * progress toward a goal.
+ * <p>
+ * Add a {@link ChartAxis} to customize the ticks of the bullet chart, for example with {@link ChartAxis#tickValues(double...)}.
+ * To group several bullet charts, add them to a {@link org.patternfly.chart.cartesian.ChartContainer} with a fixed height
+ * and width, and give each bullet chart a top padding that places it below the previous one. Grouped bullet charts render
+ * into the container. Use {@link #groupTitle(String)} on the first one for a title above the group.
+ * <p>
+ * {@snippet :
+ * import static org.patternfly.chart.Domain.y;
+ * import static org.patternfly.chart.bullet.BulletData.bulletData;
+ * import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
+ * import static org.patternfly.chart.cartesian.ChartAxis.chartAxis;
+ *
+ * ChartBullet chart = chartBullet()
+ *         .ariaTitle("Bullet chart example")
+ *         .primarySegmentedMeasureData(bulletData("Measure", 60))
+ *         .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
+ *         .maxDomain(y(150))
+ *         .addAxis(chartAxis().tickValues(0, 75, 150))
+ *         .height(150)
+ *         .width(600);
+ *}
  *
  * @see <a href="https://www.patternfly.org/charts/bullet-chart">https://www.patternfly.org/charts/bullet-chart</a>
  */
 public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> implements
         AriaSupport<ChartBulletElement, ChartBullet>,
+        ConstrainToVisibleAreaSupport<ChartBulletElement, ChartBullet>,
         InvertSupport<ChartBulletElement, ChartBullet>,
         LabelsSupport<ChartBulletElement, ChartBullet, BulletData>,
+        LegendItemsPerRowSupport<ChartBulletElement, ChartBullet>,
         LegendLayoutSupport<ChartBulletElement, ChartBullet>,
         SizeSupport<ChartBulletElement, ChartBullet>,
         ThemeSupport<ChartBulletElement, ChartBullet>,
@@ -56,11 +83,38 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     // ------------------------------------------------------ instance
 
+    private static final String AXIS_TAG = "pfj-chart-axis";
+
     ChartBullet() {
         super(ChartType.ChartBullet, Js.uncheckedCast(createHtmlElement("pfj-chart-bullet", ChartBulletElement.class)));
     }
 
+    // ------------------------------------------------------ add
+
+    /** Adds an axis to customize the ticks of the bullet chart. Replaces an axis added before. */
+    public ChartBullet addAxis(ChartAxis axis) {
+        return add(axis);
+    }
+
+    /** Adds an axis to customize the ticks of the bullet chart. Replaces an axis added before. */
+    public ChartBullet add(ChartAxis axis) {
+        for (Element child = element().firstElementChild; child != null; ) {
+            Element next = child.nextElementSibling;
+            if (AXIS_TAG.equalsIgnoreCase(child.tagName)) {
+                element().removeChild(child);
+            }
+            child = next;
+        }
+        return add(axis.element());
+    }
+
     // ------------------------------------------------------ builder
+
+    /** Sets the thickness of the bars in pixels, for example the height of the bars of a horizontal bullet chart. */
+    public ChartBullet bulletSize(int size) {
+        element().setAttribute("bullet-size", size);
+        return this;
+    }
 
     public ChartBullet comparativeErrorMeasureData(BulletData... data) {
         element().comparativeErrorMeasureData = bulletData(data);
@@ -89,6 +143,21 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     public ChartBullet comparativeWarningMeasureLegendData(LegendData... legend) {
         element().comparativeWarningMeasureLegendData = legend(legend);
+        return this;
+    }
+
+    /** Sets the subtitle of a group of bullet charts, shown below the {@linkplain #groupTitle(String) group title}. */
+    public ChartBullet groupSubTitle(String groupSubTitle) {
+        element().groupSubTitle = groupSubTitle;
+        return this;
+    }
+
+    /**
+     * Sets the title of a group of bullet charts, shown above the bullet chart. Set it on the first bullet chart of the
+     * group.
+     */
+    public ChartBullet groupTitle(String groupTitle) {
+        element().groupTitle = groupTitle;
         return this;
     }
 
@@ -152,6 +221,18 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     public ChartBullet qualitativeRangeLegendData(LegendData... legend) {
         element().qualitativeRangeLegendData = legend(legend);
+        return this;
+    }
+
+    /** Sets the position of the {@linkplain #title(String) title}. */
+    public ChartBullet titlePosition(TitlePosition position) {
+        element().titlePosition = position.value;
+        return this;
+    }
+
+    /** Shows the bullet chart vertically instead of horizontally. */
+    public ChartBullet vertical() {
+        element().setAttribute("horizontal", false);
         return this;
     }
 

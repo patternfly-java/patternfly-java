@@ -19,10 +19,19 @@ import org.jboss.elemento.IsElement;
 import org.jboss.elemento.TypedBuilder;
 
 /**
- * Capability interface for charts with a configurable legend orientation and position.
+ * Capability interface for charts with a configurable legend orientation, position, and wrapping.
  */
 public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuilder<E, B>>
         extends TypedBuilder<E, B>, IsElement<E> {
+
+    /**
+     * Lets the legend wrap to several rows if it's too wide for the chart. A chart with an explicit
+     * {@linkplain SizeSupport#height(int) height} grows by the height of the additional rows.
+     */
+    default B legendAllowWrap() {
+        element().setAttribute("legend-allow-wrap", true);
+        return that();
+    }
 
     /** Sets the orientation of the legend. */
     default B legendOrientation(LegendOrientation orientation) {

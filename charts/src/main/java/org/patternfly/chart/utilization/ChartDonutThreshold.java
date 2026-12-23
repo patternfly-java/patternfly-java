@@ -18,6 +18,7 @@ package org.patternfly.chart.utilization;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.InvertSupport;
@@ -38,6 +39,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  */
 public class ChartDonutThreshold extends BaseChart<ChartDonutThresholdElement, ChartDonutThreshold> implements
         AriaSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
+        ConstrainToVisibleAreaSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
         DataSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
         InvertSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
         LabelsSupport<ChartDonutThresholdElement, ChartDonutThreshold, Data>,

@@ -30,9 +30,6 @@
 function CartesianChartElement() {
 }
 
-/** @type {!ItemsPerRowFn} */
-CartesianChartElement.prototype.legendItemsPerRow;
-
 /** @constructor */
 function ChartAreaElement() {
 }
@@ -86,6 +83,12 @@ ChartBulletElement.prototype.comparativeWarningMeasureData;
 /** @type {!Array<!LegendData>} */
 ChartBulletElement.prototype.comparativeWarningMeasureLegendData;
 
+/** @type {string} */
+ChartBulletElement.prototype.groupSubTitle;
+
+/** @type {string} */
+ChartBulletElement.prototype.groupTitle;
+
 /** @type {!Array<!BulletData>} */
 ChartBulletElement.prototype.primaryDotMeasureData;
 
@@ -103,6 +106,9 @@ ChartBulletElement.prototype.qualitativeRangeData;
 
 /** @type {!Array<!LegendData>} */
 ChartBulletElement.prototype.qualitativeRangeLegendData;
+
+/** @type {string} */
+ChartBulletElement.prototype.titlePosition;
 
 /** @constructor */
 function ChartContainerElement() {
@@ -132,6 +138,9 @@ ChartElement.prototype.labels;
 
 /** @type {!Array<!LegendData>} */
 ChartElement.prototype.legendData;
+
+/** @type {!ItemsPerRowFn} */
+ChartElement.prototype.legendItemsPerRow;
 
 /** @type {string} */
 ChartElement.prototype.legendOrientation;
