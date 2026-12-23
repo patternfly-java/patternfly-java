@@ -110,7 +110,7 @@ export class ChartContainerWebComponent extends ReactWrapperElement {
         }
         if (legendTooltip) {
             props.labelComponent = React.createElement(ChartLegendTooltip, {
-                legendData: this._parentWrapper()?.reactProps().legendData,
+                legendData: this._parentWrapper()?._explicitProps().legendData,
                 title: legendTooltipTitle ?? DEFAULT_LEGEND_TOOLTIP_TITLE,
             });
         }

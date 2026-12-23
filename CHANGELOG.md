@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - `@patternfly-java/charts`: text attributes like `name`, `label` and `text` stay strings. Before, a series named `2024` or an axis label `007` became a number, which broke the link between a series and its legend entry
+- `@patternfly-java/charts`: render charts at their real width from the first frame instead of the default Victory width, run the bundle without a bundler (no `process.env` references, no development builds of React, about a third smaller), ship the license file, and log a warning for chart elements nested behind a plain element
 - Don't throw a `NullPointerException` in `CustomFormat.hour12()` of the timestamp component when it's called the first time
 - Use the right chart type and OUIA component type for donut threshold charts
 - Keep the `colorScale` property of pie charts in optimized J2CL builds

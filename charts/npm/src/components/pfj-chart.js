@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 import React from "react";
-import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, DOMAIN_PROPERTIES, ReactWrapperElement } from "../react-wrapper.js";
 import { Chart, ChartLegend } from "@patternfly/react-charts/victory";
 import { resolveItemsPerRow } from "../legend.js";
 
@@ -24,7 +24,7 @@ import { resolveItemsPerRow } from "../legend.js";
  */
 export class ChartWebComponent extends ReactWrapperElement {
     static reactComponent = Chart;
-    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "legendItemsPerRow", "maxDomain", "minDomain"];
+    static properties = [...COMMON_PROPERTIES, ...DOMAIN_PROPERTIES, "legendItemsPerRow"];
 
     reactProps() {
         const { legendItemsPerRow, ...props } = super.reactProps();
