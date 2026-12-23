@@ -15,6 +15,8 @@
  */
 package org.patternfly.chart.cartesian;
 
+import java.util.function.Function;
+
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
@@ -28,7 +30,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 /**
  * A bar series. Add it to a {@link ChartGroup} for several series side by side, or directly to a {@link Chart} for a
  * single series. Each bar is its own shape, so bars can show tooltips without a {@link ChartContainer}: set
- * {@link #labels(java.util.function.Function) labels} and {@link #tooltip()}.
+ * {@link #labels(Function) labels} and {@link #tooltip()}.
  *
  * @see <a href="https://www.patternfly.org/charts/bar-chart">PatternFly bar chart</a>
  */
@@ -60,9 +62,21 @@ public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
         return this;
     }
 
+    /** Sets a function that returns the fill color of the bar of a data point, for example a color per severity. */
+    public ChartBar fill(Function<Data, String> fill) {
+        element().fill = datum -> fill.apply(Js.cast(datum));
+        return this;
+    }
+
     /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
     public ChartBar name(String name) {
         element().setAttribute("name", name);
+        return this;
+    }
+
+    /** Sets a function that returns the stroke color of the bar of a data point, for example a color per severity. */
+    public ChartBar stroke(Function<Data, String> stroke) {
+        element().stroke = datum -> stroke.apply(Js.cast(datum));
         return this;
     }
 

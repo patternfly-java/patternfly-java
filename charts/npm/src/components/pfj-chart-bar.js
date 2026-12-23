@@ -15,18 +15,20 @@
  */
 import React from "react";
 import { defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
+import { withDataStyle } from "../data-style.js";
 import { ChartBar, ChartTooltip } from "@patternfly/react-charts/victory";
 
 /**
  * A bar series. With the attribute tooltip, the labels are shown as ChartTooltip on hover. The attribute
- * constrain-to-visible-area keeps the tooltip inside the chart.
+ * constrain-to-visible-area keeps the tooltip inside the chart. The properties fill and stroke set the colors of the
+ * bars: a color or a function that returns the color for a datum.
  */
 export class ChartBarWebComponent extends ReactWrapperElement {
     static reactComponent = ChartBar;
-    static properties = ["data", "labels"];
+    static properties = ["chartStyle", "data", "fill", "labels", "stroke"];
 
     reactProps() {
-        const { tooltip, constrainToVisibleArea, ...props } = super.reactProps();
+        const { tooltip, constrainToVisibleArea, ...props } = withDataStyle(super.reactProps(), ["fill", "stroke"]);
         if (!tooltip) {
             return constrainToVisibleArea === undefined ? props : { ...props, constrainToVisibleArea };
         }

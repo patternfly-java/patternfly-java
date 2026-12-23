@@ -18,7 +18,9 @@ import { defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import {
     ChartContainer,
     ChartCursorContainer,
+    ChartLabel,
     ChartLegendTooltip,
+    ChartTooltip,
     ChartVoronoiContainer,
     createContainer,
 } from "@patternfly/react-charts/victory";
@@ -36,6 +38,24 @@ export const CONTAINER_TYPES = {
 
 const DEFAULT_LEGEND_TOOLTIP_TITLE = (datum) => datum.x;
 
+// Moves the tooltip to the center of a range bar (from y0 to y), so that the pointer appears centered.
+const CENTER_ON_RANGE = ({ x, x0 }) => -(x - x0) / 2;
+
+/** Builds a ChartTooltip from the tooltip-* attributes or returns undefined if there are none. */
+const customTooltip = ({ tooltipOrientation, tooltipDy, tooltipCenterOnRange, tooltipLabelDx, tooltipLabelTextAnchor }) => {
+    const labelProps = {
+        ...(tooltipLabelDx !== undefined && { dx: tooltipLabelDx }),
+        ...(tooltipLabelTextAnchor !== undefined && { textAnchor: tooltipLabelTextAnchor }),
+    };
+    const tooltipProps = {
+        ...(tooltipOrientation !== undefined && { orientation: tooltipOrientation }),
+        ...(tooltipDy !== undefined && { dy: tooltipDy }),
+        ...(tooltipCenterOnRange && { dx: CENTER_ON_RANGE }),
+        ...(Object.keys(labelProps).length > 0 && { labelComponent: React.createElement(ChartLabel, labelProps) }),
+    };
+    return Object.keys(tooltipProps).length > 0 ? React.createElement(ChartTooltip, tooltipProps) : undefined;
+};
+
 /**
  * A container element. Nested inside another chart element, it becomes the containerComponent of its parent. As root,
  * it renders its children, for example a ChartLabel used as caption. The attribute type selects the container
@@ -43,6 +63,9 @@ const DEFAULT_LEGEND_TOOLTIP_TITLE = (datum) => datum.x;
  *
  * With the attribute legend-tooltip, the tooltip is a ChartLegendTooltip that uses the legend data of the parent chart.
  * The property legendTooltipTitle sets the function for the tooltip title (default: the x value of the datum).
+ *
+ * The attributes tooltip-orientation, tooltip-dy, tooltip-center-on-range, tooltip-label-dx and tooltip-label-text-anchor
+ * customize the tooltip, for example for range bars.
  */
 export class ChartContainerWebComponent extends ReactWrapperElement {
     static container = true;
@@ -64,7 +87,27 @@ export class ChartContainerWebComponent extends ReactWrapperElement {
     }
 
     reactProps() {
-        const { type: _type, legendTooltip, legendTooltipTitle, ...props } = super.reactProps();
+        const {
+            type: _type,
+            legendTooltip,
+            legendTooltipTitle,
+            tooltipOrientation,
+            tooltipDy,
+            tooltipCenterOnRange,
+            tooltipLabelDx,
+            tooltipLabelTextAnchor,
+            ...props
+        } = super.reactProps();
+        const tooltip = customTooltip({
+            tooltipOrientation,
+            tooltipDy,
+            tooltipCenterOnRange,
+            tooltipLabelDx,
+            tooltipLabelTextAnchor,
+        });
+        if (tooltip) {
+            props.labelComponent = tooltip;
+        }
         if (legendTooltip) {
             props.labelComponent = React.createElement(ChartLegendTooltip, {
                 legendData: this._parentWrapper()?.reactProps().legendData,

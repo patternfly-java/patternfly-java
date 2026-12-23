@@ -90,6 +90,17 @@ public class Data {
         return create(x, values, name);
     }
 
+    /**
+     * Creates a named data point of a range with a numeric x value, for example the start and end of an alert in a
+     * timeline of horizontal bars.
+     */
+    @JsOverlay
+    public static Data data(double x, JsDate y0, JsDate y, String name) {
+        Data data = create(x, y, name);
+        Js.asPropertyMap(data).set("y0", y0);
+        return data;
+    }
+
     @JsOverlay
     private static Data create(Object x, Object y, String name) {
         JsPropertyMap<Object> map = JsPropertyMap.of("x", x, "y", y);
@@ -132,6 +143,21 @@ public class Data {
     @JsOverlay
     public final double y() {
         return number(this, "y");
+    }
+
+    /** Returns the y value as date. Numbers are interpreted as milliseconds since the epoch. Returns {@code null} otherwise. */
+    @JsOverlay
+    public final JsDate yAsDate() {
+        return Values.asDate(Js.asPropertyMap(this).getAsAny("y"));
+    }
+
+    /**
+     * Returns the start value of a range as date, for example the start of an alert. Numbers are interpreted as
+     * milliseconds since the epoch. Returns {@code null} if there's no start value.
+     */
+    @JsOverlay
+    public final JsDate y0AsDate() {
+        return Values.asDate(Js.asPropertyMap(this).getAsAny("y0"));
     }
 
     /** Returns the maximum value of a box plot data point, or {@link Double#NaN} for other data points. */

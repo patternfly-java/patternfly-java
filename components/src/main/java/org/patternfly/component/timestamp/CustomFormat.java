@@ -135,7 +135,7 @@ public class CustomFormat implements FormatOptions {
 
     @JsOverlay
     public final CustomFormat hour12(boolean hour12) {
-        if (this.hour12 != hour12) {
+        if (!Objects.equals(this.hour12, hour12)) {
             this.hour12 = hour12;
         }
         return this;

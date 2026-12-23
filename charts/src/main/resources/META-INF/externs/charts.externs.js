@@ -57,6 +57,12 @@ function ChartBarElement() {
 /** @type {!Array<!Data>} */
 ChartBarElement.prototype.data;
 
+/** @type {!LabelsFn} */
+ChartBarElement.prototype.fill;
+
+/** @type {!LabelsFn} */
+ChartBarElement.prototype.stroke;
+
 /** @constructor */
 function ChartBoxPlotElement() {
 }

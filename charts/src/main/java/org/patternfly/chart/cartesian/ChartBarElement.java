@@ -17,6 +17,7 @@ package org.patternfly.chart.cartesian;
 
 import org.patternfly.chart.ChartElement;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.LabelsFn;
 
 import elemental2.core.JsArray;
 import jsinterop.annotations.JsPackage;
@@ -26,4 +27,6 @@ import jsinterop.annotations.JsType;
 public class ChartBarElement extends ChartElement {
 
     public JsArray<Data> data;
+    public LabelsFn fill;
+    public LabelsFn stroke;
 }
