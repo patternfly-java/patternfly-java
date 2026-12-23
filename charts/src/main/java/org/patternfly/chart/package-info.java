@@ -18,15 +18,22 @@
  * <p>
  * This package contains the core chart infrastructure of PatternFly Java, wrapping
  * <a href="https://www.patternfly.org/charts/about">PatternFly chart</a> web components. Charts are built using the same
- * fluent builder API as other PatternFly Java components and work with both GWT and J2CL.
+ * fluent builder API as other PatternFly Java components and work with both GWT and J2CL. Without an explicit width, a
+ * chart adapts its width to the width of its container.
  *
  * <h2>Core Classes</h2>
  * <p>
  * This package provides the shared foundation for all chart types:
  * <ul>
- *     <li>{@link org.patternfly.chart.Chart} - Common chart interface</li>
- *     <li>{@link org.patternfly.chart.BaseChart} - Base class for all chart implementations</li>
- *     <li>{@link org.patternfly.chart.Data} - Data point representation with {@code x} and {@code y} values</li>
+ *     <li>{@link org.patternfly.chart.ChartComponent} - Common chart interface</li>
+ *     <li>{@link org.patternfly.chart.BaseChart} - Base class for all charts (element plumbing and OUIA)</li>
+ *     <li>Capability interfaces implemented by the charts that support them: {@link org.patternfly.chart.SizeSupport},
+ *     {@link org.patternfly.chart.LegendSupport}, {@link org.patternfly.chart.LegendLayoutSupport},
+ *     {@link org.patternfly.chart.ThemeSupport}, {@link org.patternfly.chart.TitleSupport},
+ *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport}, and
+ *     {@link org.patternfly.chart.AriaSupport}</li>
+ *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an
+ *     optional name</li>
  *     <li>{@link org.patternfly.chart.ChartThemeColor} - Theme color presets for charts</li>
  *     <li>{@link org.patternfly.chart.LegendPosition} and {@link org.patternfly.chart.LegendOrientation} - Legend placement</li>
  *     <li>{@link org.patternfly.chart.Padding} - Chart padding configuration</li>
@@ -36,11 +43,11 @@
  * <h2>Available Chart Types</h2>
  *
  * <ul>
- *     <li>{@link org.patternfly.chart.bullet.Bullet} - Bullet charts for comparing a measure against ranges and markers</li>
- *     <li>{@link org.patternfly.chart.donut.Donut} - Donut charts for displaying proportional data</li>
- *     <li>{@link org.patternfly.chart.pie.Pie} - Pie charts for displaying proportional data as a circle</li>
- *     <li>{@link org.patternfly.chart.utilization.DonutUtilization} - Donut utilization charts for capacity and usage</li>
- *     <li>{@link org.patternfly.chart.utilization.DonutThreshold} - Donut threshold charts with warning and danger levels</li>
+ *     <li>{@link org.patternfly.chart.bullet.ChartBullet} - Bullet charts for comparing a measure against ranges and markers</li>
+ *     <li>{@link org.patternfly.chart.donut.ChartDonut} - Donut charts for displaying proportional data</li>
+ *     <li>{@link org.patternfly.chart.pie.ChartPie} - Pie charts for displaying proportional data as a circle</li>
+ *     <li>{@link org.patternfly.chart.utilization.ChartDonutUtilization} - Donut utilization charts for capacity and usage</li>
+ *     <li>{@link org.patternfly.chart.utilization.ChartDonutThreshold} - Donut threshold charts with warning and danger levels</li>
  * </ul>
  *
  * <h2>Quick Start</h2>
@@ -49,15 +56,15 @@
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
- * import static org.patternfly.chart.donut.Donut.donut;
+ * import static org.patternfly.chart.donut.ChartDonut.chartDonut;
  *
- * Donut chart = donut()
+ * ChartDonut chart = chartDonut()
  *         .title("100")
  *         .subTitle("Pets")
  *         .ariaTitle("Donut chart example")
  *         .ariaDesc("Average number of pets")
  *         .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
- *         .labels(data -> data.x + ": " + data.y + "%");
+ *         .labels(data -> data.xAsString() + ": " + data.y() + "%");
  *}
  *
  * @see <a href="https://www.patternfly.org/charts/about">PatternFly Charts</a>

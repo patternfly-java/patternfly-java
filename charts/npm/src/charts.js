@@ -14,9 +14,11 @@
  *  limitations under the License.
  */
 
-// Base class for the J2CL JsInterop base class org.patternfly.chart.ChartElement
-class ChartElement extends HTMLElement {}
-window.ChartElement = ChartElement;
+import { ReactWrapperElement } from "./react-wrapper.js";
+
+// The JsInterop type org.patternfly.chart.ChartElement maps to window.ChartElement. J2CL checks casts to this type
+// with instanceof, so it must be the actual base class of all chart elements.
+window.ChartElement = ReactWrapperElement;
 
 import "./components/pfj-chart-bullet.js";
 import "./components/pfj-chart-donut.js";

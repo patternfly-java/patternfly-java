@@ -20,10 +20,13 @@ import elemental2.dom.HTMLElement;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
+/**
+ * Base type of the chart web components. The fields are the properties shared by the chart web components. Each chart
+ * only uses the properties supported by its PatternFly React counterpart.
+ */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL)
 public class ChartElement extends HTMLElement {
 
-    public JsArray<String> categories;
     public double height;
     public LabelsFn labels;
     public JsArray<LegendData> legendData;

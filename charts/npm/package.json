@@ -24,14 +24,14 @@
   "scripts": {
     "build": "vp build",
     "clean": "rimraf dist",
-    "dev": "vp dev"
+    "dev": "vp dev",
+    "test": "vp test run"
   },
   "dependencies": {
     "@patternfly/react-charts": "8.7.0",
     "@patternfly/react-styles": "6.7.0",
     "@patternfly/react-tokens": "6.7.0",
     "hoist-non-react-statics": "^3.3.2",
-    "lit": "^3.3.3",
     "lodash": "^4.18.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -55,6 +55,7 @@
     "victory-zoom-container": "catalog:victory"
   },
   "devDependencies": {
+    "happy-dom": "21.0.4",
     "rimraf": "6.1.6",
     "vite": "catalog:",
     "vite-plus": "catalog:"

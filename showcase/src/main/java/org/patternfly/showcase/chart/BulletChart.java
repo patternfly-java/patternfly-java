@@ -16,12 +16,12 @@
 package org.patternfly.showcase.chart;
 
 import org.jboss.elemento.router.Route;
-import org.patternfly.chart.bullet.Bullet;
+import org.patternfly.chart.bullet.ChartBullet;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
 import static org.jboss.elemento.Elements.div;
-import static org.patternfly.chart.bullet.Bullet.bullet;
+import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
 import static org.patternfly.chart.bullet.BulletData.bulletData;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
 import static org.patternfly.showcase.Code.code;
@@ -38,13 +38,13 @@ public class BulletChart extends SnippetPage {
                 code("bullet-basic"), () ->
                 // @code-start:bullet-basic
                 div().style("height: 150px; width: 600px;")
-                        .add(bullet()
+                        .add(chartBullet()
                                 .ariaTitle("Bullet chart example")
                                 .ariaDesc("Storage capacity")
                                 .comparativeWarningMeasureData(bulletData("Warning", 88))
                                 .primarySegmentedMeasureData(bulletData("Measure", 60))
                                 .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
-                                .labels(data -> data.name + ": " + data.y)
+                                .labels(data -> data.name() + ": " + data.y())
                                 .maxDomain(100)
                                 .height(150)
                                 .width(600))
@@ -56,7 +56,7 @@ public class BulletChart extends SnippetPage {
                 code("bullet-spm"), () ->
                 // @code-start:bullet-spm
                 div().style("height: 200px; width: 600px;")
-                        .add(bullet()
+                        .add(chartBullet()
                                 .ariaTitle("Bullet chart example")
                                 .ariaDesc("Storage capacity")
                                 .comparativeWarningMeasureData(bulletData("Warning", 88))
@@ -65,7 +65,7 @@ public class BulletChart extends SnippetPage {
                                 .primarySegmentedMeasureLegendData("Measure 1", "Measure 2")
                                 .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
                                 .qualitativeRangeLegendData("Range 1", "Range 2")
-                                .labels(data -> data.name + ": " + data.y)
+                                .labels(data -> data.name() + ": " + data.y())
                                 .maxDomain(100)
                                 .height(200)
                                 .width(600))
@@ -73,7 +73,7 @@ public class BulletChart extends SnippetPage {
                 // @code-end:bullet-spm
         ));
 
-        startApiDocs(Bullet.class);
-        addApiDoc(Bullet.class, chart);
+        startApiDocs(ChartBullet.class);
+        addApiDoc(ChartBullet.class, chart);
     }
 }

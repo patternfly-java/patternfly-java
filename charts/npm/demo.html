@@ -48,20 +48,13 @@
             <h1 class="pf-v5-c-title pf-m-xl">PatternFly Charts Web Components</h1>
             <p>
                 Demo of <code>pfj-chart-donut</code>, <code>pfj-chart-donut-utilization</code>,
-                <code>pfj-chart-donut-threshold</code>, and <code>pfj-chart-bullet</code>.
+                <code>pfj-chart-donut-threshold</code>, <code>pfj-chart-bullet</code>, and <code>pfj-chart-pie</code>.
             </p>
         </header>
 
         <section class="card">
             <h2 class="pf-v5-c-title pf-m-lg">Donut</h2>
-            <pfj-chart-donut
-                id="donut-chart-0"
-                width="300"
-                height="300"
-                title="Pets"
-                sub-title="Count"
-                legend-position="bottom"
-            ></pfj-chart-donut>
+            <pfj-chart-donut id="donut-chart-0" width="300" height="300" sub-title="Pets"></pfj-chart-donut>
         </section>
 
         <section class="card">
@@ -89,7 +82,6 @@
                 <pfj-chart-donut-utilization
                     id="utilization-threshold-chart-0"
                     sub-title="of 100 GBps"
-                    title="75%"
                     thresholds='[{"value": 60}, {"value": 90}]'
                 ></pfj-chart-donut-utilization>
             </pfj-chart-donut-threshold>
@@ -107,8 +99,24 @@
                 max-domain='{"y":132}'
                 qualitative-range-data='[{"name":"Range","y":50},{"name":"Range","y":75},{"name":"Range","y":100}]'
                 padding='{"top": 0, "right": 20, "bottom": 10, "left": 80}'
-                title="Threads"
             ></pfj-chart-bullet>
+        </section>
+
+        <section class="card">
+            <h2 class="pf-v5-c-title pf-m-lg">Pie (responsive)</h2>
+            <p>No width is set, so the chart adapts to the width of its container. Resize the window to see it.</p>
+            <div style="max-width: 600px">
+                <pfj-chart-pie
+                    id="pie-chart-0"
+                    height="230"
+                    aria-title="Pie chart example"
+                    data='[{"x":"Cats","y":35},{"x":"Dogs","y":55},{"x":"Birds","y":10}]'
+                    legend-data='[{"name":"Cats: 35"},{"name":"Dogs: 55"},{"name":"Birds: 10"}]'
+                    legend-orientation="vertical"
+                    legend-position="right"
+                    padding='{"top": 20, "right": 140, "bottom": 20, "left": 20}'
+                ></pfj-chart-pie>
+            </div>
         </section>
 
         <script type="module">
@@ -117,7 +125,7 @@
             (async () => {
                 await customElements.whenDefined("pfj-chart-donut");
                 const dc = document.getElementById("donut-chart-0");
-                if (dc?.updateComplete) await dc.updateComplete;
+                dc.title = "100";
                 dc.data = [
                     { x: "Cats", y: 25 },
                     { x: "Dogs", y: 55 },
@@ -126,20 +134,22 @@
                 dc.labels = ({ datum }) => `${datum.x}: ${datum.y}%`;
 
                 const utc = document.getElementById("utilization-threshold-chart-0");
-                if (utc?.updateComplete) await utc.updateComplete;
+                // ChartDonutUtilization needs a title if it has a subtitle
+                utc.title = "0%";
                 utc.data = { x: "Storage capacity", y: 0 };
                 setInterval(() => {
-                    let previous = utc.data.y;
-                    let current = (previous + 10) % 100;
+                    const current = (utc.data.y + 10) % 100;
                     utc.data = { x: "Storage capacity", y: current };
                     utc.title = `${current}%`;
-                    utc.subTitle = `${current} of 100 GBps`;
                 }, 1000);
 
                 await customElements.whenDefined("pfj-chart-bullet");
                 const bc = document.getElementById("bullet-chart-0");
-                if (bc?.updateComplete) await bc.updateComplete;
+                bc.title = "Threads";
                 bc.labels = ({ datum }) => `${datum.name}: ${datum.y}`;
+
+                const pc = document.getElementById("pie-chart-0");
+                pc.labels = ({ datum }) => `${datum.x}: ${datum.y}`;
             })();
         </script>
     </body>

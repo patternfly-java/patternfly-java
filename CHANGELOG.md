@@ -6,8 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Rename the charts to match PatternFly React: `Pie`/`pie()` → `ChartPie`/`chartPie()`, `Donut`/`donut()` → `ChartDonut`/`chartDonut()`, `DonutUtilization`/`donutUtilization()` → `ChartDonutUtilization`/`chartDonutUtilization()`, `DonutThreshold`/`donutThreshold()` → `ChartDonutThreshold`/`chartDonutThreshold()` and `Bullet`/`bullet()` → `ChartBullet`/`chartBullet()`. The interface `org.patternfly.chart.Chart` is now `ChartComponent`, and the `ChartType` constants and OUIA component types follow the new names (for example `PF6/Chart/ChartPie`) ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+- **Breaking:** Replace the public fields of `Data` and `BulletData` with typed getters: `xAsString()`, `xAsNumber()`, `xAsDate()`, `y()` and `name()`. `Data` now also accepts numbers and dates as x value and an optional name ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+- **Breaking:** Charts only offer the methods supported by their PatternFly React counterpart. Size, legend, theme, title, labels and ARIA methods moved from `BaseChart` to capability interfaces (`SizeSupport`, `LegendSupport`, `ThemeSupport`, `TitleSupport`, `LabelsSupport`, `AriaSupport`, ...). As a result, `ChartPie` has no `title()`/`subTitle()`, `ChartDonutThreshold` has no legend methods, and `ChartBullet` has no `legendData()` ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+- Charts without an explicit width adapt to the width of their container. Chart web components are now block elements ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+- `@patternfly-java/charts`: chart elements can be nested to any depth. The outermost element renders the whole tree, at most once per animation frame. The package no longer depends on `lit` ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+
 ### Fixed
 
+- Use the right chart type and OUIA component type for donut threshold charts
+- Keep the `colorScale` property of pie charts in optimized J2CL builds
 - Give the focus back to the element that opened a modal when the modal closes (thanks @treblereel)
 - Close popovers and other click-triggered overlays with Escape, and move the focus back to the trigger if it was inside the overlay. Escape in an overlay no longer closes a modal around it (thanks @treblereel)
 - Move the focus to the first menu item when a dropdown opens, like PatternFly React. Before, the focus stayed on the toggle and keyboard users had to press an arrow key first (thanks @treblereel)

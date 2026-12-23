@@ -13,13 +13,12 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartDonut } from "@patternfly/react-charts/victory";
 
 export class ChartDonutWebComponent extends ReactWrapperElement {
-    getReactComponent() {
-        return [ChartDonut, {}];
-    }
+    static reactComponent = ChartDonut;
+    static properties = COMMON_PROPERTIES;
 }
 
-customElements.define("pfj-chart-donut", ChartDonutWebComponent);
+defineChartElement("pfj-chart-donut", ChartDonutWebComponent);

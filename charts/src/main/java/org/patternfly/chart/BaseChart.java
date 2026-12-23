@@ -29,13 +29,23 @@ import org.jboss.elemento.HTMLElementVisibilityMethods;
 import org.jboss.elemento.TypedBuilder;
 import org.patternfly.core.OuiaSupport;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static java.util.Objects.requireNonNull;
 
+/**
+ * Base class for all charts. It only provides the element plumbing and OUIA support. Chart specific features like size,
+ * legend, theme, title, labels, and ARIA are provided by capability interfaces such as {@link SizeSupport},
+ * {@link LegendSupport}, {@link ThemeSupport}, {@link TitleSupport}, {@link LabelsSupport}, and {@link AriaSupport}. Each
+ * chart implements only the interfaces supported by its PatternFly React counterpart.
+ * <p>
+ * Without an explicit {@linkplain SizeSupport#width(int) width}, a chart adapts its width to the width of its container.
+ *
+ * @param <E> the type of the chart element
+ * @param <B> the type of the chart (builder)
+ */
 public abstract class BaseChart<E extends ChartElement, B extends TypedBuilder<E, B>> implements
-        Chart,
+        ChartComponent,
         OuiaSupport<E, B>,
         ElementAttributeMethods<E, B>,
         ElementClassListMethods<E, B>,
@@ -73,104 +83,5 @@ public abstract class BaseChart<E extends ChartElement, B extends TypedBuilder<E
     @Override
     public E element() {
         return element;
-    }
-
-    // ------------------------------------------------------ builder
-
-    public B height(int height) {
-        element().height = height;
-        return that();
-    }
-
-    public B legendData(String... legend) {
-        element().legendData = legendDataArray(legend);
-        return that();
-    }
-
-    public B legendData(LegendData... legend) {
-        element().legendData = legendDataArray(legend);
-        return that();
-    }
-
-    public B legendOrientation(LegendOrientation orientation) {
-        element().legendOrientation = orientation.name().toLowerCase();
-        return that();
-    }
-
-    public B legendPosition(LegendPosition position) {
-        element().legendPosition = position.name().toLowerCase();
-        return that();
-    }
-
-    public B padding(Padding padding) {
-        element().padding = padding;
-        return that();
-    }
-
-    public B subTitle(String subTitle) {
-        element().subTitle = subTitle;
-        return that();
-    }
-
-    public B subTitlePosition(SubTitlePosition position) {
-        element().subTitlePosition = position.name().toLowerCase();
-        return that();
-    }
-
-    public B themeColor(ChartThemeColor themeColor) {
-        element().themeColor = themeColor.color;
-        return that();
-    }
-
-    public B title(String title) {
-        element().title = title;
-        return that();
-    }
-
-    public B width(int width) {
-        element().width = width;
-        return that();
-    }
-
-    // ------------------------------------------------------ aria
-
-    public B ariaTitle(String ariaTitle) {
-        element().setAttribute("aria-title", ariaTitle);
-        return that();
-    }
-
-    public B ariaDesc(String ariaDesc) {
-        element().setAttribute("aria-desc", ariaDesc);
-        return that();
-    }
-
-    // ------------------------------------------------------ internal
-
-    protected JsArray<Data> dataArray(Data... data) {
-        JsArray<Data> array = new JsArray<>();
-        if (data != null) {
-            array.push(data);
-        }
-        return array;
-    }
-
-    protected JsArray<LegendData> legendDataArray(String... legend) {
-        JsArray<LegendData> array = new JsArray<>();
-        if (legend != null) {
-            for (String l : legend) {
-                LegendData ld = new LegendData();
-                ld.name = l;
-                array.push(ld);
-            }
-        }
-        return array;
-    }
-
-    protected JsArray<LegendData> legendDataArray(LegendData... legend) {
-        JsArray<LegendData> array = new JsArray<>();
-        if (legend != null) {
-            array.push(legend);
-        }
-        return array;
     }
 }

@@ -21,27 +21,27 @@
  *
  * <h2>Usage</h2>
  * <p>
- * Use the {@link org.patternfly.chart.bullet.Bullet#bullet()} factory method to create a bullet chart and
+ * Use the {@link org.patternfly.chart.bullet.ChartBullet#chartBullet()} factory method to create a bullet chart and
  * {@link org.patternfly.chart.bullet.BulletData#bulletData(String, double)} to create data points:
  * <p>
  * {@snippet :
- * import static org.patternfly.chart.bullet.Bullet.bullet;
+ * import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
  * import static org.patternfly.chart.bullet.BulletData.bulletData;
  *
- * Bullet chart = bullet()
+ * ChartBullet chart = chartBullet()
  *         .ariaTitle("Bullet chart example")
  *         .ariaDesc("Storage capacity")
  *         .comparativeWarningMeasureData(bulletData("Warning", 88))
  *         .primarySegmentedMeasureData(bulletData("Measure", 60))
  *         .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
- *         .labels(data -> data.name + ": " + data.y)
+ *         .labels(data -> data.name() + ": " + data.y())
  *         .maxDomain(100)
  *         .height(150)
  *         .width(600);
  *}
  *
  * @see <a href="https://www.patternfly.org/charts/bullet-chart">PatternFly Bullet Chart</a>
- * @see org.patternfly.chart.bullet.Bullet
+ * @see org.patternfly.chart.bullet.ChartBullet
  * @see org.patternfly.chart.bullet.BulletData
  */
 package org.patternfly.chart.bullet;

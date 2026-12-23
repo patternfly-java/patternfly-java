@@ -21,22 +21,20 @@
  *
  * <h2>Usage</h2>
  * <p>
- * Use the {@link org.patternfly.chart.pie.Pie#pie()} factory method to create a pie chart:
+ * Use the {@link org.patternfly.chart.pie.ChartPie#chartPie()} factory method to create a pie chart:
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
  * import static org.patternfly.chart.LegendOrientation.vertical;
  * import static org.patternfly.chart.LegendPosition.right;
  * import static org.patternfly.chart.Padding.padding;
- * import static org.patternfly.chart.pie.Pie.pie;
+ * import static org.patternfly.chart.pie.ChartPie.chartPie;
  *
- * Pie chart = pie()
- *         .title("100")
- *         .subTitle("Pets")
+ * ChartPie chart = chartPie()
  *         .ariaTitle("Pie chart example")
  *         .ariaDesc("Average number of pets")
  *         .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
- *         .labels(data -> data.x + ": " + data.y + "%")
+ *         .labels(data -> data.xAsString() + ": " + data.y() + "%")
  *         .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
  *         .legendPosition(right)
  *         .legendOrientation(vertical)
@@ -46,6 +44,6 @@
  *}
  *
  * @see <a href="https://www.patternfly.org/charts/pie-chart">PatternFly Pie Chart</a>
- * @see org.patternfly.chart.pie.Pie
+ * @see org.patternfly.chart.pie.ChartPie
  */
 package org.patternfly.chart.pie;

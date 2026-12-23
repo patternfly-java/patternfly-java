@@ -22,38 +22,46 @@
  *
  * <h2>Donut Utilization</h2>
  * <p>
- * Use the {@link org.patternfly.chart.utilization.DonutUtilization#donutUtilization()} factory method to create a utilization
- * chart:
+ * Use the {@link org.patternfly.chart.utilization.ChartDonutUtilization#chartDonutUtilization()} factory method to create a
+ * utilization chart:
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
- * import static org.patternfly.chart.utilization.DonutUtilization.donutUtilization;
+ * import static org.patternfly.chart.utilization.ChartDonutUtilization.chartDonutUtilization;
  *
- * DonutUtilization chart = donutUtilization()
+ * ChartDonutUtilization chart = chartDonutUtilization()
  *         .title("75%")
  *         .subTitle("of 100 GBps")
  *         .ariaTitle("Donut utilization chart example")
  *         .ariaDesc("Storage capacity")
  *         .data(data("Storage capacity", 75))
  *         .thresholds(60, 90)
- *         .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null);
+ *         .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null);
  *}
  *
  * <h2>Donut Threshold</h2>
  * <p>
- * Use the {@link org.patternfly.chart.utilization.DonutThreshold#donutThreshold()} factory method to create a threshold chart
- * that can be combined with a utilization chart:
+ * Use the {@link org.patternfly.chart.utilization.ChartDonutThreshold#chartDonutThreshold()} factory method to create a
+ * threshold chart that contains a utilization chart:
  * <p>
  * {@snippet :
- * import static org.patternfly.chart.utilization.DonutThreshold.donutThreshold;
+ * import static org.patternfly.chart.Data.data;
+ * import static org.patternfly.chart.utilization.ChartDonutThreshold.chartDonutThreshold;
+ * import static org.patternfly.chart.utilization.ChartDonutUtilization.chartDonutUtilization;
  *
- * DonutThreshold threshold = donutThreshold()
+ * ChartDonutThreshold threshold = chartDonutThreshold()
  *         .ariaTitle("Donut threshold chart example")
- *         .ariaDesc("Storage capacity thresholds");
+ *         .ariaDesc("Storage capacity thresholds")
+ *         .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
+ *         .addUtilization(chartDonutUtilization()
+ *                 .title("45%")
+ *                 .subTitle("of 100 GBps")
+ *                 .data(data("Storage capacity", 45))
+ *                 .thresholds(60, 90));
  *}
  *
  * @see <a href="https://www.patternfly.org/charts/donut-utilization-chart">PatternFly Donut Utilization Chart</a>
- * @see org.patternfly.chart.utilization.DonutUtilization
- * @see org.patternfly.chart.utilization.DonutThreshold
+ * @see org.patternfly.chart.utilization.ChartDonutUtilization
+ * @see org.patternfly.chart.utilization.ChartDonutThreshold
  */
 package org.patternfly.chart.utilization;

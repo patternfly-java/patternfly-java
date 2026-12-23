@@ -17,8 +17,8 @@ package org.patternfly.showcase.chart;
 
 import org.jboss.elemento.router.Route;
 import org.patternfly.chart.SubTitlePosition;
-import org.patternfly.chart.utilization.DonutThreshold;
-import org.patternfly.chart.utilization.DonutUtilization;
+import org.patternfly.chart.utilization.ChartDonutThreshold;
+import org.patternfly.chart.utilization.ChartDonutUtilization;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
@@ -29,8 +29,8 @@ import static org.patternfly.chart.Data.data;
 import static org.patternfly.chart.LegendOrientation.vertical;
 import static org.patternfly.chart.LegendPosition.bottom;
 import static org.patternfly.chart.Padding.padding;
-import static org.patternfly.chart.utilization.DonutThreshold.donutThreshold;
-import static org.patternfly.chart.utilization.DonutUtilization.donutUtilization;
+import static org.patternfly.chart.utilization.ChartDonutThreshold.chartDonutThreshold;
+import static org.patternfly.chart.utilization.ChartDonutUtilization.chartDonutUtilization;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
 import static org.patternfly.showcase.Code.code;
 import static org.patternfly.showcase.Data.charts;
@@ -48,13 +48,13 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("du-basic"), () ->
                 // @code-start:du-basic
                 div().style("height: 230px; width: 230px;")
-                        .add(donutUtilization()
+                        .add(chartDonutUtilization()
                                 .title("75%")
                                 .subTitle("of 100 GBps")
                                 .ariaTitle("Donut utilization chart example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Storage capacity", 75))
-                                .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null))
+                                .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null))
                         .element()
                 // @code-end:du-basic
         ));
@@ -62,21 +62,21 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-utilization", new Snippet("du-ral", "Right aligned legend",
                 code("du-ral"), () -> {
             // @code-start:du-ral
-            DonutUtilization du = donutUtilization()
+            ChartDonutUtilization du = chartDonutUtilization()
                     .title("0%")
                     .subTitle("of 100 GBps")
                     .ariaTitle("Donut utilization chart example")
                     .ariaDesc("Storage capacity")
                     .data(data("Storage capacity", 0))
                     .thresholds(60, 90)
-                    .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                     .legendData("Storage capacity: 0%", "unused")
                     .legendOrientation(vertical)
                     .padding(padding(20, 225, 20, 20))
                     .width(435);
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -92,7 +92,7 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-utilization", new Snippet("du-inv-ral", "Inverted with right aligned legend",
                 code("du-inv-ral"), () -> {
             // @code-start:du-inv-ral
-            DonutUtilization du = donutUtilization()
+            ChartDonutUtilization du = chartDonutUtilization()
                     .title("0%")
                     .subTitle("of 100 GBps")
                     .ariaTitle("Donut utilization chart example")
@@ -100,14 +100,14 @@ public class DonutUtilizationChart extends SnippetPage {
                     .data(data("Storage capacity", 0))
                     .thresholds(60, 20)
                     .invert()
-                    .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                     .legendData("Storage capacity: 0%", "unused")
                     .legendOrientation(vertical)
                     .padding(padding(20, 225, 20, 20))
                     .width(435);
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (((previous - 10) % 100) + 100) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -123,14 +123,14 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-utilization", new Snippet("du-bavl", "Bottom aligned vertical legend",
                 code("du-bavl"), () -> {
             // @code-start:du-bavl
-            DonutUtilization du = donutUtilization()
+            ChartDonutUtilization du = chartDonutUtilization()
                     .title("0%")
                     .subTitle("of 100 GBps")
                     .ariaTitle("Donut utilization chart example")
                     .ariaDesc("Storage capacity")
                     .data(data("Storage capacity", 0))
                     .thresholds(60, 90)
-                    .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                     .legendData("Storage capacity: 0%", "unused")
                     .legendOrientation(vertical)
                     .legendPosition(bottom)
@@ -140,7 +140,7 @@ public class DonutUtilizationChart extends SnippetPage {
                     .width(230);
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -157,14 +157,14 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("du-bal"), () ->
                 // @code-start:du-bal
                 div().style("height: 275px; width: 300px;")
-                        .add(donutUtilization()
+                        .add(chartDonutUtilization()
                                 .title("45%")
                                 .subTitle("of 100 GBps")
                                 .ariaTitle("Donut utilization chart example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Storage capacity", 45))
                                 .thresholds(60, 90)
-                                .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                 .legendData("Storage capacity: 45%", "unused")
                                 .legendPosition(bottom)
                                 .padding(padding(20, 20, 65, 20))
@@ -178,13 +178,13 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("du-small"), () ->
                 // @code-start:du-small
                 div().style("height: 175px; width: 175px;")
-                        .add(donutUtilization()
+                        .add(chartDonutUtilization()
                                 .title("75%")
                                 .subTitle("of 100 GBps")
                                 .ariaTitle("Donut utilization chart example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Storage capacity", 75))
-                                .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                 .height(175)
                                 .width(175))
                         .element()
@@ -194,14 +194,14 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-utilization", new Snippet("du-small-ral", "Small with right aligned legend",
                 code("du-small-ral"), () -> {
             // @code-start:du-small-ral
-            DonutUtilization du = donutUtilization()
+            ChartDonutUtilization du = chartDonutUtilization()
                     .title("0%")
                     .subTitle("of 100 GBps")
                     .ariaTitle("Donut utilization chart example")
                     .ariaDesc("Storage capacity")
                     .data(data("Storage capacity", 0))
                     .thresholds(60, 90)
-                    .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                     .legendData("Storage capacity: 0%", "unused")
                     .legendOrientation(vertical)
                     .padding(padding(20, 195, 20, 20))
@@ -209,7 +209,7 @@ public class DonutUtilizationChart extends SnippetPage {
                     .height(175);
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -226,14 +226,14 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("du-small-bas"), () ->
                 // @code-start:du-small-bas
                 div().style("height: 185px; width: 350px;")
-                        .add(donutUtilization()
+                        .add(chartDonutUtilization()
                                 .title("45%")
                                 .subTitle("of 100 GBps")
                                 .subTitlePosition(SubTitlePosition.bottom)
                                 .ariaTitle("Donut utilization chart example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Storage capacity", 45))
-                                .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                 .legendData("Storage capacity: 45%", "unused")
                                 .legendOrientation(vertical)
                                 .padding(padding(20, 195, 20, 20))
@@ -247,14 +247,14 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("du-small-ras"), () ->
                 // @code-start:du-small-ras
                 div().style("height: 200px; width: 350px;")
-                        .add(donutUtilization()
+                        .add(chartDonutUtilization()
                                 .title("45%")
                                 .subTitle("of 100 GBps")
                                 .subTitlePosition(SubTitlePosition.right)
                                 .ariaTitle("Donut utilization chart example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Storage capacity", 45))
-                                .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                 .legendData("Storage capacity: 45%", "unused")
                                 .legendPosition(bottom)
                                 .padding(padding(20, 20, 45, 20))
@@ -271,17 +271,17 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("dt-static"), () ->
                 // @code-start:dt-static
                 div().style("height: 230px; width: 230px;")
-                        .add(donutThreshold()
+                        .add(chartDonutThreshold()
                                 .ariaTitle("Donut utilization chart with static threshold example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                                .labels(data -> data.x != null ? data.x : null)
-                                .addUtilization(donutUtilization()
+                                .labels(data -> data.xAsString() != null ? data.xAsString() : null)
+                                .addUtilization(chartDonutUtilization()
                                         .title("45%")
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)))
+                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)))
                         .element()
                 // @code-end:dt-static
         ));
@@ -289,12 +289,12 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-threshold", new Snippet("dt-ral", "Static thresholds with right aligned legend",
                 code("dt-ral"), () -> {
             // @code-start:dt-ral
-            DonutUtilization du = donutUtilization();
-            DonutThreshold dt = donutThreshold()
+            ChartDonutUtilization du = chartDonutUtilization();
+            ChartDonutThreshold dt = chartDonutThreshold()
                     .ariaTitle("Donut utilization chart with static threshold example")
                     .ariaDesc("Storage capacity")
                     .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                    .labels(data -> data.x != null ? data.x : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                     .padding(padding(20, 290, 20, 20))
                     .width(500)
                     .addUtilization(du
@@ -302,12 +302,12 @@ public class DonutUtilizationChart extends SnippetPage {
                             .subTitle("of 100 GBps")
                             .data(data("Storage capacity", 0))
                             .thresholds(60, 90)
-                            .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                            .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 90%")
                             .legendOrientation(vertical));
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -323,13 +323,13 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-threshold", new Snippet("dt-inv-ral", "Inverted static thresholds with right aligned legend",
                 code("dt-inv-ral"), () -> {
             // @code-start:dt-inv-ral
-            DonutUtilization du = donutUtilization();
-            DonutThreshold dt = donutThreshold()
+            ChartDonutUtilization du = chartDonutUtilization();
+            ChartDonutThreshold dt = chartDonutThreshold()
                     .ariaTitle("Donut utilization chart with static threshold example")
                     .ariaDesc("Storage capacity")
                     .data(data("Warning at 60%", 60), data("Danger at 20%", 20))
                     .invert()
-                    .labels(data -> data.x != null ? data.x : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                     .padding(padding(20, 290, 20, 20))
                     .width(500)
                     .addUtilization(du
@@ -337,12 +337,12 @@ public class DonutUtilizationChart extends SnippetPage {
                             .subTitle("of 100 GBps")
                             .data(data("Storage capacity", 0))
                             .thresholds(60, 20)
-                            .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                            .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 20%")
                             .legendOrientation(vertical));
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (((previous - 10) % 100) + 100) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -358,12 +358,12 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-threshold", new Snippet("dt-ral", "Static thresholds with custom legend",
                 code("dt-ral"), () -> {
             // @code-start:dt-ral
-            DonutUtilization du = donutUtilization();
-            DonutThreshold dt = donutThreshold()
+            ChartDonutUtilization du = chartDonutUtilization();
+            ChartDonutThreshold dt = chartDonutThreshold()
                     .ariaTitle("Donut utilization chart with static threshold example")
                     .ariaDesc("Storage capacity")
                     .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                    .labels(data -> data.x != null ? data.x : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                     .padding(padding(20, 20, 125, 20))
                     .height(350)
                     .width(230)
@@ -372,14 +372,14 @@ public class DonutUtilizationChart extends SnippetPage {
                             .subTitle("of 100 GBps")
                             .data(data("Storage capacity", 0))
                             .thresholds(60, 90)
-                            .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                            .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 90%")
                             .legendOrientation(vertical)
                             .legendPosition(bottom)
                             .themeColor(green));
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -396,20 +396,20 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("dt-bal"), () ->
                 // @code-start:dt-bal
                 div().style("height: 275px; width: 675px;")
-                        .add(donutThreshold()
+                        .add(chartDonutThreshold()
                                 .ariaTitle("Donut utilization chart with static threshold example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                                .labels(data -> data.x != null ? data.x : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                                 .padding(padding(20, 20, 65, 20))
                                 .height(275)
                                 .width(675)
-                                .addUtilization(donutUtilization()
+                                .addUtilization(chartDonutUtilization()
                                         .title("45%")
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                         .legendData("Storage capacity: 0%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendPosition(bottom)))
@@ -421,19 +421,19 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("dt-small-static"), () ->
                 // @code-start:dt-small-static
                 div().style("height: 185px; width: 185px;")
-                        .add(donutThreshold()
+                        .add(chartDonutThreshold()
                                 .ariaTitle("Donut utilization chart with static threshold example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                                .labels(data -> data.x != null ? data.x : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                                 .height(185)
                                 .width(185)
-                                .addUtilization(donutUtilization()
+                                .addUtilization(chartDonutUtilization()
                                         .title("45%")
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)))
+                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)))
                         .element()
                 // @code-end:dt-small-static
         ));
@@ -441,12 +441,12 @@ public class DonutUtilizationChart extends SnippetPage {
         addSnippet("donut-threshold", new Snippet("dt-small-ral", "Small with static thresholds and right aligned legend",
                 code("dt-small-ral"), () -> {
             // @code-start:dt-small-ral
-            DonutUtilization du = donutUtilization();
-            DonutThreshold dt = donutThreshold()
+            ChartDonutUtilization du = chartDonutUtilization();
+            ChartDonutThreshold dt = chartDonutThreshold()
                     .ariaTitle("Donut utilization chart with static threshold example")
                     .ariaDesc("Storage capacity")
                     .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                    .labels(data -> data.x != null ? data.x : null)
+                    .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                     .padding(padding(20, 260, 20, 20))
                     .height(185)
                     .width(425)
@@ -455,12 +455,12 @@ public class DonutUtilizationChart extends SnippetPage {
                             .subTitle("of 100 GBps")
                             .data(data("Storage capacity", 0))
                             .thresholds(60, 90)
-                            .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                            .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 90%")
                             .legendOrientation(vertical));
 
             setInterval(__ -> {
-                double previous = du.data().y;
+                double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
@@ -477,21 +477,21 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("dt-small-subtitle"), () ->
                 // @code-start:dt-small-subtitle
                 div().style("height: 200px; width: 425px;")
-                        .add(donutThreshold()
+                        .add(chartDonutThreshold()
                                 .ariaTitle("Donut utilization chart with static threshold example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                                .labels(data -> data.x != null ? data.x : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                                 .padding(padding(20, 260, 20, 20))
                                 .height(200)
                                 .width(425)
-                                .addUtilization(donutUtilization()
+                                .addUtilization(chartDonutUtilization()
                                         .title("45%")
                                         .subTitle("of 100 GBps")
                                         .subTitlePosition(SubTitlePosition.bottom)
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                         .legendData("Storage capacity: 45%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendOrientation(vertical)))
@@ -503,21 +503,21 @@ public class DonutUtilizationChart extends SnippetPage {
                 code("dt-small-subtitle-right"), () ->
                 // @code-start:dt-small-subtitle-right
                 div().style("height: 225px; width: 675px;")
-                        .add(donutThreshold()
+                        .add(chartDonutThreshold()
                                 .ariaTitle("Donut utilization chart with static threshold example")
                                 .ariaDesc("Storage capacity")
                                 .data(data("Warning at 60%", 60), data("Danger at 90%", 90))
-                                .labels(data -> data.x != null ? data.x : null)
+                                .labels(data -> data.xAsString() != null ? data.xAsString() : null)
                                 .padding(padding(20, 20, 60, 20))
                                 .height(225)
                                 .width(675)
-                                .addUtilization(donutUtilization()
+                                .addUtilization(chartDonutUtilization()
                                         .title("45%")
                                         .subTitle("of 100 GBps")
                                         .subTitlePosition(SubTitlePosition.right)
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.x != null ? data.x + ": " + data.y + "%" : null)
+                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
                                         .legendData("Storage capacity: 45%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendPosition(bottom)))
@@ -525,8 +525,8 @@ public class DonutUtilizationChart extends SnippetPage {
                 // @code-end:dt-small-subtitle-right
         ));
 
-        startApiDocs(DonutUtilization.class);
-        addApiDoc(DonutUtilization.class, chart);
-        addApiDoc(DonutThreshold.class, chart);
+        startApiDocs(ChartDonutUtilization.class);
+        addApiDoc(ChartDonutUtilization.class, chart);
+        addApiDoc(ChartDonutThreshold.class, chart);
     }
 }

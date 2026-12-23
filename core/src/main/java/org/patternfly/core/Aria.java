@@ -21,6 +21,7 @@ public interface Aria {
     String atomic = "aria-atomic";
     String controls = "aria-controls";
     String current = "aria-current";
+    String desc = "aria-desc";
     String describedBy = "aria-describedby";
     String disabled = "aria-disabled";
     String expanded = "aria-expanded";
@@ -41,6 +42,7 @@ public interface Aria {
     String relevant = "aria-relevant";
     String selected = "aria-selected";
     String setsize = "aria-setsize";
+    String title = "aria-title";
     String valueMin = "aria-valuemin";
     String valueMax = "aria-valuemax";
     String valueNow = "aria-valuenow";

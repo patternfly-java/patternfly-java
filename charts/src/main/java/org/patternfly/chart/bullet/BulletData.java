@@ -18,18 +18,34 @@ package org.patternfly.chart.bullet;
 import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
+import jsinterop.base.Any;
+import jsinterop.base.Js;
+import jsinterop.base.JsPropertyMap;
 
+/** A data point of a bullet chart with a name and a y value. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class BulletData {
 
+    // ------------------------------------------------------ factory
+
+    /** Creates a bullet data point. */
     @JsOverlay
     public static BulletData bulletData(String name, double y) {
-        BulletData data = new BulletData();
-        data.name = name;
-        data.y = y;
-        return data;
+        return Js.cast(JsPropertyMap.of("name", name, "y", y));
     }
 
-    public String name;
-    public double y;
+    // ------------------------------------------------------ api
+
+    /** Returns the name or {@code null} if this data point has no name. */
+    @JsOverlay
+    public final String name() {
+        Any name = Js.asPropertyMap(this).getAsAny("name");
+        return name != null ? name.asString() : null;
+    }
+
+    /** Returns the y value. */
+    @JsOverlay
+    public final double y() {
+        return Js.asPropertyMap(this).getAsAny("y").asDouble();
+    }
 }

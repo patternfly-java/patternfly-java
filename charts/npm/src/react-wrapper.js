@@ -13,51 +13,20 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { css, html, LitElement } from "lit";
 import React from "react";
 import { createRoot } from "react-dom/client";
 
-// ------------------------------------------------------ static helpers
+// ------------------------------------------------------ attributes
 
-// Parse attribute values to JS types
-export const parseAttrValue = (name, value) => {
-    if (value === "" || value === undefined || value === null) {
-        // boolean attribute presence => true
-        return true;
-    }
-    const trimmed = String(value).trim();
-    if (trimmed === "true") return true;
-    if (trimmed === "false") return false;
-    if (/^\d+(?:\.\d+)?$/.test(trimmed)) return Number(trimmed);
-    // JSON arrays or objects
-    if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
-        try {
-            return JSON.parse(trimmed);
-        } catch {
-            // fallthrough
-        }
-    }
-    return value;
-};
+const NUMBER = /^-?\d+(?:\.\d+)?$/;
 
-// Build props from attributes of an element
-const _buildPropsFromAttributes = (el) => {
-    const props = {};
-    for (const attr of el.attributes) {
-        const camel = _dashToCamel(attr.name);
-        // skip standard attributes not relevant to React props
-        if (camel === "class" || camel === "style") continue;
-        props[camel] = parseAttrValue(camel, attr.value);
-    }
-    return props;
-};
+// Attributes that are never turned into React props
+const IGNORED_ATTRIBUTES = new Set(["class", "id", "slot", "style"]);
 
-const _dashToCamel = (str) => str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-
-// Props we currently do not support because they expect React elements
-const disallowedProps = new Set([
+// Props that expect React elements and can't be set as attributes
+const DISALLOWED_PROPS = new Set([
     "containerComponent",
-    "desc",
+    "dataComponent",
     "events",
     "groupComponent",
     "labelComponent",
@@ -66,327 +35,297 @@ const disallowedProps = new Set([
     "titleComponent",
 ]);
 
-// ------------------------------------------------------ instance
-
-export class ReactWrapperElement extends LitElement {
-    static styles = css`
-        :host {
-            display: inline-block;
+/** Parses an attribute value to a boolean, number, JSON array or object, or string. */
+export const parseAttrValue = (value) => {
+    if (value === "" || value === undefined || value === null) {
+        // boolean attribute presence => true
+        return true;
+    }
+    const trimmed = String(value).trim();
+    if (trimmed === "true") return true;
+    if (trimmed === "false") return false;
+    if (NUMBER.test(trimmed)) return Number(trimmed);
+    if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+        try {
+            return JSON.parse(trimmed);
+        } catch {
+            // not JSON, use the string as is
         }
+    }
+    return value;
+};
 
-        .container {
-            width: 100%;
-            height: 100%;
+const dashToCamel = (str) => str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
+const propsFromAttributes = (el) => {
+    const props = {};
+    for (const attr of el.attributes) {
+        if (IGNORED_ATTRIBUTES.has(attr.name) || attr.name.startsWith("data-")) continue;
+        const name = dashToCamel(attr.name);
+        if (!DISALLOWED_PROPS.has(name)) {
+            props[name] = parseAttrValue(attr.value);
         }
-    `;
+    }
+    return props;
+};
+
+// ------------------------------------------------------ tree
+
+/**
+ * Builds the React element for a wrapper element and its nested wrapper elements. A nested element whose class is
+ * marked as container becomes the containerComponent prop of its parent, all other nested elements become children.
+ */
+export const buildReactElement = (el) => {
+    const props = el.reactProps();
+    const children = [];
+    for (const child of el.children) {
+        if (!(child instanceof ReactWrapperElement)) continue;
+        if (child.constructor.container) {
+            props.containerComponent = buildReactElement(child);
+        } else {
+            children.push(buildReactElement(child));
+        }
+    }
+    return React.createElement(el.reactComponent(), props, ...children);
+};
+
+// ------------------------------------------------------ element
+
+/**
+ * Base class for all chart elements. Each element maps to one PatternFly React chart component. Elements can be
+ * nested to mirror the composition of PatternFly React charts. The outermost element (the root) mounts the React root
+ * and renders the whole tree. Any change in the tree (attribute, property, child) re-renders the tree from the root, at
+ * most once per animation frame.
+ *
+ * Subclasses set the static field reactComponent and list their properties in the static field properties.
+ * Properties are meant for values that can't be expressed as attributes, like functions or structured data. Register
+ * a subclass with defineChartElement().
+ */
+export class ReactWrapperElement extends HTMLElement {
+    /** The PatternFly React component to render. */
+    static reactComponent = null;
+
+    /** Names of the properties forwarded as React props, in addition to the attributes. */
+    static properties = [];
+
+    /** Whether this element becomes the containerComponent of its parent instead of a child. */
+    static container = false;
 
     constructor() {
         super();
-        this._root = null;
-        this._container = null;
-        this._observer = null;
-        this._component = null;
-
-        // Common properties applicable to all React chart components that are
-        //  a) either complex attributes such as a function or structured (JSON) data or
-        //  b) trigger a re-render when changed.
-        this._categories = undefined; // string[]
-        this._data = undefined; // any | any[]
-        this._height = undefined; // number
-        this._labels = undefined; // (data: any) => string
-        this._legendData = undefined; // { name?: string; symbol?: { fill?: string; type?: string; }; }[]
-        this._legendOrientation = undefined; // string
-        this._legendPosition = undefined; // string
-        this._padding = undefined; // { top?: number; bottom?: number; left?: number; right?: number }
-        this._subTitle = undefined; // string
-        this._subTitlePosition = undefined; // string
-        this._themeColor = undefined; // string
-        this._title = undefined; // string
-        this._width = undefined; // number
-    }
-
-    // ------------------------------------------------------ render
-
-    createRenderRoot() {
-        // Use shadow root to encapsulate but allow React to mount inside
-        return super.createRenderRoot();
-    }
-
-    render() {
-        return html` <div class="container"></div>
-            <slot style="display: none;"></slot>`;
-    }
-
-    // Must be implemented by subclasses to return [ReactComponent, extraProps]
-    getReactComponent() {
-        throw new Error("getReactComponent() must be implemented by subclass");
-    }
-
-    // central render method for standalone and slotted elements.
-    _renderReact() {
-        if (!this._root) return;
-
-        const rawProps = _buildPropsFromAttributes(this);
-        const commonProps = this._commonProps();
-        const [Component, extraProps = {}] = this.getReactComponent();
-        const props = { ...rawProps, ...commonProps, ...extraProps };
-        for (const key of Object.keys(props)) {
-            if (disallowedProps.has(key)) delete props[key];
-        }
-
-        const children = this._getReactChildren();
-        this._root.render(React.createElement(Component, props, ...children));
-    }
-
-    _getReactChildren() {
-        const slot = this.renderRoot.querySelector("slot");
-        if (!slot) return [];
-
-        const assignedElements = slot.assignedElements();
-        const reactChildren = [];
-
-        for (const el of assignedElements) {
-            if (el instanceof ReactWrapperElement) {
-                const childRawProps = _buildPropsFromAttributes(el);
-                const childCommonProps = el._commonProps(); // Use child's common props, not parent's!
-                const [ChildComponent, childExtraProps = {}] = el.getReactComponent();
-                const childProps = { ...childRawProps, ...childCommonProps, ...childExtraProps };
-                for (const key of Object.keys(childProps)) {
-                    if (disallowedProps.has(key)) delete childProps[key];
-                }
-                reactChildren.push(React.createElement(ChildComponent, childProps));
-            }
-        }
-        return reactChildren;
+        this._props = {};
+        this._reactRoot = null;
+        this._mount = null;
+        this._frame = 0;
+        this._observedWidth = 0;
+        this._mutationObserver = null;
+        this._resizeObserver = null;
     }
 
     // ------------------------------------------------------ lifecycle
 
-    firstUpdated(_changedProperties) {
-        this._container = this.renderRoot.querySelector(".container");
-
-        // Check if this element is slotted into a parent that will handle rendering
-        const isSlotted = this._isSlottedChild();
-
-        if (isSlotted) {
-            // If slotted, DON'T create a React root - parent will handle rendering
-            this._observer = new MutationObserver(() => {
-                const parent = this.parentElement;
-                if (parent && parent instanceof ReactWrapperElement && parent._renderReact) {
-                    parent._renderReact();
-                }
-            });
-            this._observer.observe(this, { attributes: true });
+    connectedCallback() {
+        this._upgradeProperties();
+        if (this._parentWrapper()) {
+            this._unmount();
+            this._requestRender();
         } else {
-            // If standalone, create React root and render normally
-            this._root = createRoot(this._container);
-            this._observer = new MutationObserver(() => this._renderReact());
-            this._observer.observe(this, { attributes: true, childList: true, subtree: true });
-
-            // Listen to slot changes to re-render when children change
-            const slot = this.renderRoot.querySelector("slot");
-            if (slot) {
-                slot.addEventListener("slotchange", () => this._renderReact());
-            }
-            this._renderReact();
+            this._mountRoot();
         }
     }
 
     disconnectedCallback() {
-        if (this._observer) {
-            this._observer.disconnect();
-            this._observer = null;
+        this._unmount();
+    }
+
+    // ------------------------------------------------------ react
+
+    /** Returns the React component to render. */
+    reactComponent() {
+        return this.constructor.reactComponent;
+    }
+
+    /** Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. */
+    reactProps() {
+        const props = this._explicitProps();
+        if (this.isRoot() && props.width === undefined && this._observedWidth > 0) {
+            props.width = this._observedWidth;
         }
-        if (this._root) {
-            this._root.unmount();
-            this._root = null;
+        return props;
+    }
+
+    /** Whether this element mounts the React root, that is, it isn't nested inside another chart element. */
+    isRoot() {
+        return this._reactRoot !== null;
+    }
+
+    /** Renders the tree synchronously. Only applies to roots. */
+    renderNow() {
+        if (this._frame) {
+            cancelAnimationFrame(this._frame);
+            this._frame = 0;
         }
-        super.disconnectedCallback();
-    }
-
-    _isSlottedChild() {
-        // Check if this element's parent is also a ReactWrapperElement
-        const parent = this.parentElement;
-        return parent && parent instanceof ReactWrapperElement;
-    }
-
-    _notifyChange() {
-        const parent = this.parentElement;
-        if (parent && parent instanceof ReactWrapperElement && parent._renderReact) {
-            // If slotted, notify the parent to re-render
-            parent._renderReact();
-        } else if (this._renderReact) {
-            // If standalone, render self
-            this._renderReact();
+        if (this._reactRoot) {
+            // Victory scales the SVG to the width of its container. Limit the container to an explicit width, so that the
+            // chart doesn't grow beyond it.
+            const width = Number(this._explicitProps().width);
+            this._mount.style.maxWidth = width > 0 ? `${width}px` : "";
+            this._reactRoot.render(buildReactElement(this));
         }
     }
 
-    // ------------------------------------------------------ getters/setters
+    // ------------------------------------------------------ internal
 
-    get categories() {
-        return this._categories;
-    }
-
-    set categories(value) {
-        this._categories = value;
-        this._notifyChange();
-    }
-
-    get data() {
-        return this._data;
-    }
-
-    set data(value) {
-        this._data = value;
-        this._notifyChange();
-    }
-
-    get height() {
-        return this._height;
-    }
-
-    set height(value) {
-        this._height = value;
-        this._notifyChange();
-    }
-
-    get labels() {
-        return this._labels;
-    }
-
-    set labels(value) {
-        this._labels = value;
-        this._notifyChange();
-    }
-
-    get legendData() {
-        return this._legendData;
-    }
-
-    set legendData(value) {
-        this._legendData = value;
-        this._notifyChange();
-    }
-
-    get legendOrientation() {
-        return this._legendOrientation;
-    }
-
-    set legendOrientation(value) {
-        this._legendOrientation = value;
-        this._notifyChange();
-    }
-
-    get legendPosition() {
-        return this._legendPosition;
-    }
-
-    set legendPosition(value) {
-        this._legendPosition = value;
-        this._notifyChange();
-    }
-
-    get padding() {
-        return this._padding;
-    }
-
-    set padding(value) {
-        this._padding = value;
-        this._notifyChange();
-    }
-
-    get subTitle() {
-        return this._subTitle;
-    }
-
-    set subTitle(value) {
-        this._subTitle = value;
-        this._notifyChange();
-    }
-
-    get subTitlePosition() {
-        return this._subTitlePosition;
-    }
-
-    set subTitlePosition(value) {
-        this._subTitlePosition = value;
-        this._notifyChange();
-    }
-
-    get themeColor() {
-        return this._themeColor;
-    }
-
-    set themeColor(value) {
-        this._themeColor = value;
-        this._notifyChange();
-    }
-
-    get title() {
-        return this._title;
-    }
-
-    set title(value) {
-        this._title = value;
-        this._notifyChange();
-    }
-
-    get width() {
-        return this._width;
-    }
-
-    set width(value) {
-        this._width = value;
-        this._notifyChange();
-    }
-
-    _commonProps() {
-        const commonProps = {};
-        if (this._categories && typeof this._categories !== "string") {
-            commonProps.categories = this._categories;
-        } else if (this.getAttribute("categories")) {
-            commonProps.categories = parseAttrValue("categories", this.getAttribute("categories"));
+    _explicitProps() {
+        const props = propsFromAttributes(this);
+        for (const [name, value] of Object.entries(this._props)) {
+            if (value !== undefined && value !== null) {
+                props[name] = value;
+            }
         }
-        if (this._data && typeof this._data !== "string") {
-            commonProps.data = this._data;
-        } else if (this.getAttribute("data")) {
-            commonProps.data = parseAttrValue("data", this.getAttribute("data"));
+        return props;
+    }
+
+    _mountRoot() {
+        if (this._reactRoot) return;
+        if (!this.shadowRoot) {
+            // Light DOM children aren't rendered since there's no <slot>.
+            const shadow = this.attachShadow({ mode: "open" });
+            shadow.innerHTML = `<style>:host { display: block; } .container { width: 100%; height: 100%; }</style>
+                <div class="container"></div>`;
         }
-        if (this._height !== undefined) {
-            commonProps.height = Number(this._height);
+        this._mount = this.shadowRoot.querySelector(".container");
+        this._reactRoot = createRoot(this._mount);
+        // Nested elements upgraded before this element (e.g. because their custom element was defined first) mounted
+        // their own root. Now that this element is the root, they're nested.
+        for (const nested of this.querySelectorAll("*")) {
+            if (nested instanceof ReactWrapperElement && nested.isRoot()) {
+                nested._unmount();
+            }
         }
-        if (this._labels !== undefined) {
-            commonProps.labels = this._labels;
+        this._mutationObserver = new MutationObserver(() => this._scheduleRender());
+        this._mutationObserver.observe(this, { attributes: true, childList: true, subtree: true });
+        if (typeof ResizeObserver !== "undefined") {
+            this._resizeObserver = new ResizeObserver((entries) => {
+                for (const entry of entries) {
+                    this._onResize(entry.contentRect.width);
+                }
+            });
+            this._resizeObserver.observe(this);
         }
-        if (this._legendData && typeof this._legendData !== "string") {
-            commonProps.legendData = this._legendData;
-        } else if (this.getAttribute("legend-data")) {
-            commonProps.legendData = parseAttrValue("legend-data", this.getAttribute("legend-data"));
+        this._scheduleRender();
+    }
+
+    _unmount() {
+        if (this._frame) {
+            cancelAnimationFrame(this._frame);
+            this._frame = 0;
         }
-        if (this._legendOrientation !== undefined) {
-            commonProps.legendOrientation = this._legendOrientation;
+        this._mutationObserver?.disconnect();
+        this._mutationObserver = null;
+        this._resizeObserver?.disconnect();
+        this._resizeObserver = null;
+        if (this._reactRoot) {
+            const reactRoot = this._reactRoot;
+            this._reactRoot = null;
+            reactRoot.unmount();
         }
-        if (this._legendPosition !== undefined) {
-            commonProps.legendPosition = this._legendPosition;
+    }
+
+    _onResize(width) {
+        const rounded = Math.floor(width);
+        if (rounded !== this._observedWidth) {
+            this._observedWidth = rounded;
+            this._scheduleRender();
         }
-        if (this._padding !== undefined) {
-            commonProps.padding = this._padding;
+    }
+
+    _parentWrapper() {
+        for (let parent = this.parentElement; parent; parent = parent.parentElement) {
+            if (parent instanceof ReactWrapperElement) return parent;
         }
-        if (this._subTitle !== undefined) {
-            commonProps.subTitle = this._subTitle;
+        return null;
+    }
+
+    _rootWrapper() {
+        let root = this;
+        for (let parent = this._parentWrapper(); parent; parent = parent._parentWrapper()) {
+            root = parent;
         }
-        if (this._subTitlePosition !== undefined) {
-            commonProps.subTitlePosition = this._subTitlePosition;
+        return root;
+    }
+
+    _requestRender() {
+        this._rootWrapper()._scheduleRender();
+    }
+
+    _scheduleRender() {
+        if (!this._reactRoot || this._frame) return;
+        this._frame = requestAnimationFrame(() => {
+            this._frame = 0;
+            this.renderNow();
+        });
+    }
+
+    // Properties set before the element was upgraded shadow the accessors. Re-apply them.
+    _upgradeProperties() {
+        for (const name of this.constructor._allProperties()) {
+            if (Object.prototype.hasOwnProperty.call(this, name)) {
+                const value = this[name];
+                delete this[name];
+                this[name] = value;
+            }
         }
-        if (this._themeColor !== undefined) {
-            commonProps.themeColor = this._themeColor;
+    }
+
+    static _allProperties() {
+        const names = new Set();
+        for (let c = this; c && c !== ReactWrapperElement; c = Object.getPrototypeOf(c)) {
+            if (Object.prototype.hasOwnProperty.call(c, "properties")) {
+                c.properties.forEach((name) => names.add(name));
+            }
         }
-        if (this._title !== undefined) {
-            commonProps.title = this._title;
-        }
-        if (this._width !== undefined) {
-            commonProps.width = Number(this._width);
-        }
-        return commonProps;
+        return names;
     }
 }
+
+/**
+ * Defines accessors for the properties declared by the class (and its superclasses) and registers the custom element.
+ * A property change requests a re-render of the tree.
+ */
+export const defineChartElement = (tag, elementClass) => {
+    for (const name of elementClass._allProperties()) {
+        if (Object.prototype.hasOwnProperty.call(elementClass.prototype, name)) continue;
+        Object.defineProperty(elementClass.prototype, name, {
+            configurable: true,
+            enumerable: true,
+            get() {
+                return this._props[name];
+            },
+            set(value) {
+                this._props[name] = value;
+                this._requestRender();
+            },
+        });
+    }
+    if (!customElements.get(tag)) {
+        customElements.define(tag, elementClass);
+    }
+    return elementClass;
+};
+
+/** Properties shared by the PatternFly React chart components. */
+export const COMMON_PROPERTIES = [
+    "data",
+    "height",
+    "labels",
+    "legendData",
+    "legendOrientation",
+    "legendPosition",
+    "padding",
+    "subTitle",
+    "subTitlePosition",
+    "themeColor",
+    "title",
+    "width",
+];

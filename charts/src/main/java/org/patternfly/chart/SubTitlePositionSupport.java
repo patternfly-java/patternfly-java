@@ -13,19 +13,19 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package org.patternfly.chart.utilization;
+package org.patternfly.chart;
 
-import org.patternfly.chart.ChartElement;
-import org.patternfly.chart.Data;
-import org.patternfly.chart.Threshold;
+import org.jboss.elemento.IsElement;
+import org.jboss.elemento.TypedBuilder;
 
-import elemental2.core.JsArray;
-import jsinterop.annotations.JsPackage;
-import jsinterop.annotations.JsType;
+/**
+ * Capability interface for charts with a configurable subtitle position.
+ */
+public interface SubTitlePositionSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
 
-@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "HTMLElement")
-public class DonutThresholdElement extends ChartElement {
-
-    public JsArray<Data> data;
-    public JsArray<Threshold> thresholds;
+    /** Sets the position of the subtitle relative to the title. */
+    default B subTitlePosition(SubTitlePosition position) {
+        element().subTitlePosition = position.name().toLowerCase();
+        return that();
+    }
 }
