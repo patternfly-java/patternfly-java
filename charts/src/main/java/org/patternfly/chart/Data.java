@@ -15,6 +15,7 @@
  */
 package org.patternfly.chart;
 
+import elemental2.core.JsArray;
 import elemental2.core.JsDate;
 import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
@@ -72,8 +73,25 @@ public class Data {
         return create(x, y, name);
     }
 
+    /**
+     * Creates a named data point of a box plot with a string x value. The y value is the list of values the box plot
+     * summarizes. Without values, the box plot shows no data for this x value.
+     */
     @JsOverlay
-    private static Data create(Object x, double y, String name) {
+    public static Data data(String x, double[] y, String name) {
+        JsArray<Object> values = new JsArray<>();
+        if (y == null || y.length == 0) {
+            values.push((Object) null);
+        } else {
+            for (double value : y) {
+                values.push(value);
+            }
+        }
+        return create(x, values, name);
+    }
+
+    @JsOverlay
+    private static Data create(Object x, Object y, String name) {
         JsPropertyMap<Object> map = JsPropertyMap.of("x", x, "y", y);
         if (name != null) {
             map.set("name", name);
@@ -110,10 +128,49 @@ public class Data {
         return Values.asDate(x(this));
     }
 
-    /** Returns the y value. */
+    /** Returns the y value, or {@link Double#NaN} if the y value isn't a number, for example the values of a box plot. */
     @JsOverlay
     public final double y() {
-        return Js.asPropertyMap(this).getAsAny("y").asDouble();
+        return number(this, "y");
+    }
+
+    /** Returns the maximum value of a box plot data point, or {@link Double#NaN} for other data points. */
+    @JsOverlay
+    public final double max() {
+        return number(this, "_max");
+    }
+
+    /** Returns the median of a box plot data point, or {@link Double#NaN} for other data points. */
+    @JsOverlay
+    public final double median() {
+        return number(this, "_median");
+    }
+
+    /** Returns the minimum value of a box plot data point, or {@link Double#NaN} for other data points. */
+    @JsOverlay
+    public final double min() {
+        return number(this, "_min");
+    }
+
+    /** Returns the first quartile of a box plot data point, or {@link Double#NaN} for other data points. */
+    @JsOverlay
+    public final double q1() {
+        return number(this, "_q1");
+    }
+
+    /** Returns the third quartile of a box plot data point, or {@link Double#NaN} for other data points. */
+    @JsOverlay
+    public final double q3() {
+        return number(this, "_q3");
+    }
+
+    /**
+     * Returns whether this data point has the statistics of a box plot. The charts add the statistics to the data points
+     * passed to labels functions.
+     */
+    @JsOverlay
+    public final boolean isBoxPlot() {
+        return !Double.isNaN(median());
     }
 
     /**
@@ -131,6 +188,12 @@ public class Data {
     public final String name() {
         Any name = Js.asPropertyMap(this).getAsAny("name");
         return name != null ? name.asString() : null;
+    }
+
+    @JsOverlay
+    private static double number(Data data, String key) {
+        Any value = Js.asPropertyMap(data).getAsAny(key);
+        return value != null && "number".equals(Js.typeof(value)) ? value.asDouble() : Double.NaN;
     }
 
     @JsOverlay

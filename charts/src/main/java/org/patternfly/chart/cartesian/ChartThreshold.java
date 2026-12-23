@@ -52,6 +52,15 @@ public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThresh
         return this;
     }
 
+    /**
+     * Sets the name of the threshold. Use the name to link a legend entry to the threshold, for example in a legend
+     * tooltip.
+     */
+    public ChartThreshold name(String name) {
+        element().setAttribute("name", name);
+        return this;
+    }
+
     /** Sets the color of the line, for example a CSS custom property like {@code var(--my-color)}. */
     public ChartThreshold stroke(String color) {
         element().setAttribute("stroke", color);

@@ -20,6 +20,7 @@ import {
     ChartArea,
     ChartAxis,
     ChartBar,
+    ChartBoxPlot,
     ChartContainer,
     ChartCursorContainer,
     ChartGroup,
@@ -394,5 +395,30 @@ describe("threshold chart", () => {
         expect(buildReactElement(chart).props.legendComponent.props.itemsPerRow).toBe(4);
         chart.setAttribute("width", "400");
         expect(buildReactElement(chart).props.legendComponent.props.itemsPerRow).toBe(2);
+    });
+});
+
+describe("box plot chart", () => {
+    it("passes data and label attributes of a box plot", () => {
+        const chart = create("pfj-chart");
+        const boxPlot = create("pfj-chart-box-plot", {
+            name: "cats",
+            "min-labels": "",
+            "max-labels": "",
+            "label-orientation": "right",
+        });
+        boxPlot.data = [{ x: "2015", y: [1, 2, 3, 5] }];
+        chart.append(boxPlot);
+
+        const element = React.Children.only(buildReactElement(chart).props.children);
+
+        expect(element.type).toBe(ChartBoxPlot);
+        expect(element.props).toEqual({
+            name: "cats",
+            minLabels: true,
+            maxLabels: true,
+            labelOrientation: "right",
+            data: [{ x: "2015", y: [1, 2, 3, 5] }],
+        });
     });
 });

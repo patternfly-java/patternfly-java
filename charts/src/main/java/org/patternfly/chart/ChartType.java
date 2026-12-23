@@ -26,6 +26,8 @@ public enum ChartType {
 
     ChartBar("cba", "PF6/Chart/ChartBar"),
 
+    ChartBoxPlot("cbp", "PF6/Chart/ChartBoxPlot"),
+
     ChartBullet("cb", "PF6/Chart/ChartBullet"),
 
     ChartContainer("cc", "PF6/Chart/ChartContainer"),
