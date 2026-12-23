@@ -32,6 +32,8 @@ public class ChartElement extends HTMLElement {
     public JsArray<LegendData> legendData;
     public String legendOrientation;
     public String legendPosition;
+    public Domain maxDomain;
+    public Domain minDomain;
     public Padding padding;
     public String subTitle;
     public String subTitlePosition;

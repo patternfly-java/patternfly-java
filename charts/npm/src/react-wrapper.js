@@ -148,10 +148,15 @@ export class ReactWrapperElement extends HTMLElement {
     /** Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. */
     reactProps() {
         const props = this._explicitProps();
-        if (this.isRoot() && props.width === undefined && this._observedWidth > 0) {
+        if (this.isRoot() && props.width === undefined && this._observedWidth > 0 && this.acceptsObservedWidth(props)) {
             props.width = this._observedWidth;
         }
         return props;
+    }
+
+    /** Whether a root without explicit width uses the observed width. Subclasses can opt out depending on the props. */
+    acceptsObservedWidth(_props) {
+        return true;
     }
 
     /** Whether this element mounts the React root, that is, it isn't nested inside another chart element. */
@@ -191,7 +196,12 @@ export class ReactWrapperElement extends HTMLElement {
         if (!this.shadowRoot) {
             // Light DOM children aren't rendered since there's no <slot>.
             const shadow = this.attachShadow({ mode: "open" });
-            shadow.innerHTML = `<style>:host { display: block; } .container { width: 100%; height: 100%; }</style>
+            // --pfj-chart-svg-overflow: set to "visible" to let tooltips overflow the chart
+            shadow.innerHTML = `<style>
+                    :host { display: block; }
+                    .container { width: 100%; height: 100%; }
+                    .container svg { overflow: var(--pfj-chart-svg-overflow, hidden); }
+                </style>
                 <div class="container"></div>`;
         }
         this._mount = this.shadowRoot.querySelector(".container");

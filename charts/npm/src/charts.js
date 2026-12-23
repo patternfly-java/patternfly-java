@@ -20,14 +20,22 @@ import { ReactWrapperElement } from "./react-wrapper.js";
 // with instanceof, so it must be the actual base class of all chart elements.
 window.ChartElement = ReactWrapperElement;
 
+import "./components/pfj-chart-area.js";
 import "./components/pfj-chart-bullet.js";
+import "./components/pfj-chart-container.js";
 import "./components/pfj-chart-donut.js";
 import "./components/pfj-chart-donut-utilization.js";
 import "./components/pfj-chart-donut-threshold.js";
+import "./components/pfj-chart-group.js";
+import "./components/pfj-chart-label.js";
 import "./components/pfj-chart-pie.js";
 
+export { ChartAreaWebComponent } from "./components/pfj-chart-area.js";
 export { ChartBulletWebComponent } from "./components/pfj-chart-bullet.js";
+export { ChartContainerWebComponent } from "./components/pfj-chart-container.js";
 export { ChartDonutWebComponent } from "./components/pfj-chart-donut.js";
 export { ChartDonutUtilizationWebComponent } from "./components/pfj-chart-donut-utilization.js";
 export { ChartDonutThresholdWebComponent } from "./components/pfj-chart-donut-threshold.js";
+export { ChartGroupWebComponent } from "./components/pfj-chart-group.js";
+export { ChartLabelWebComponent } from "./components/pfj-chart-label.js";
 export { ChartPieWebComponent } from "./components/pfj-chart-pie.js";

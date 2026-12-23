@@ -26,5 +26,12 @@
     "route": "/charts/pie",
     "clazz": "org.patternfly.chart.pie.ChartPie",
     "summary": "A pie chart is commonly used to show percentages or proportional data."
+  },
+  "sparkline": {
+    "name": "sparkline",
+    "title": "Sparkline",
+    "route": "/charts/sparkline",
+    "clazz": "org.patternfly.chart.cartesian.ChartGroup",
+    "summary": "A sparkline chart is a small area chart without axes that shows the general trend of data over time."
   }
 }

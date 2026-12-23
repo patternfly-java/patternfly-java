@@ -22,6 +22,12 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class Padding {
 
+    /** Creates a padding with the same value for all sides. */
+    @JsOverlay
+    public static Padding padding(double all) {
+        return padding(all, all, all, all);
+    }
+
     @JsOverlay
     public static Padding padding(double top, double right, double bottom, double left) {
         Padding padding = new Padding();

@@ -30,13 +30,15 @@
  *     <li>Capability interfaces implemented by the charts that support them: {@link org.patternfly.chart.SizeSupport},
  *     {@link org.patternfly.chart.LegendSupport}, {@link org.patternfly.chart.LegendLayoutSupport},
  *     {@link org.patternfly.chart.ThemeSupport}, {@link org.patternfly.chart.TitleSupport},
- *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport}, and
+ *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport},
+ *     {@link org.patternfly.chart.DomainSupport}, and
  *     {@link org.patternfly.chart.AriaSupport}</li>
  *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an
  *     optional name</li>
  *     <li>{@link org.patternfly.chart.ChartThemeColor} - Theme color presets for charts</li>
  *     <li>{@link org.patternfly.chart.LegendPosition} and {@link org.patternfly.chart.LegendOrientation} - Legend
  *     placement</li>
+ *     <li>{@link org.patternfly.chart.Domain} - Domain boundaries, see {@link org.patternfly.chart.DomainSupport}</li>
  *     <li>{@link org.patternfly.chart.Padding} - Chart padding configuration</li>
  *     <li>{@link org.patternfly.chart.Threshold} - Threshold value definitions</li>
  * </ul>
@@ -52,6 +54,10 @@
  *     <li>{@link org.patternfly.chart.utilization.ChartDonutThreshold} - Donut threshold charts with warning and danger
  *     levels</li>
  * </ul>
+ * <p>
+ * Axis-based charts are composed of the building blocks in {@link org.patternfly.chart.cartesian}. For example, a sparkline
+ * is a {@link org.patternfly.chart.cartesian.ChartGroup} with a {@link org.patternfly.chart.cartesian.ChartArea} and a
+ * voronoi {@link org.patternfly.chart.cartesian.ChartContainer}.
  *
  * <h2>Quick Start</h2>
  * <p>

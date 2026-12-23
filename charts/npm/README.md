@@ -8,10 +8,14 @@ The package is a prerequisite if you want to use charts in [PatternFly Java](htt
 
 The following web components are available:
 
+- `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
+- `<pfj-chart-container>` → `ChartContainer` or `ChartVoronoiContainer`, depending on the `type` attribute (`container` (default) or `voronoi`)
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
 - `<pfj-chart-donut-threshold>` → [`ChartDonutThreshold`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-threshold-examples)
 - `<pfj-chart-donut-utilization>` → [`ChartDonutUtilization`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-examples)
+- `<pfj-chart-group>` → `ChartGroup`
+- `<pfj-chart-label>` → `ChartLabel`
 - `<pfj-chart-pie>` → [`ChartPie`](https://www.patternfly.org/charts/pie-chart)
 
 ## Installation
@@ -35,7 +39,9 @@ Each web component maps to exactly one PatternFly React chart component. Element
 - **Root:** the outermost chart element mounts the React root and renders the whole tree into its shadow root. Nested chart elements don't render anything themselves.
 - **Attributes and properties:** attributes are turned into props, using the camel case name (`sub-title` → `subTitle`). Values are parsed as booleans, numbers, or JSON arrays and objects where possible. Functions such as `labels` and structured data can always be set as properties. Properties take precedence over attributes.
 - **Re-rendering:** any change in the tree (attribute, property, or child element) re-renders the tree from the root, at most once per animation frame.
+- **Containers:** a `<pfj-chart-container>` nested inside another chart element becomes its `containerComponent`, for example a voronoi container for tooltips. On its own, it renders its children, for example a `<pfj-chart-label>` as caption.
 - **Responsive:** without an explicit `width`, a root chart adapts its width to the width of its container. Charts are block elements.
+- **Overflow:** set the CSS custom property `--pfj-chart-svg-overflow: visible` on a chart to let tooltips overflow the chart.
 
 The HTML attribute `title` also shows a native browser tooltip. Set the title as a property to avoid that.
 
@@ -76,6 +82,25 @@ The HTML attribute `title` also shows a native browser tooltip. Set the title as
         cdu.data = { x: "Storage capacity", y: current };
         cdu.title = `${current}%`;
     }, 1000);
+</script>
+```
+
+### Sparkline
+
+A sparkline is a group with an area and a voronoi container, without axes:
+
+```html
+<pfj-chart-group id="sparkline" aria-title="Sparkline chart example" height="100" width="400" padding="0">
+    <pfj-chart-container type="voronoi" constrain-to-visible-area></pfj-chart-container>
+    <pfj-chart-area
+        data='[{"name":"Cats","x":"2015","y":3},{"name":"Cats","x":"2016","y":4},{"name":"Cats","x":"2017","y":8}]'
+    ></pfj-chart-area>
+</pfj-chart-group>
+
+<script type="module">
+    const sparkline = document.getElementById("sparkline");
+    sparkline.maxDomain = { y: 9 };
+    sparkline.querySelector("pfj-chart-container").labels = ({ datum }) => `${datum.name}: ${datum.y}`;
 </script>
 ```
 
