@@ -21,6 +21,7 @@ import org.patternfly.chart.ChartType;
 import org.patternfly.chart.DomainSupport;
 import org.patternfly.chart.LegendItemsPerRowSupport;
 import org.patternfly.chart.LegendSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 
@@ -61,8 +62,10 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 public class Chart extends BaseChart<CartesianChartElement, Chart> implements
         AriaSupport<CartesianChartElement, Chart>,
         DomainSupport<CartesianChartElement, Chart>,
+        HorizontalSupport<CartesianChartElement, Chart>,
         LegendItemsPerRowSupport<CartesianChartElement, Chart>,
         LegendSupport<CartesianChartElement, Chart>,
+        PaddingSupport<CartesianChartElement, Chart>,
         SizeSupport<CartesianChartElement, Chart>,
         ThemeSupport<CartesianChartElement, Chart> {
 
@@ -124,7 +127,7 @@ public class Chart extends BaseChart<CartesianChartElement, Chart> implements
 
     /** Sets the container of this chart. A chart has at most one container: an existing container is replaced. */
     public Chart addContainer(ChartContainer container) {
-        ChartContainer.replaceContainer(element(), container);
+        replaceChild(container.element());
         return this;
     }
 

@@ -24,6 +24,7 @@ import org.patternfly.chart.Data;
 import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.SubTitlePositionSupport;
 import org.patternfly.chart.ThemeSupport;
@@ -45,6 +46,7 @@ public class ChartDonut extends BaseChart<ChartDonutElement, ChartDonut> impleme
         DataSupport<ChartDonutElement, ChartDonut>,
         LabelsSupport<ChartDonutElement, ChartDonut, Data>,
         LegendSupport<ChartDonutElement, ChartDonut>,
+        PaddingSupport<ChartDonutElement, ChartDonut>,
         SizeSupport<ChartDonutElement, ChartDonut>,
         SubTitlePositionSupport<ChartDonutElement, ChartDonut>,
         ThemeSupport<ChartDonutElement, ChartDonut>,

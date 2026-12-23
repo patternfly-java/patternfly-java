@@ -17,6 +17,7 @@ package org.patternfly.chart;
 
 import elemental2.core.JsArray;
 import elemental2.dom.HTMLElement;
+import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
@@ -44,4 +45,14 @@ public class ChartElement extends HTMLElement {
     public String themeColor;
     public String title;
     public double width;
+
+    /** Sets the attribute to the given value or removes the attribute if the value is {@code null}. */
+    @JsOverlay
+    public final void setOrRemoveAttribute(String name, String value) {
+        if (value != null) {
+            setAttribute(name, value);
+        } else {
+            removeAttribute(name);
+        }
+    }
 }

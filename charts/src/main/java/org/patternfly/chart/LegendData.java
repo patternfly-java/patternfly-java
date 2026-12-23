@@ -15,6 +15,7 @@
  */
 package org.patternfly.chart;
 
+import elemental2.core.JsArray;
 import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
@@ -40,6 +41,24 @@ public class LegendData {
         LegendData legendData = legendData(name);
         legendData.childName = childName;
         return legendData;
+    }
+
+    /** Creates legend entries with the given names. */
+    @JsOverlay
+    public static JsArray<LegendData> legend(String... names) {
+        JsArray<LegendData> array = new JsArray<>();
+        if (names != null) {
+            for (String name : names) {
+                array.push(legendData(name));
+            }
+        }
+        return array;
+    }
+
+    /** Collects the given legend entries in an array. */
+    @JsOverlay
+    public static JsArray<LegendData> legend(LegendData... legend) {
+        return legend != null ? JsArray.of(legend) : new JsArray<>();
     }
 
     /** Sets the type of the symbol of this legend entry, for example {@code "dash"} for a dashed series. */

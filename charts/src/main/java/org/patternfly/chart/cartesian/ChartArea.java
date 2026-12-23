@@ -29,6 +29,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/area-chart">PatternFly area chart</a>
  */
 public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> implements
+        InterpolationSupport<ChartAreaElement, ChartArea>,
         SeriesSupport<ChartAreaElement, ChartArea> {
 
     // ------------------------------------------------------ factory
@@ -44,12 +45,6 @@ public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> implements
     }
 
     // ------------------------------------------------------ builder
-
-    /** Sets the interpolation between the data points. */
-    public ChartArea interpolation(Interpolation interpolation) {
-        element().setAttribute("interpolation", interpolation.name());
-        return this;
-    }
 
     @Override
     public ChartArea that() {
