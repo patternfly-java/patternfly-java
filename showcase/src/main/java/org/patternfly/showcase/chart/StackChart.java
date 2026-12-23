@@ -226,7 +226,7 @@ public class StackChart extends SnippetPage {
                 // @code-start:stack-multi-color-unordered
                 div().style("height: 225px;")
                         .add(chart()
-                                .ariaTitle("Area chart example")
+                                .ariaTitle("Stack chart example")
                                 .ariaDesc("Average number of pets")
                                 .legendData(legendData("Cats", "cats"), legendData("Dogs", "dogs"),
                                         legendData("Birds", "birds"))

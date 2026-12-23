@@ -81,7 +81,7 @@ public class ScatterChart extends SnippetPage {
                 // @code-start:scatter-line
                 div().style("height: 275px;")
                         .add(chart()
-                                .ariaTitle("Line chart example")
+                                .ariaTitle("Scatter chart with line example")
                                 .ariaDesc("Average number of pets")
                                 .legendData("Cats", "Dogs", "Birds", "Mice")
                                 .legendPosition(bottomLeft)
@@ -133,7 +133,7 @@ public class ScatterChart extends SnippetPage {
                 // @code-start:scatter-area
                 div().style("height: 250px;")
                         .add(chart()
-                                .ariaTitle("Area chart example")
+                                .ariaTitle("Scatter chart with area example")
                                 .ariaDesc("Average number of pets")
                                 .legendData("Cats", "Dogs", "Birds")
                                 .legendPosition(bottomLeft)

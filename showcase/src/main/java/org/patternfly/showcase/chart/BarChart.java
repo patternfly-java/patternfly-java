@@ -275,8 +275,8 @@ public class BarChart extends SnippetPage {
             }
             return div().style("height: 400px; width: 450px;")
                     .add(chart()
-                            .ariaTitle("Bar chart example")
-                            .ariaDesc("Average number of pets")
+                            .ariaTitle("Alerts timeline chart example")
+                            .ariaDesc("Alerts by severity over time")
                             .domainPadding(Range.xy(20, 20, 20, 20))
                             .legendData(legendData("Danger").symbolFill(globalColorStatusDanger100.var),
                                     legendData("Info").symbolFill(globalColorStatusInfo100.var),
