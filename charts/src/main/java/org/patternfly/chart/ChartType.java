@@ -44,6 +44,8 @@ public enum ChartType {
 
     ChartPie("cp", "PF6/Chart/ChartPie"),
 
+    ChartScatter("csc", "PF6/Chart/ChartScatter"),
+
     ChartStack("cs", "PF6/Chart/ChartStack");
 
     public final String id;

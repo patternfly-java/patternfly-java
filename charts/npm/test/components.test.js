@@ -26,6 +26,7 @@ import {
     ChartLabel,
     ChartLegendTooltip,
     ChartLine,
+    ChartScatter,
     ChartStack,
     ChartTooltip,
     ChartVoronoiContainer,
@@ -339,5 +340,25 @@ describe("stack chart", () => {
         const children = React.Children.toArray(buildReactElement(stack).props.children);
 
         expect(children.map((child) => child.type)).toEqual([ChartArea, ChartArea]);
+    });
+});
+
+describe("scatter chart", () => {
+    it("builds a group of scatter series next to a group of lines", () => {
+        const chart = create("pfj-chart");
+        const scatterGroup = create("pfj-chart-group");
+        const scatter = create("pfj-chart-scatter", { name: "scatter-0" });
+        scatter.data = [{ x: "2015", y: 1 }];
+        scatterGroup.append(scatter);
+        const lineGroup = create("pfj-chart-group");
+        lineGroup.append(create("pfj-chart-line", { name: "line-0" }));
+        chart.append(scatterGroup, lineGroup);
+
+        const [first, second] = React.Children.toArray(buildReactElement(chart).props.children);
+
+        const scatterElement = React.Children.only(first.props.children);
+        expect(scatterElement.type).toBe(ChartScatter);
+        expect(scatterElement.props).toEqual({ name: "scatter-0", data: [{ x: "2015", y: 1 }] });
+        expect(React.Children.only(second.props.children).type).toBe(ChartLine);
     });
 });
