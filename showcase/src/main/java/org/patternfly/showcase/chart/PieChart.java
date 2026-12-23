@@ -83,7 +83,7 @@ public class PieChart extends SnippetPage {
                 // @code-end:pie-mc
         ));
 
-        addSnippet(new Snippet("pie-custom-cs", "Custom color scale with right aligned legend",
+        addSnippet(new Snippet("pie-custom-cs", "Custom color scale",
                 code("pie-custom-cs"), () ->
                 // @code-start:pie-custom-cs
                 div().style("height: 230px; width: 450px;")

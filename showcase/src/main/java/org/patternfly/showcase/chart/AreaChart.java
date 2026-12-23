@@ -165,7 +165,8 @@ public class AreaChart extends SnippetPage {
                 // @code-end:area-multi-color
         ));
 
-        startApiDocs(Chart.class);
+        startApiDocs(ChartArea.class);
+        addApiDoc(ChartArea.class, chart);
         addApiDoc(Chart.class, chart);
         addApiDoc(ChartAxis.class, chart);
         addApiDoc(ChartGroup.class, chart);

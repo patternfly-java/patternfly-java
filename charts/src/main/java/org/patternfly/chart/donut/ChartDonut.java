@@ -37,7 +37,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 /**
  * A donut chart displays proportional data as segments of a ring, with an optional title and subtitle in the center.
  *
- * @see <a href="https://www.patternfly.org/charts/donut-chart">https://www.patternfly.org/charts/donut-chart</a>
+ * @see <a href="https://www.patternfly.org/charts/donut-chart">PatternFly donut chart</a>
  */
 public class ChartDonut extends BaseChart<ChartDonutElement, ChartDonut> implements
         AriaSupport<ChartDonutElement, ChartDonut>,

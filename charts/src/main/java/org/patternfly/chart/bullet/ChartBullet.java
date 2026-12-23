@@ -61,7 +61,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *         .width(600);
  *}
  *
- * @see <a href="https://www.patternfly.org/charts/bullet-chart">https://www.patternfly.org/charts/bullet-chart</a>
+ * @see <a href="https://www.patternfly.org/charts/bullet-chart">PatternFly bullet chart</a>
  */
 public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> implements
         AriaSupport<ChartBulletElement, ChartBullet>,
@@ -108,31 +108,37 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
         return this;
     }
 
+    /** Sets the data points of the comparative error measures, for example an error limit. */
     public ChartBullet comparativeErrorMeasureData(BulletData... data) {
         element().comparativeErrorMeasureData = bulletData(data);
         return this;
     }
 
+    /** Sets the legend entries of the comparative error measures using the given names. */
     public ChartBullet comparativeErrorMeasureLegendData(String... names) {
         element().comparativeErrorMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
+    /** Sets the legend entries of the comparative error measures. */
     public ChartBullet comparativeErrorMeasureLegendData(LegendData... legend) {
         element().comparativeErrorMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
+    /** Sets the data points of the comparative warning measures, for example a warning limit. */
     public ChartBullet comparativeWarningMeasureData(BulletData... data) {
         element().comparativeWarningMeasureData = bulletData(data);
         return this;
     }
 
+    /** Sets the legend entries of the comparative warning measures using the given names. */
     public ChartBullet comparativeWarningMeasureLegendData(String... names) {
         element().comparativeWarningMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
+    /** Sets the legend entries of the comparative warning measures. */
     public ChartBullet comparativeWarningMeasureLegendData(LegendData... legend) {
         element().comparativeWarningMeasureLegendData = LegendData.legend(legend);
         return this;
@@ -171,46 +177,55 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
         return this;
     }
 
+    /** Sets the data points of the primary measures shown as dots. */
     public ChartBullet primaryDotMeasureData(BulletData... data) {
         element().primaryDotMeasureData = bulletData(data);
         return this;
     }
 
+    /** Sets the legend entries of the primary dot measures using the given names. */
     public ChartBullet primaryDotMeasureLegendData(String... names) {
         element().primaryDotMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
+    /** Sets the legend entries of the primary dot measures. */
     public ChartBullet primaryDotMeasureLegendData(LegendData... legend) {
         element().primaryDotMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
+    /** Sets the data points of the primary measures shown as segmented bars. */
     public ChartBullet primarySegmentedMeasureData(BulletData... data) {
         element().primarySegmentedMeasureData = bulletData(data);
         return this;
     }
 
+    /** Sets the legend entries of the primary segmented measures using the given names. */
     public ChartBullet primarySegmentedMeasureLegendData(String... names) {
         element().primarySegmentedMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
+    /** Sets the legend entries of the primary segmented measures. */
     public ChartBullet primarySegmentedMeasureLegendData(LegendData... legend) {
         element().primarySegmentedMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
+    /** Sets the data points of the qualitative ranges, shown as bars behind the measures. */
     public ChartBullet qualitativeRangeData(BulletData... data) {
         element().qualitativeRangeData = bulletData(data);
         return this;
     }
 
+    /** Sets the legend entries of the qualitative ranges using the given names. */
     public ChartBullet qualitativeRangeLegendData(String... names) {
         element().qualitativeRangeLegendData = LegendData.legend(names);
         return this;
     }
 
+    /** Sets the legend entries of the qualitative ranges. */
     public ChartBullet qualitativeRangeLegendData(LegendData... legend) {
         element().qualitativeRangeLegendData = LegendData.legend(legend);
         return this;

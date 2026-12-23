@@ -18,6 +18,7 @@ package org.patternfly.chart;
 import jsinterop.annotations.JsFunction;
 import jsinterop.base.Any;
 
+/** A function that returns a text for a data point, for example the labels of the data points or the tooltips. */
 @JsFunction
 @FunctionalInterface
 public interface LabelsFn {

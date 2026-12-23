@@ -20,6 +20,9 @@ import org.jboss.elemento.TypedBuilder;
 
 /**
  * Capability interface for charts with a theme color.
+ *
+ * @param <E> the type of the chart element
+ * @param <B> the type of the chart (builder)
  */
 public interface ThemeSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
 

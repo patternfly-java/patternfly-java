@@ -15,6 +15,7 @@
  */
 package org.patternfly.chart;
 
+/** The orientation of the legend entries: horizontal (in a row) or vertical (in a column). */
 public enum LegendOrientation {
 
     horizontal, vertical

@@ -25,9 +25,9 @@
  * {@link org.patternfly.chart.bullet.BulletData#bulletData(String, double)} to create data points:
  * <p>
  * {@snippet :
- * import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
  * import static org.patternfly.chart.Domain.y;
  * import static org.patternfly.chart.bullet.BulletData.bulletData;
+ * import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
  *
  * ChartBullet chart = chartBullet()
  *         .ariaTitle("Bullet chart example")

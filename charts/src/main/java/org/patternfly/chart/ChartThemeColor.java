@@ -15,6 +15,7 @@
  */
 package org.patternfly.chart;
 
+/** The theme colors of the charts, for example blue or multi-colored. */
 public enum ChartThemeColor {
 
     blue("blue"),

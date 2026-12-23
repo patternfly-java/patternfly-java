@@ -19,6 +19,7 @@ import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
+/** The padding between the edges of a chart and its data area, in pixels. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class Padding {
 

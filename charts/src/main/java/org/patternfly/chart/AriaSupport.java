@@ -24,6 +24,9 @@ import static org.patternfly.core.Aria.title;
 
 /**
  * Capability interface for charts with an accessible title and description.
+ *
+ * @param <E> the type of the chart element
+ * @param <B> the type of the chart (builder)
  */
 public interface AriaSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends
         ElementAttributeMethods<E, B>,

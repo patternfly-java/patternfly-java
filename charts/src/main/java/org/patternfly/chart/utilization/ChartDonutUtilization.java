@@ -71,11 +71,13 @@ public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElemen
 
     // ------------------------------------------------------ builder
 
+    /** Sets the utilization: the x value is the name, the y value the percentage. */
     public ChartDonutUtilization data(Data data) {
         element().data = data;
         return this;
     }
 
+    /** Sets the thresholds as percentages: the color of the utilization changes when it reaches a threshold. */
     public ChartDonutUtilization thresholds(double... thresholds) {
         JsArray<Threshold> array = new JsArray<>();
         if (thresholds != null) {
@@ -87,6 +89,7 @@ public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElemen
         return this;
     }
 
+    /** Sets the thresholds: the color of the utilization changes when it reaches a threshold. */
     public ChartDonutUtilization thresholds(Threshold... thresholds) {
         element().thresholds = thresholds != null ? JsArray.of(thresholds) : new JsArray<>();
         return this;

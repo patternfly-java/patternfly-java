@@ -19,6 +19,7 @@ import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
+/** A threshold of a donut utilization chart: the value at which the color of the utilization changes. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class Threshold {
 

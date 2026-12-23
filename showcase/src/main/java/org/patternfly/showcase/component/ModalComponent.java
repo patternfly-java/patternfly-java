@@ -96,8 +96,8 @@ public class ModalComponent extends SnippetPage {
         }));
 
         addSnippet(new Snippet("modal-scrollable", "Scrollable modals",
-                code("modal-basic"), () -> {
-            // @code-start:modal-basic
+                code("modal-scrollable"), () -> {
+            // @code-start:modal-scrollable
             Modal modal = modal()
                     .size(sm)
                     .attr(tabindex, 0)
@@ -118,7 +118,7 @@ public class ModalComponent extends SnippetPage {
             return div()
                     .add(button("Show modal").primary().onClick((event, component1) -> modal.open()))
                     .element();
-            // @code-end:modal-basic
+            // @code-end:modal-scrollable
         }));
 
         addSnippet(new Snippet("modal-static-description", "With a static description",
