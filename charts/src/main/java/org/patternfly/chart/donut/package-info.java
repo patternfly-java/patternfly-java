@@ -21,22 +21,22 @@
  *
  * <h2>Usage</h2>
  * <p>
- * Use the {@link org.patternfly.chart.donut.Donut#donut()} factory method to create a donut chart:
+ * Use the {@link org.patternfly.chart.donut.ChartDonut#chartDonut()} factory method to create a donut chart:
  * <p>
  * {@snippet :
  * import static org.patternfly.chart.Data.data;
  * import static org.patternfly.chart.LegendOrientation.vertical;
  * import static org.patternfly.chart.LegendPosition.right;
  * import static org.patternfly.chart.Padding.padding;
- * import static org.patternfly.chart.donut.Donut.donut;
+ * import static org.patternfly.chart.donut.ChartDonut.chartDonut;
  *
- * Donut chart = donut()
+ * ChartDonut chart = chartDonut()
  *         .title("100")
  *         .subTitle("Pets")
  *         .ariaTitle("Donut chart example")
  *         .ariaDesc("Average number of pets")
  *         .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
- *         .labels(data -> data.x + ": " + data.y + "%")
+ *         .labels(data -> data.xAsString() + ": " + data.y() + "%")
  *         .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
  *         .legendOrientation(vertical)
  *         .legendPosition(right)
@@ -45,6 +45,6 @@
  *}
  *
  * @see <a href="https://www.patternfly.org/charts/donut-chart">PatternFly Donut Chart</a>
- * @see org.patternfly.chart.donut.Donut
+ * @see org.patternfly.chart.donut.ChartDonut
  */
 package org.patternfly.chart.donut;

@@ -16,7 +16,7 @@
 package org.patternfly.showcase.chart;
 
 import org.jboss.elemento.router.Route;
-import org.patternfly.chart.pie.Pie;
+import org.patternfly.chart.pie.ChartPie;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
@@ -28,7 +28,7 @@ import static org.patternfly.chart.LegendOrientation.vertical;
 import static org.patternfly.chart.LegendPosition.bottom;
 import static org.patternfly.chart.LegendPosition.right;
 import static org.patternfly.chart.Padding.padding;
-import static org.patternfly.chart.pie.Pie.pie;
+import static org.patternfly.chart.pie.ChartPie.chartPie;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
 import static org.patternfly.showcase.Code.code;
 import static org.patternfly.showcase.Data.charts;
@@ -47,14 +47,12 @@ public class PieChart extends SnippetPage {
                 code("pie-basic"), () ->
                 // @code-start:pie-basic
                 div().style("height: 230px; width: 350px;")
-                        .add(pie()
-                                .title("100")
-                                .subTitle("Pets")
+                        .add(chartPie()
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55),
                                         data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendPosition(right)
                                 .legendOrientation(vertical)
@@ -69,12 +67,12 @@ public class PieChart extends SnippetPage {
                 code("pie-mc"), () ->
                 // @code-start:pie-mc
                 div().style("height: 275px; width: 300px;")
-                        .add(pie()
+                        .add(chartPie()
                                 .ariaTitle("Pie chart example")
                                 .ariaDesc("Pie chart with multi-color theme and bottom legend")
                                 .data(data("Cats", 35), data("Dogs", 55),
                                         data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendPosition(bottom)
                                 .padding(padding(20, 20, 80, 20))
@@ -89,12 +87,12 @@ public class PieChart extends SnippetPage {
                 code("pie-custom-cs"), () ->
                 // @code-start:pie-custom-cs
                 div().style("height: 230px; width: 450px;")
-                        .add(pie()
+                        .add(chartPie()
                                 .ariaTitle("Pie chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Sky", 38), data("Shady side of pyramid", 7),
                                         data("Sunny side of pyramid", 17), data("Sky", 38))
-                                .labels(data -> data.x)
+                                .labels(data -> data.xAsString())
                                 .legendData("Sky", "Shady side of pyramid", "Sunny side of pyramid")
                                 .legendOrientation(vertical)
                                 .legendPosition(right)
@@ -111,7 +109,7 @@ public class PieChart extends SnippetPage {
                 // @code-end:pie-custom-cs
         ));
 
-        startApiDocs(Pie.class);
-        addApiDoc(Pie.class, chart);
+        startApiDocs(ChartPie.class);
+        addApiDoc(ChartPie.class, chart);
     }
 }

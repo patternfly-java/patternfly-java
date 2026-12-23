@@ -13,33 +13,12 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { parseAttrValue, ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartDonutUtilization } from "@patternfly/react-charts/victory";
 
 export class ChartDonutUtilizationWebComponent extends ReactWrapperElement {
-    constructor() {
-        super();
-        this._thresholds = undefined;
-    }
-
-    getReactComponent() {
-        const extraProps = {};
-        if (this._thresholds && typeof this._thresholds !== "string") {
-            extraProps.thresholds = this._thresholds;
-        } else if (this.getAttribute("thresholds")) {
-            extraProps.thresholds = parseAttrValue("thresholds", this.getAttribute("thresholds"));
-        }
-        return [ChartDonutUtilization, extraProps];
-    }
-
-    get thresholds() {
-        return this._thresholds;
-    }
-
-    set thresholds(value) {
-        this._thresholds = value;
-        this._notifyChange();
-    }
+    static reactComponent = ChartDonutUtilization;
+    static properties = [...COMMON_PROPERTIES, "thresholds"];
 }
 
-customElements.define("pfj-chart-donut-utilization", ChartDonutUtilizationWebComponent);
+defineChartElement("pfj-chart-donut-utilization", ChartDonutUtilizationWebComponent);

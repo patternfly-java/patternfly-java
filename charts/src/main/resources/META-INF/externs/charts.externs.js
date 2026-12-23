@@ -27,45 +27,42 @@
 // ------------------------------------------------------ elements (a-z)
 
 /** @constructor */
-function BulletElement() {
+function ChartBulletElement() {
 }
 
 /** @type {!Array<!BulletData>} */
-BulletElement.prototype.comparativeErrorMeasureData;
+ChartBulletElement.prototype.comparativeErrorMeasureData;
 
 /** @type {!Array<!LegendData>} */
-BulletElement.prototype.comparativeErrorMeasureLegendData;
+ChartBulletElement.prototype.comparativeErrorMeasureLegendData;
 
 /** @type {!Array<!BulletData>} */
-BulletElement.prototype.comparativeWarningMeasureData;
+ChartBulletElement.prototype.comparativeWarningMeasureData;
 
 /** @type {!Array<!LegendData>} */
-BulletElement.prototype.comparativeWarningMeasureLegendData;
+ChartBulletElement.prototype.comparativeWarningMeasureLegendData;
 
 /** @type {!Array<!BulletData>} */
-BulletElement.prototype.primaryDotMeasureData;
+ChartBulletElement.prototype.primaryDotMeasureData;
 
 /** @type {!Array<!LegendData>} */
-BulletElement.prototype.primaryDotMeasureLegendData;
+ChartBulletElement.prototype.primaryDotMeasureLegendData;
 
 /** @type {!Array<!BulletData>} */
-BulletElement.prototype.primarySegmentedMeasureData;
+ChartBulletElement.prototype.primarySegmentedMeasureData;
 
 /** @type {!Array<!LegendData>} */
-BulletElement.prototype.primarySegmentedMeasureLegendData;
+ChartBulletElement.prototype.primarySegmentedMeasureLegendData;
 
 /** @type {!Array<!BulletData>} */
-BulletElement.prototype.qualitativeRangeData;
+ChartBulletElement.prototype.qualitativeRangeData;
 
 /** @type {!Array<!LegendData>} */
-BulletElement.prototype.qualitativeRangeLegendData;
+ChartBulletElement.prototype.qualitativeRangeLegendData;
 
 /** @constructor */
 function ChartElement() {
 }
-
-/** @type {!Array<string>} */
-ChartElement.prototype.categories;
 
 /** @type {number} */
 ChartElement.prototype.height;
@@ -101,31 +98,39 @@ ChartElement.prototype.title;
 ChartElement.prototype.width;
 
 /** @constructor */
-function DonutElement() {
+function ChartDonutElement() {
 }
 
 /** @type {!Array<!Data>} */
-DonutElement.prototype.data;
+ChartDonutElement.prototype.data;
 
 /** @constructor */
-function DonutThresholdElement() {
+function ChartDonutThresholdElement() {
 }
 
 /** @type {!Array<!Data>} */
-DonutThresholdElement.prototype.data;
-
-/** @type {!Array<!Threshold>} */
-DonutThresholdElement.prototype.thresholds;
+ChartDonutThresholdElement.prototype.data;
 
 /** @constructor */
-function DonutUtilizationElement() {
+function ChartDonutUtilizationElement() {
 }
 
 /** @type {!Data} */
-DonutUtilizationElement.prototype.data;
+ChartDonutUtilizationElement.prototype.data;
 
 /** @type {!Array<!Threshold>} */
-DonutUtilizationElement.prototype.thresholds;
+ChartDonutUtilizationElement.prototype.thresholds;
+
+
+/** @constructor */
+function ChartPieElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartPieElement.prototype.data;
+
+/** @type {!Array<string>} */
+ChartPieElement.prototype.colorScale;
 
 
 // ------------------------------------------------------ data classes (a-z)
@@ -144,11 +149,14 @@ BulletData.prototype.y;
 function Data() {
 }
 
-/** @type {string} */
+/** @type {*} */
 Data.prototype.x;
 
 /** @type {number} */
 Data.prototype.y;
+
+/** @type {string} */
+Data.prototype.name;
 
 /** @constructor */
 function LegendData() {

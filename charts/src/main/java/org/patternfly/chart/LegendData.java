@@ -15,11 +15,21 @@
  */
 package org.patternfly.chart;
 
+import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
+/** A legend entry with a name and an optional symbol. */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
 public class LegendData {
+
+    /** Creates a legend entry with the given name. */
+    @JsOverlay
+    public static LegendData legendData(String name) {
+        LegendData legendData = new LegendData();
+        legendData.name = name;
+        return legendData;
+    }
 
     public String name;
     public LegendDataSymbol symbol;

@@ -22,3 +22,19 @@ jobs:
       - run: $MVN install
         working-directory: bom
       - run: $MVN verify -P check,showcase -DskipJ2CL
+
+  charts:
+    name: Test Charts
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: charts/npm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm run build

@@ -13,33 +13,12 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { parseAttrValue, ReactWrapperElement } from "../react-wrapper.js";
+import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
 import { ChartPie } from "@patternfly/react-charts/victory";
 
 export class ChartPieWebComponent extends ReactWrapperElement {
-    constructor() {
-        super();
-        this._colorScale = undefined;
-    }
-
-    getReactComponent() {
-        const extraProps = {};
-        if (this._colorScale && typeof this._colorScale !== "string") {
-            extraProps.colorScale = this._colorScale;
-        } else if (this.getAttribute("color-scale")) {
-            extraProps.colorScale = parseAttrValue("color-scale", this.getAttribute("color-scale"));
-        }
-        return [ChartPie, extraProps];
-    }
-
-    get colorScale() {
-        return this._colorScale;
-    }
-
-    set colorScale(value) {
-        this._colorScale = value;
-        this._notifyChange();
-    }
+    static reactComponent = ChartPie;
+    static properties = [...COMMON_PROPERTIES, "colorScale"];
 }
 
-customElements.define("pfj-chart-pie", ChartPieWebComponent);
+defineChartElement("pfj-chart-pie", ChartPieWebComponent);

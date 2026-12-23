@@ -17,7 +17,7 @@ package org.patternfly.showcase.chart;
 
 import org.jboss.elemento.router.Route;
 import org.patternfly.chart.SubTitlePosition;
-import org.patternfly.chart.donut.Donut;
+import org.patternfly.chart.donut.ChartDonut;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
@@ -28,7 +28,7 @@ import static org.patternfly.chart.LegendOrientation.vertical;
 import static org.patternfly.chart.LegendPosition.bottom;
 import static org.patternfly.chart.LegendPosition.right;
 import static org.patternfly.chart.Padding.padding;
-import static org.patternfly.chart.donut.Donut.donut;
+import static org.patternfly.chart.donut.ChartDonut.chartDonut;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
 import static org.patternfly.showcase.Code.code;
 import static org.patternfly.showcase.Data.charts;
@@ -44,13 +44,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-basic"), () ->
                 // @code-start:donut-basic
                 div().style("height: 230px; width: 230px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%"))
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%"))
                         .element()
                 // @code-end:donut-basic
         ));
@@ -59,13 +59,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-ral"), () ->
                 // @code-start:donut-ral
                 div().style("height: 230px; width: 350px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendOrientation(vertical)
                                 .legendPosition(right)
@@ -79,13 +79,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-mc"), () ->
                 // @code-start:donut-mc
                 div().style("height: 230px; width: 350px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendOrientation(vertical)
                                 .legendPosition(right)
@@ -100,13 +100,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-bal"), () ->
                 // @code-start:donut-bal
                 div().style("height: 275px; width: 300px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendPosition(bottom)
                                 .padding(padding(20, 20, 65, 20))
@@ -120,13 +120,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-small"), () ->
                 // @code-start:donut-small
                 div().style("height: 150px; width: 150px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .height(150)
                                 .width(150))
                         .element()
@@ -137,13 +137,13 @@ public class DonutChart extends SnippetPage {
                 code("donut-small-ral"), () ->
                 // @code-start:donut-small-ral
                 div().style("height: 150px; width: 275px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendOrientation(vertical)
                                 .legendPosition(right)
@@ -158,14 +158,14 @@ public class DonutChart extends SnippetPage {
                 code("donut-small-bast"), () ->
                 // @code-start:donut-small-bast
                 div().style("height: 165px; width: 275px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .subTitlePosition(SubTitlePosition.bottom)
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendOrientation(vertical)
                                 .legendPosition(right)
@@ -180,14 +180,14 @@ public class DonutChart extends SnippetPage {
                 code("donut-small-rast"), () ->
                 // @code-start:donut-small-rast
                 div().style("height: 200px; width: 300px;")
-                        .add(donut()
+                        .add(chartDonut()
                                 .title("100")
                                 .subTitle("Pets")
                                 .subTitlePosition(SubTitlePosition.right)
                                 .ariaTitle("Donut chart example")
                                 .ariaDesc("Average number of pets")
                                 .data(data("Cats", 35), data("Dogs", 55), data("Birds", 10))
-                                .labels(data -> data.x + ": " + data.y + "%")
+                                .labels(data -> data.xAsString() + ": " + data.y() + "%")
                                 .legendData("Cats: 35", "Dogs: 55", "Birds: 10")
                                 .legendPosition(bottom)
                                 .padding(padding(20, 50, 70, 20))
@@ -197,7 +197,7 @@ public class DonutChart extends SnippetPage {
                 // @code-end:donut-small-rast
         ));
 
-        startApiDocs(Donut.class);
-        addApiDoc(Donut.class, chart);
+        startApiDocs(ChartDonut.class);
+        addApiDoc(ChartDonut.class, chart);
     }
 }

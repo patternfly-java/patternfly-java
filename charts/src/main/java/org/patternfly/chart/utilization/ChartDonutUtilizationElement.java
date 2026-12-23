@@ -24,7 +24,7 @@ import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "HTMLElement")
-public class DonutUtilizationElement extends ChartElement {
+public class ChartDonutUtilizationElement extends ChartElement {
 
     public Data data;
     public JsArray<Threshold> thresholds;

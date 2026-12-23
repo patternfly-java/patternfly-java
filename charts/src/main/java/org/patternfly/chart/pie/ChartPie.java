@@ -13,48 +13,60 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package org.patternfly.chart.donut;
+package org.patternfly.chart.pie;
 
-import java.util.function.Function;
-
+import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.LabelsSupport;
+import org.patternfly.chart.LegendSupport;
+import org.patternfly.chart.SizeSupport;
+import org.patternfly.chart.ThemeSupport;
 
 import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
 
-public class Donut extends BaseChart<DonutElement, Donut> {
+/**
+ * A pie chart displays proportional data as slices of a circle.
+ *
+ * @see <a href="https://www.patternfly.org/charts/pie-chart">https://www.patternfly.org/charts/pie-chart</a>
+ */
+public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
+        AriaSupport<ChartPieElement, ChartPie>,
+        LabelsSupport<ChartPieElement, ChartPie, Data>,
+        LegendSupport<ChartPieElement, ChartPie>,
+        SizeSupport<ChartPieElement, ChartPie>,
+        ThemeSupport<ChartPieElement, ChartPie> {
 
     // ------------------------------------------------------ factory
 
-    public static Donut donut() {
-        return new Donut();
+    public static ChartPie chartPie() {
+        return new ChartPie();
     }
 
     // ------------------------------------------------------ instance
 
-    Donut() {
-        super(ChartType.Donut, Js.uncheckedCast(createHtmlElement("pfj-chart-donut", DonutElement.class)));
+    ChartPie() {
+        super(ChartType.ChartPie, Js.uncheckedCast(createHtmlElement("pfj-chart-pie", ChartPieElement.class)));
     }
 
     // ------------------------------------------------------ builder
 
-    public Donut data(Data... data) {
-        element().data = dataArray(data);
-        return that();
+    public ChartPie data(Data... data) {
+        element().data = data != null ? JsArray.of(data) : new JsArray<>();
+        return this;
     }
 
-    public Donut labels(Function<Data, String> labels) {
-        // There's a lot more in 'data', but we just want the 'datum' property
-        element().labels = (data -> labels.apply(Js.cast(data.asPropertyMap().get("datum"))));
+    public ChartPie colorScale(String... colors) {
+        element().colorScale = colors != null ? JsArray.of(colors) : new JsArray<>();
         return this;
     }
 
     @Override
-    public Donut that() {
+    public ChartPie that() {
         return this;
     }
 

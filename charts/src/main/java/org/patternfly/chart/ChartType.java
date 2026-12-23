@@ -15,17 +15,18 @@
  */
 package org.patternfly.chart;
 
+/** Enumerates the chart types with their short ID and OUIA component name. */
 public enum ChartType {
 
-    Bullet("blt", "PF6/Chart/Bullet"),
+    ChartBullet("cb", "PF6/Chart/ChartBullet"),
 
-    Donut("dnt", "PF6/Chart/Donut"),
+    ChartDonut("cd", "PF6/Chart/ChartDonut"),
 
-    DonutUtilization("dntu", "PF6/Chart/DonutUtilization"),
+    ChartDonutThreshold("cdt", "PF6/Chart/ChartDonutThreshold"),
 
-    DonutThreshold("dntt", "PF6/Chart/DonutThreshold"),
+    ChartDonutUtilization("cdu", "PF6/Chart/ChartDonutUtilization"),
 
-    Pie("pie", "PF6/Chart/Pie");
+    ChartPie("cp", "PF6/Chart/ChartPie");
 
     public final String id;
     public final String chartName;

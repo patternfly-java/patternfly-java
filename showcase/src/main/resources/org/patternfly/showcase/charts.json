@@ -3,28 +3,28 @@
     "name": "bullet",
     "title": "Bullet",
     "route": "/charts/bullet",
-    "clazz": "org.patternfly.chart.bullet.Bullet",
+    "clazz": "org.patternfly.chart.bullet.ChartBullet",
     "summary": "A bullet chart can be thought of as an extension to a bar chart that measures a dynamic value with thresholds and target values. "
   },
   "donut": {
     "name": "donut",
     "title": "Donut",
     "route": "/charts/donut",
-    "clazz": "org.patternfly.chart.donut.Donut",
+    "clazz": "org.patternfly.chart.donut.ChartDonut",
     "summary": "A donut chart represents relative amounts that must add up to 100%."
   },
   "donut-utilization": {
     "name": "donut-utilization",
     "title": "Donut utilization",
     "route": "/charts/donut-utilization",
-    "clazz": "org.patternfly.chart.utilization.DonutUtilization",
+    "clazz": "org.patternfly.chart.utilization.ChartDonutUtilization",
     "summary": "A donut utilization chart is a donut chart used specifically to show utilization metrics."
   },
   "pie": {
     "name": "pie",
     "title": "Pie",
     "route": "/charts/pie",
-    "clazz": "org.patternfly.chart.pie.Pie",
+    "clazz": "org.patternfly.chart.pie.ChartPie",
     "summary": "A pie chart is commonly used to show percentages or proportional data."
   }
 }
