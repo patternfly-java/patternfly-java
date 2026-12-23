@@ -58,7 +58,7 @@ public class ThresholdChart extends SnippetPage {
                 // @code-start:threshold-multi-color
                 div().style("height: 250px;")
                         .add(chart()
-                                .ariaTitle("Area chart example")
+                                .ariaTitle("Threshold chart example")
                                 .ariaDesc("Average number of pets")
                                 .legendData(legendData("Cats"), legendData("Birds"),
                                         legendData("Cats Threshold").symbol("threshold").symbolFill(chartColorBlue300.var),

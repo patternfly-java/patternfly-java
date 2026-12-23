@@ -22,8 +22,10 @@ import org.patternfly.chart.utilization.ChartDonutUtilization;
 import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
+import static elemental2.dom.DomGlobal.clearInterval;
 import static elemental2.dom.DomGlobal.setInterval;
 import static org.jboss.elemento.Elements.div;
+import static org.jboss.elemento.Elements.onDetach;
 import static org.patternfly.chart.ChartThemeColor.green;
 import static org.patternfly.chart.Data.data;
 import static org.patternfly.chart.LegendOrientation.vertical;
@@ -75,13 +77,14 @@ public class DonutUtilizationChart extends SnippetPage {
                     .padding(padding(20, 225, 20, 20))
                     .width(435);
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "unused");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 230px; width: 435px;")
                     .add(du)
@@ -106,13 +109,14 @@ public class DonutUtilizationChart extends SnippetPage {
                     .padding(padding(20, 225, 20, 20))
                     .width(435);
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (((previous - 10) % 100) + 100) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "unused");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 230px; width: 435px;")
                     .add(du)
@@ -139,13 +143,14 @@ public class DonutUtilizationChart extends SnippetPage {
                     .height(300)
                     .width(230);
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "unused");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 300px; width: 230px;")
                     .add(du)
@@ -208,13 +213,14 @@ public class DonutUtilizationChart extends SnippetPage {
                     .width(350)
                     .height(175);
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "unused");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 175px; width: 350px;")
                     .add(du)
@@ -308,13 +314,14 @@ public class DonutUtilizationChart extends SnippetPage {
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 90%")
                             .legendOrientation(vertical));
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "Warning threshold at 60%", "Danger threshold at 90%");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 230px; width: 500px;")
                     .add(dt)
@@ -343,13 +350,14 @@ public class DonutUtilizationChart extends SnippetPage {
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 20%")
                             .legendOrientation(vertical));
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (((previous - 10) % 100) + 100) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "Warning threshold at 60%", "Danger threshold at 20%");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 230px; width: 500px;")
                     .add(dt)
@@ -357,9 +365,9 @@ public class DonutUtilizationChart extends SnippetPage {
             // @code-end:dt-inv-ral
         }));
 
-        addSnippet("donut-threshold", new Snippet("dt-ral", "Static thresholds with custom legend",
-                code("dt-ral"), () -> {
-            // @code-start:dt-ral
+        addSnippet("donut-threshold", new Snippet("dt-custom-legend", "Static thresholds with custom legend",
+                code("dt-custom-legend"), () -> {
+            // @code-start:dt-custom-legend
             ChartDonutUtilization du = chartDonutUtilization();
             ChartDonutThreshold dt = chartDonutThreshold()
                     .ariaTitle("Donut utilization chart with static threshold example")
@@ -380,18 +388,19 @@ public class DonutUtilizationChart extends SnippetPage {
                             .legendPosition(bottom)
                             .themeColor(green));
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "Warning threshold at 60%", "Danger threshold at 90%");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 350px; width: 230px;")
                     .add(dt)
                     .element();
-            // @code-end:dt-ral
+            // @code-end:dt-custom-legend
         }));
 
         addSnippet("donut-threshold", new Snippet("dt-bal", "Static thresholds with bottom aligned legend",
@@ -465,13 +474,14 @@ public class DonutUtilizationChart extends SnippetPage {
                             .legendData("Storage capacity: 0%", "Warning threshold at 60%", "Danger threshold at 90%")
                             .legendOrientation(vertical));
 
-            setInterval(__ -> {
+            double interval = setInterval(__ -> {
                 double previous = du.data().y();
                 double current = (previous + 10) % 100;
                 du.data(data("Storage capacity", current));
                 du.title(current + "%");
                 du.legendData("Storage capacity: " + current + "%", "Warning threshold at 60%", "Danger threshold at 90%");
             }, 1000);
+            onDetach(du.element(), __ -> clearInterval(interval));
 
             return div().style("height: 185px; width: 425px;")
                     .add(dt)

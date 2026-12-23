@@ -261,7 +261,7 @@ A stack chart replaces the group with `<pfj-chart-stack>`. Use `horizontal` for 
 To add interactive data points to a line or area chart, add a group of scatter series and a group of lines with the same data. The labels function can use `datum.childName` to show tooltips for the lines only:
 
 ```html
-<pfj-chart id="scatter" aria-title="Line chart example" height="275">
+<pfj-chart id="scatter" aria-title="Scatter chart with line example" height="275">
     <pfj-chart-container type="voronoi" constrain-to-visible-area></pfj-chart-container>
     <pfj-chart-axis></pfj-chart-axis>
     <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
