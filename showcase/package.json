@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@patternfly/documentation-framework": "6.56.0",
-    "@shikijs/rehype": "4.7.0",
+    "@shikijs/rehype": "4.8.2",
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
     "puppeteer": "26.3.0",

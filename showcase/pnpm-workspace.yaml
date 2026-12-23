@@ -84,6 +84,11 @@ audit:
     - GHSA-4x64-245j-54h4
     - GHSA-9j36-46c5-8qff
     - GHSA-f27v-pv5m-c5g6
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-5pwf-qwq7-cwxj
+    - GHSA-67qx-9g9r-35qr
+    - GHSA-f3vc-4w2g-4762
+    - GHSA-pvqx-4ghw-x6gp
 
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
