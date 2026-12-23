@@ -62,7 +62,7 @@ public class BoxPlotChart extends SnippetPage {
                 // @code-start:box-plot-right-legend
                 div().style("height: 300px; width: 750px;")
                         .add(chart()
-                                .ariaTitle("Bar chart example")
+                                .ariaTitle("Box plot chart example")
                                 .ariaDesc("Average number of pets")
                                 .domain(y(0, 12))
                                 .domainPadding(x(30, 25))
@@ -90,7 +90,7 @@ public class BoxPlotChart extends SnippetPage {
                 // @code-start:box-plot-labels
                 div().style("height: 300px; width: 600px;")
                         .add(chart()
-                                .ariaTitle("Bar chart example")
+                                .ariaTitle("Box plot chart example")
                                 .ariaDesc("Average number of pets")
                                 .domain(y(0, 12))
                                 .domainPadding(x(30, 25))

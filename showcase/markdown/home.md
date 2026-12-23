@@ -78,7 +78,7 @@ npm install @patternfly-java/charts
 Import it in your JavaScript file:
 
 ```js
-import "@patternfly-java/charts/dist/charts";
+import "@patternfly-java/charts";
 ```
 
 ## Code Editor

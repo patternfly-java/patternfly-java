@@ -248,7 +248,7 @@ overrides:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@patternfly/react-charts':
         specifier: 8.7.0
         version: 8.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(victory-area@37.4.1(react@19.3.1))(victory-axis@37.4.1(react@19.3.1))(victory-bar@37.4.1(react@19.3.1))(victory-box-plot@37.4.1(react@19.3.1))(victory-chart@37.4.1(react@19.3.1))(victory-core@37.4.1(react@19.3.1))(victory-create-container@37.4.1(react@19.3.1))(victory-cursor-container@37.4.1(react@19.3.1))(victory-group@37.4.1(react@19.3.1))(victory-legend@37.4.1(react@19.3.1))(victory-line@37.4.1(react@19.3.1))(victory-pie@37.4.1(react@19.3.1))(victory-scatter@37.4.1(react@19.3.1))(victory-stack@37.4.1(react@19.3.1))(victory-tooltip@37.4.1(react@19.3.1))(victory-voronoi-container@37.4.1(react@19.3.1))(victory-zoom-container@37.4.1(react@19.3.1))
@@ -258,6 +258,9 @@ importers:
       '@patternfly/react-tokens':
         specifier: 6.7.0
         version: 6.7.0
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
       hoist-non-react-statics:
         specifier: ^3.3.2
         version: 3.3.2
@@ -270,6 +273,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      rimraf:
+        specifier: 6.1.6
+        version: 6.1.6
       tslib:
         specifier: 2.9.1
         version: 2.9.1
@@ -324,13 +330,6 @@ importers:
       victory-zoom-container:
         specifier: catalog:victory
         version: 37.4.1(react@19.3.1)
-    devDependencies:
-      happy-dom:
-        specifier: 21.0.4
-        version: 21.0.4
-      rimraf:
-        specifier: 6.1.6
-        version: 6.1.6
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)'

@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Breaking:** Charts only offer the methods supported by their PatternFly React counterpart. Size, legend, theme, title, labels and ARIA methods moved from `BaseChart` to capability interfaces (`SizeSupport`, `LegendSupport`, `ThemeSupport`, `TitleSupport`, `LabelsSupport`, `AriaSupport`, ...). As a result, `ChartPie` has no `title()`/`subTitle()`, `ChartDonutThreshold` has no legend methods, and `ChartBullet` has no `legendData()` ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
 - Charts without an explicit width adapt to the width of their container. Chart web components are now block elements ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
 - `@patternfly-java/charts`: chart elements can be nested to any depth. The outermost element renders the whole tree, at most once per animation frame. The package no longer depends on `lit` ([#630](https://github.com/patternfly-java/patternfly-java/issues/630))
+- `@patternfly-java/charts`: import the package with `import "@patternfly-java/charts"` (the old `@patternfly-java/charts/dist/charts` still works). The package only ships the bundle and has no runtime dependencies anymore, since React, Victory and PatternFly React Charts are part of the bundle. Malformed JSON attributes and attributes that expect React elements log a warning
 
 ### Fixed
 
