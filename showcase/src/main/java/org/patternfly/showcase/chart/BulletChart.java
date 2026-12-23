@@ -21,8 +21,8 @@ import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
 import static org.jboss.elemento.Elements.div;
-import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
 import static org.patternfly.chart.bullet.BulletData.bulletData;
+import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
 import static org.patternfly.showcase.Code.code;
 import static org.patternfly.showcase.Data.charts;

@@ -281,7 +281,9 @@ public class DonutUtilizationChart extends SnippetPage {
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)))
+                                        .labels(data -> data.xAsString() != null
+                                                ? data.xAsString() + ": " + data.y() + "%"
+                                                : null)))
                         .element()
                 // @code-end:dt-static
         ));
@@ -409,7 +411,9 @@ public class DonutUtilizationChart extends SnippetPage {
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
+                                        .labels(data -> data.xAsString() != null
+                                                ? data.xAsString() + ": " + data.y() + "%"
+                                                : null)
                                         .legendData("Storage capacity: 0%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendPosition(bottom)))
@@ -433,7 +437,9 @@ public class DonutUtilizationChart extends SnippetPage {
                                         .subTitle("of 100 GBps")
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)))
+                                        .labels(data -> data.xAsString() != null
+                                                ? data.xAsString() + ": " + data.y() + "%"
+                                                : null)))
                         .element()
                 // @code-end:dt-small-static
         ));
@@ -491,7 +497,9 @@ public class DonutUtilizationChart extends SnippetPage {
                                         .subTitlePosition(SubTitlePosition.bottom)
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
+                                        .labels(data -> data.xAsString() != null
+                                                ? data.xAsString() + ": " + data.y() + "%"
+                                                : null)
                                         .legendData("Storage capacity: 45%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendOrientation(vertical)))
@@ -517,7 +525,9 @@ public class DonutUtilizationChart extends SnippetPage {
                                         .subTitlePosition(SubTitlePosition.right)
                                         .data(data("Storage capacity", 45))
                                         .thresholds(60, 90)
-                                        .labels(data -> data.xAsString() != null ? data.xAsString() + ": " + data.y() + "%" : null)
+                                        .labels(data -> data.xAsString() != null
+                                                ? data.xAsString() + ": " + data.y() + "%"
+                                                : null)
                                         .legendData("Storage capacity: 45%", "Warning threshold at 60%",
                                                 "Danger threshold at 90%")
                                         .legendPosition(bottom)))

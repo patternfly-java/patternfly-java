@@ -21,7 +21,8 @@ import org.jboss.elemento.TypedBuilder;
 /**
  * Capability interface for charts with a configurable legend orientation and position.
  */
-public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
+public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuilder<E, B>>
+        extends TypedBuilder<E, B>, IsElement<E> {
 
     /** Sets the orientation of the legend. */
     default B legendOrientation(LegendOrientation orientation) {

@@ -21,7 +21,8 @@ import org.jboss.elemento.TypedBuilder;
 /**
  * Capability interface for charts with a configurable subtitle position.
  */
-public interface SubTitlePositionSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
+public interface SubTitlePositionSupport<E extends ChartElement, B extends TypedBuilder<E, B>>
+        extends TypedBuilder<E, B>, IsElement<E> {
 
     /** Sets the position of the subtitle relative to the title. */
     default B subTitlePosition(SubTitlePosition position) {

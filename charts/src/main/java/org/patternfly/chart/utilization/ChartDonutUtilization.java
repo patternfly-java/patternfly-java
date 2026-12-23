@@ -37,8 +37,7 @@ import static org.patternfly.chart.Threshold.threshold;
  * A donut utilization chart shows a single value as a percentage of a whole, for example the usage of a resource. Nest it
  * inside a {@link ChartDonutThreshold} to show static thresholds.
  *
- * @see <a href=
- *      "https://www.patternfly.org/charts/donut-utilization-chart">https://www.patternfly.org/charts/donut-utilization-chart</a>
+ * @see <a href="https://www.patternfly.org/charts/donut-utilization-chart">PatternFly donut utilization chart</a>
  */
 public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElement, ChartDonutUtilization> implements
         AriaSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,

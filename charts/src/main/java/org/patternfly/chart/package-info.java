@@ -35,7 +35,8 @@
  *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an
  *     optional name</li>
  *     <li>{@link org.patternfly.chart.ChartThemeColor} - Theme color presets for charts</li>
- *     <li>{@link org.patternfly.chart.LegendPosition} and {@link org.patternfly.chart.LegendOrientation} - Legend placement</li>
+ *     <li>{@link org.patternfly.chart.LegendPosition} and {@link org.patternfly.chart.LegendOrientation} - Legend
+ *     placement</li>
  *     <li>{@link org.patternfly.chart.Padding} - Chart padding configuration</li>
  *     <li>{@link org.patternfly.chart.Threshold} - Threshold value definitions</li>
  * </ul>
@@ -43,11 +44,13 @@
  * <h2>Available Chart Types</h2>
  *
  * <ul>
- *     <li>{@link org.patternfly.chart.bullet.ChartBullet} - Bullet charts for comparing a measure against ranges and markers</li>
+ *     <li>{@link org.patternfly.chart.bullet.ChartBullet} - Bullet charts for comparing a measure against ranges and
+ *     markers</li>
  *     <li>{@link org.patternfly.chart.donut.ChartDonut} - Donut charts for displaying proportional data</li>
  *     <li>{@link org.patternfly.chart.pie.ChartPie} - Pie charts for displaying proportional data as a circle</li>
  *     <li>{@link org.patternfly.chart.utilization.ChartDonutUtilization} - Donut utilization charts for capacity and usage</li>
- *     <li>{@link org.patternfly.chart.utilization.ChartDonutThreshold} - Donut threshold charts with warning and danger levels</li>
+ *     <li>{@link org.patternfly.chart.utilization.ChartDonutThreshold} - Donut threshold charts with warning and danger
+ *     levels</li>
  * </ul>
  *
  * <h2>Quick Start</h2>

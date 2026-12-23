@@ -33,8 +33,7 @@ import static org.jboss.elemento.Elements.createHtmlElement;
 /**
  * A donut threshold chart shows static thresholds around a nested {@link ChartDonutUtilization}.
  *
- * @see <a href=
- *      "https://www.patternfly.org/charts/donut-utilization-chart">https://www.patternfly.org/charts/donut-utilization-chart</a>
+ * @see <a href="https://www.patternfly.org/charts/donut-utilization-chart">PatternFly donut utilization chart</a>
  */
 public class ChartDonutThreshold extends BaseChart<ChartDonutThresholdElement, ChartDonutThreshold> implements
         AriaSupport<ChartDonutThresholdElement, ChartDonutThreshold>,

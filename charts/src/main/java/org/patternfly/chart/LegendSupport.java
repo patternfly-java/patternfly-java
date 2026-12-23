@@ -15,7 +15,6 @@
  */
 package org.patternfly.chart;
 
-import org.jboss.elemento.IsElement;
 import org.jboss.elemento.TypedBuilder;
 
 import elemental2.core.JsArray;
