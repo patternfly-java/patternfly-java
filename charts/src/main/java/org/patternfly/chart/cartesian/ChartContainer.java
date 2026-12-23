@@ -118,6 +118,39 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
         return this;
     }
 
+    /**
+     * Moves the tooltip to the center of a range bar, a bar from {@code y0} to {@code y}, so that the pointer appears
+     * centered.
+     */
+    public ChartContainer tooltipCenterOnRange() {
+        element().setAttribute("tooltip-center-on-range", true);
+        return this;
+    }
+
+    /** Moves the tooltip vertically by the given number of pixels. */
+    public ChartContainer tooltipDy(double dy) {
+        element().setAttribute("tooltip-dy", dy);
+        return this;
+    }
+
+    /** Moves the text of the tooltip horizontally by the given number of pixels, for example to left-align the text. */
+    public ChartContainer tooltipLabelDx(double dx) {
+        element().setAttribute("tooltip-label-dx", dx);
+        return this;
+    }
+
+    /** Sets the alignment of the text of the tooltip, for example {@link TextAnchor#start start} for left-aligned text. */
+    public ChartContainer tooltipLabelTextAnchor(TextAnchor textAnchor) {
+        element().setAttribute("tooltip-label-text-anchor", textAnchor.name());
+        return this;
+    }
+
+    /** Sets the position of the tooltip relative to the data point. */
+    public ChartContainer tooltipOrientation(LabelOrientation orientation) {
+        element().setAttribute("tooltip-orientation", orientation.name());
+        return this;
+    }
+
     /** Sets the dimension in which the user can zoom and pan. Used by the type {@code zoom}. */
     public ChartContainer zoomDimension(Dimension dimension) {
         element().setAttribute("zoom-dimension", dimension.name());

@@ -10,11 +10,11 @@ The following web components are available:
 
 - `<pfj-chart>` → [`Chart`](https://www.patternfly.org/charts/area-chart): the root of axis-based charts. The property `legendItemsPerRow` sets the legend items per row: a number or a function of the chart width
 - `<pfj-chart-area>` → [`ChartArea`](https://www.patternfly.org/charts/area-chart)
-- `<pfj-chart-axis>` → `ChartAxis`
-- `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover
+- `<pfj-chart-axis>` → `ChartAxis`. The attribute `hide-axis` hides the axis line, ticks and tick labels but keeps the axis label; `label-angle` and `label-dy` rotate and move the axis label
+- `<pfj-chart-bar>` → [`ChartBar`](https://www.patternfly.org/charts/bar-chart). With the attribute `tooltip`, the labels are shown as `ChartTooltip` on hover. The properties `fill` and `stroke` accept a function of the datum, for example a color per data point
 - `<pfj-chart-box-plot>` → [`ChartBoxPlot`](https://www.patternfly.org/charts/box-plot-chart)
 - `<pfj-chart-bullet>` → [`ChartBullet`](https://www.patternfly.org/charts/bullet-chart)
-- `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart
+- `<pfj-chart-container>` → `ChartContainer`, `ChartCursorContainer`, `ChartVoronoiContainer`, a combined voronoi and cursor container or `VictoryZoomContainer`, depending on the `type` attribute (`container` (default), `cursor`, `voronoi`, `voronoiCursor` or `zoom`). With the attribute `legend-tooltip`, the tooltip is a `ChartLegendTooltip` that uses the legend data of the chart. The attributes `tooltip-orientation`, `tooltip-dy`, `tooltip-label-dx`, `tooltip-label-text-anchor` and `tooltip-center-on-range` customize the `ChartTooltip` of the container; `tooltip-center-on-range` centers the tooltip on range bars from `y0` to `y`
 - `<pfj-chart-donut>` → [`ChartDonut`](https://www.patternfly.org/charts/donut-chart)
 - `<pfj-chart-donut-threshold>` → [`ChartDonutThreshold`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-threshold-examples)
 - `<pfj-chart-donut-utilization>` → [`ChartDonutUtilization`](https://www.patternfly.org/charts/donut-utilization-chart#donut-utilization-examples)
@@ -194,6 +194,44 @@ Bars are separate shapes, so they can show their own tooltips without a containe
     bar.legendData = [{ name: "Cats" }, { name: "Dogs" }];
     bar.domainPadding = { x: [30, 25] };
     bar.querySelectorAll("pfj-chart-bar").forEach((b) => (b.labels = ({ datum }) => `${datum.name}: ${datum.y}`));
+</script>
+```
+
+Range bars with `y0` and `y` build a timeline, for example of alerts. `fill` and `stroke` color each bar by its data:
+
+```html
+<pfj-chart id="timeline" height="400" width="450" domain-padding='{"x":[20,20],"y":[20,20]}'>
+    <pfj-chart-container
+        type="voronoi"
+        constrain-to-visible-area
+        tooltip-center-on-range
+        tooltip-orientation="top"
+        tooltip-dy="-5"
+        tooltip-label-dx="-68"
+        tooltip-label-text-anchor="start"
+    ></pfj-chart-container>
+    <pfj-chart-axis label="Incidents" hide-axis label-angle="0" label-dy="-125"></pfj-chart-axis>
+    <pfj-chart-axis dependent-axis show-grid></pfj-chart-axis>
+    <pfj-chart-group horizontal>
+        <pfj-chart-bar></pfj-chart-bar>
+    </pfj-chart-group>
+</pfj-chart>
+
+<script type="module">
+    const timeline = document.getElementById("timeline");
+    const color = (datum) =>
+        datum.name === "danger"
+            ? "var(--pf-t--global--color--status--danger--100)"
+            : "var(--pf-t--global--color--status--warning--100)";
+    const bar = timeline.querySelector("pfj-chart-bar");
+    bar.data = [
+        { x: 2, y0: new Date("2024-08-06T01:30"), y: new Date("2024-08-09T02:30"), name: "danger" },
+        { x: 1, y0: new Date("2024-08-10T05:30"), y: new Date("2024-08-10T20:00"), name: "warn" },
+    ];
+    bar.fill = color;
+    bar.stroke = color;
+    timeline.querySelector("pfj-chart-container").labels = ({ datum }) =>
+        `Severity: ${datum.name}\nStart: ${datum.y0.toLocaleString()}\nEnd: ${datum.y.toLocaleString()}`;
 </script>
 ```
 

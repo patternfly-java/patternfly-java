@@ -422,3 +422,53 @@ describe("box plot chart", () => {
         });
     });
 });
+
+describe("bar chart alerts timeline", () => {
+    it("maps fill and stroke functions of a bar to the data style", () => {
+        const bar = create("pfj-chart-bar");
+        bar.fill = (datum) => (datum.name === "danger" ? "red" : "blue");
+        bar.stroke = (datum) => (datum.name === "danger" ? "red" : "blue");
+
+        const { style } = buildReactElement(bar).props;
+
+        expect(style.data.fill({ datum: { name: "danger" } })).toBe("red");
+        expect(style.data.stroke({ datum: { name: "info" } })).toBe("blue");
+    });
+
+    it("hides the line, ticks and tick labels of an axis and positions its label", () => {
+        const axis = create("pfj-chart-axis", { label: "Incidents", "hide-axis": "", "label-angle": "0", "label-dy": "-125" });
+
+        const props = buildReactElement(axis).props;
+
+        expect(props.style).toEqual({
+            axis: { stroke: "transparent" },
+            ticks: { stroke: "transparent" },
+            tickLabels: { fill: "transparent" },
+        });
+        expect(props.axisLabelComponent.type).toBe(ChartLabel);
+        expect(props.axisLabelComponent.props).toEqual({ angle: 0, dy: -125 });
+        expect(props).not.toHaveProperty("hideAxis");
+        expect(props).not.toHaveProperty("labelAngle");
+    });
+
+    it("builds a custom tooltip for the container", () => {
+        const container = create("pfj-chart-container", {
+            type: "voronoi",
+            "tooltip-orientation": "top",
+            "tooltip-dy": "-5",
+            "tooltip-center-on-range": "",
+            "tooltip-label-dx": "-68",
+            "tooltip-label-text-anchor": "start",
+        });
+
+        const props = buildReactElement(container).props;
+
+        expect(props.labelComponent.type).toBe(ChartTooltip);
+        const { orientation, dy, dx, labelComponent } = props.labelComponent.props;
+        expect({ orientation, dy }).toEqual({ orientation: "top", dy: -5 });
+        expect(dx({ x: 100, x0: 40 })).toBe(-30);
+        expect(labelComponent.type).toBe(ChartLabel);
+        expect(labelComponent.props).toEqual({ dx: -68, textAnchor: "start" });
+        expect(Object.keys(props).filter((key) => key.startsWith("tooltip"))).toEqual([]);
+    });
+});

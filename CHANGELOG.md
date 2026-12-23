@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add the scatter chart with the new series `ChartScatter`, and `Data.childName()` for the name of the series in labels functions. See the new [scatter chart](https://patternfly-java.github.io/charts/scatter) showcase page ([#114](https://github.com/patternfly-java/patternfly-java/issues/114))
 - Add the threshold chart with the new building block `ChartThreshold` (`stroke()` for the color), `Chart.legendItemsPerRow()` (a number or a function of the chart width) and `LegendData.symbolFill()`. See the new [threshold chart](https://patternfly-java.github.io/charts/threshold) showcase page ([#117](https://github.com/patternfly-java/patternfly-java/issues/117))
 - Add the box plot chart with the new series `ChartBoxPlot` (`minLabels()`, `maxLabels()`, `labelOrientation()`), the factory `Data.data(String, double[], String)` for box plot values and the box plot statistics `min()`, `q1()`, `median()`, `q3()`, `max()` and `isBoxPlot()` in `Data`. `Data.y()` returns `NaN` if the y value isn't a number. See the new [box plot chart](https://patternfly-java.github.io/charts/box-plot) showcase page ([#108](https://github.com/patternfly-java/patternfly-java/issues/108))
+- Add the alerts timeline example to the bar chart showcase page: `ChartBar.fill()` and `stroke()` take a function of the data point, `ChartAxis` supports `hideAxis()`, `labelAngle()`, `labelDy()` and date tick values, `ChartContainer` customizes its tooltip with `tooltipOrientation()`, `tooltipDy()`, `tooltipLabelDx()`, `tooltipLabelTextAnchor()` and `tooltipCenterOnRange()`, and `Data` adds the range factory `data(double, JsDate, JsDate, String)` with `yAsDate()` and `y0AsDate()` ([#637](https://github.com/patternfly-java/patternfly-java/issues/637))
 
 ### Changed
 
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- Don't throw a `NullPointerException` in `CustomFormat.hour12()` of the timestamp component when it's called the first time
 - Use the right chart type and OUIA component type for donut threshold charts
 - Keep the `colorScale` property of pie charts in optimized J2CL builds
 - Give the focus back to the element that opened a modal when the modal closes (thanks @treblereel)

@@ -22,6 +22,7 @@ import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Tick;
 
 import elemental2.core.JsArray;
+import elemental2.core.JsDate;
 import jsinterop.base.Any;
 import jsinterop.base.Js;
 
@@ -67,9 +68,27 @@ public class ChartAxis extends BaseChart<ChartAxisElement, ChartAxis> {
         return this;
     }
 
+    /** Hides the axis line, the ticks and the tick labels, but keeps the axis label. */
+    public ChartAxis hideAxis() {
+        element().setAttribute("hide-axis", true);
+        return this;
+    }
+
     /** Sets the label of the axis. */
     public ChartAxis label(String label) {
         element().setAttribute("label", label);
+        return this;
+    }
+
+    /** Sets the angle of the axis label in degrees, for example {@code 0} for a horizontal label on the dependent axis. */
+    public ChartAxis labelAngle(double angle) {
+        element().setAttribute("label-angle", angle);
+        return this;
+    }
+
+    /** Moves the axis label vertically by the given number of pixels. */
+    public ChartAxis labelDy(double dy) {
+        element().setAttribute("label-dy", dy);
         return this;
     }
 
@@ -102,6 +121,18 @@ public class ChartAxis extends BaseChart<ChartAxisElement, ChartAxis> {
         JsArray<Any> array = new JsArray<>();
         if (values != null) {
             for (String value : values) {
+                array.push(Js.asAny(value));
+            }
+        }
+        element().tickValues = array;
+        return this;
+    }
+
+    /** Sets the values of the ticks of a time axis. */
+    public ChartAxis tickValues(JsDate... values) {
+        JsArray<Any> array = new JsArray<>();
+        if (values != null) {
+            for (JsDate value : values) {
                 array.push(Js.asAny(value));
             }
         }
