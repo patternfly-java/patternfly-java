@@ -29,6 +29,8 @@ import org.jboss.elemento.HTMLElementVisibilityMethods;
 import org.jboss.elemento.TypedBuilder;
 import org.patternfly.core.OuiaSupport;
 
+import elemental2.dom.Element;
+import elemental2.dom.HTMLElement;
 import jsinterop.base.Js;
 
 import static java.util.Objects.requireNonNull;
@@ -83,5 +85,22 @@ public abstract class BaseChart<E extends ChartElement, B extends TypedBuilder<E
     @Override
     public E element() {
         return element;
+    }
+
+    // ------------------------------------------------------ internal
+
+    /**
+     * Removes the children with the same tag as the given element and appends the element. Used for children that a chart
+     * has at most once, like a container or a custom axis.
+     */
+    protected void replaceChild(HTMLElement child) {
+        for (Element current = element.firstElementChild; current != null; ) {
+            Element next = current.nextElementSibling;
+            if (child.tagName.equalsIgnoreCase(current.tagName)) {
+                element.removeChild(current);
+            }
+            current = next;
+        }
+        element.appendChild(child);
     }
 }

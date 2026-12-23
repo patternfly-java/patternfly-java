@@ -17,8 +17,6 @@ package org.patternfly.chart;
 
 import org.jboss.elemento.TypedBuilder;
 
-import elemental2.core.JsArray;
-
 /**
  * Capability interface for charts with a legend.
  */
@@ -26,19 +24,13 @@ public interface LegendSupport<E extends ChartElement, B extends TypedBuilder<E,
 
     /** Sets the legend entries using the given names. */
     default B legendData(String... names) {
-        JsArray<LegendData> array = new JsArray<>();
-        if (names != null) {
-            for (String name : names) {
-                array.push(LegendData.legendData(name));
-            }
-        }
-        element().legendData = array;
+        element().legendData = LegendData.legend(names);
         return that();
     }
 
     /** Sets the legend entries. */
     default B legendData(LegendData... legend) {
-        element().legendData = legend != null ? JsArray.of(legend) : new JsArray<>();
+        element().legendData = LegendData.legend(legend);
         return that();
     }
 }

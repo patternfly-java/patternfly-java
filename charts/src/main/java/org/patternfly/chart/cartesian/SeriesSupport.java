@@ -33,7 +33,7 @@ public interface SeriesSupport<E extends SeriesElement, B extends TypedBuilder<E
      * series only.
      */
     default B name(String name) {
-        element().setAttribute("name", name);
+        element().setOrRemoveAttribute("name", name);
         return that();
     }
 }

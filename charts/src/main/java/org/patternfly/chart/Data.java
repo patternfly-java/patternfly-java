@@ -101,15 +101,6 @@ public class Data {
         return data;
     }
 
-    @JsOverlay
-    private static Data create(Object x, Object y, String name) {
-        JsPropertyMap<Object> map = JsPropertyMap.of("x", x, "y", y);
-        if (name != null) {
-            map.set("name", name);
-        }
-        return Js.cast(map);
-    }
-
     // ------------------------------------------------------ api
 
     /**
@@ -214,6 +205,17 @@ public class Data {
     public final String name() {
         Any name = Js.asPropertyMap(this).getAsAny("name");
         return name != null ? name.asString() : null;
+    }
+
+    // ------------------------------------------------------ internal
+
+    @JsOverlay
+    private static Data create(Object x, Object y, String name) {
+        JsPropertyMap<Object> map = JsPropertyMap.of("x", x, "y", y);
+        if (name != null) {
+            map.set("name", name);
+        }
+        return Js.cast(map);
     }
 
     @JsOverlay

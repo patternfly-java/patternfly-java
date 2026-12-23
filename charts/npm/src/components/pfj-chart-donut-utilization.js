@@ -18,7 +18,7 @@ import { ChartDonutUtilization } from "@patternfly/react-charts/victory";
 
 export class ChartDonutUtilizationWebComponent extends ReactWrapperElement {
     static reactComponent = ChartDonutUtilization;
-    static properties = [...COMMON_PROPERTIES, "thresholds"];
+    static properties = [...COMMON_PROPERTIES, "colorScale", "thresholds"];
 }
 
 defineChartElement("pfj-chart-donut-utilization", ChartDonutUtilizationWebComponent);

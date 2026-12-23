@@ -25,7 +25,7 @@ public interface ThemeSupport<E extends ChartElement, B extends TypedBuilder<E, 
 
     /** Sets the theme color of the chart. */
     default B themeColor(ChartThemeColor themeColor) {
-        element().themeColor = themeColor.color;
+        element().themeColor = themeColor != null ? themeColor.color : null;
         return that();
     }
 }

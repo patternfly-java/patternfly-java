@@ -25,17 +25,16 @@ import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendData;
 import org.patternfly.chart.LegendItemsPerRowSupport;
 import org.patternfly.chart.LegendLayoutSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 import org.patternfly.chart.TitleSupport;
 import org.patternfly.chart.cartesian.ChartAxis;
 
 import elemental2.core.JsArray;
-import elemental2.dom.Element;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
-import static org.patternfly.chart.LegendData.legendData;
 
 /**
  * A bullet chart compares a primary measure against qualitative ranges and comparative measures, for example to show
@@ -71,6 +70,7 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
         LabelsSupport<ChartBulletElement, ChartBullet, BulletData>,
         LegendItemsPerRowSupport<ChartBulletElement, ChartBullet>,
         LegendLayoutSupport<ChartBulletElement, ChartBullet>,
+        PaddingSupport<ChartBulletElement, ChartBullet>,
         SizeSupport<ChartBulletElement, ChartBullet>,
         ThemeSupport<ChartBulletElement, ChartBullet>,
         TitleSupport<ChartBulletElement, ChartBullet> {
@@ -82,8 +82,6 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     // ------------------------------------------------------ instance
-
-    private static final String AXIS_TAG = "pfj-chart-axis";
 
     ChartBullet() {
         super(ChartType.ChartBullet, Js.uncheckedCast(createHtmlElement("pfj-chart-bullet", ChartBulletElement.class)));
@@ -98,14 +96,8 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     /** Adds an axis to customize the ticks of the bullet chart. Replaces an axis added before. */
     public ChartBullet add(ChartAxis axis) {
-        for (Element child = element().firstElementChild; child != null; ) {
-            Element next = child.nextElementSibling;
-            if (AXIS_TAG.equalsIgnoreCase(child.tagName)) {
-                element().removeChild(child);
-            }
-            child = next;
-        }
-        return add(axis.element());
+        replaceChild(axis.element());
+        return this;
     }
 
     // ------------------------------------------------------ builder
@@ -122,12 +114,12 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     public ChartBullet comparativeErrorMeasureLegendData(String... names) {
-        element().comparativeErrorMeasureLegendData = legend(names);
+        element().comparativeErrorMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
     public ChartBullet comparativeErrorMeasureLegendData(LegendData... legend) {
-        element().comparativeErrorMeasureLegendData = legend(legend);
+        element().comparativeErrorMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
@@ -137,12 +129,12 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     public ChartBullet comparativeWarningMeasureLegendData(String... names) {
-        element().comparativeWarningMeasureLegendData = legend(names);
+        element().comparativeWarningMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
     public ChartBullet comparativeWarningMeasureLegendData(LegendData... legend) {
-        element().comparativeWarningMeasureLegendData = legend(legend);
+        element().comparativeWarningMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
@@ -185,12 +177,12 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     public ChartBullet primaryDotMeasureLegendData(String... names) {
-        element().primaryDotMeasureLegendData = legend(names);
+        element().primaryDotMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
     public ChartBullet primaryDotMeasureLegendData(LegendData... legend) {
-        element().primaryDotMeasureLegendData = legend(legend);
+        element().primaryDotMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
@@ -200,12 +192,12 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     public ChartBullet primarySegmentedMeasureLegendData(String... names) {
-        element().primarySegmentedMeasureLegendData = legend(names);
+        element().primarySegmentedMeasureLegendData = LegendData.legend(names);
         return this;
     }
 
     public ChartBullet primarySegmentedMeasureLegendData(LegendData... legend) {
-        element().primarySegmentedMeasureLegendData = legend(legend);
+        element().primarySegmentedMeasureLegendData = LegendData.legend(legend);
         return this;
     }
 
@@ -215,18 +207,18 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
     }
 
     public ChartBullet qualitativeRangeLegendData(String... names) {
-        element().qualitativeRangeLegendData = legend(names);
+        element().qualitativeRangeLegendData = LegendData.legend(names);
         return this;
     }
 
     public ChartBullet qualitativeRangeLegendData(LegendData... legend) {
-        element().qualitativeRangeLegendData = legend(legend);
+        element().qualitativeRangeLegendData = LegendData.legend(legend);
         return this;
     }
 
     /** Sets the position of the {@linkplain #title(String) title}. */
     public ChartBullet titlePosition(TitlePosition position) {
-        element().titlePosition = position.value;
+        element().titlePosition = position != null ? position.value : null;
         return this;
     }
 
@@ -245,19 +237,5 @@ public class ChartBullet extends BaseChart<ChartBulletElement, ChartBullet> impl
 
     private static JsArray<BulletData> bulletData(BulletData... data) {
         return data != null ? JsArray.of(data) : new JsArray<>();
-    }
-
-    private static JsArray<LegendData> legend(String... names) {
-        JsArray<LegendData> array = new JsArray<>();
-        if (names != null) {
-            for (String name : names) {
-                array.push(legendData(name));
-            }
-        }
-        return array;
-    }
-
-    private static JsArray<LegendData> legend(LegendData... legend) {
-        return legend != null ? JsArray.of(legend) : new JsArray<>();
     }
 }

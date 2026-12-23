@@ -24,8 +24,6 @@ import org.patternfly.chart.Data;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.SizeSupport;
 
-import elemental2.dom.Element;
-import elemental2.dom.HTMLElement;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -58,7 +56,7 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
 
     // ------------------------------------------------------ instance
 
-    static final String TAG = "pfj-chart-container";
+    private static final String TAG = "pfj-chart-container";
     private final ChartContainerType type;
 
     ChartContainer(ChartContainerType type) {
@@ -81,7 +79,7 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
 
     /** Sets the dimension of the cursor line. Used by the types {@code cursor} and {@code voronoiCursor}. */
     public ChartContainer cursorDimension(Dimension dimension) {
-        element().setAttribute("cursor-dimension", dimension.name());
+        element().setOrRemoveAttribute("cursor-dimension", dimension != null ? dimension.name() : null);
         return this;
     }
 
@@ -110,7 +108,7 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
 
     /** Sets the dimension used to find the data points nearest to the mouse. Used by the types with voronoi. */
     public ChartContainer voronoiDimension(Dimension dimension) {
-        element().setAttribute("voronoi-dimension", dimension.name());
+        element().setOrRemoveAttribute("voronoi-dimension", dimension != null ? dimension.name() : null);
         return this;
     }
 
@@ -137,19 +135,19 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
 
     /** Sets the alignment of the text of the tooltip, for example {@link TextAnchor#start start} for left-aligned text. */
     public ChartContainer tooltipLabelTextAnchor(TextAnchor textAnchor) {
-        element().setAttribute("tooltip-label-text-anchor", textAnchor.name());
+        element().setOrRemoveAttribute("tooltip-label-text-anchor", textAnchor != null ? textAnchor.name() : null);
         return this;
     }
 
     /** Sets the position of the tooltip relative to the data point. */
     public ChartContainer tooltipOrientation(LabelOrientation orientation) {
-        element().setAttribute("tooltip-orientation", orientation.name());
+        element().setOrRemoveAttribute("tooltip-orientation", orientation != null ? orientation.name() : null);
         return this;
     }
 
     /** Sets the dimension in which the user can zoom and pan. Used by the type {@code zoom}. */
     public ChartContainer zoomDimension(Dimension dimension) {
-        element().setAttribute("zoom-dimension", dimension.name());
+        element().setOrRemoveAttribute("zoom-dimension", dimension != null ? dimension.name() : null);
         return this;
     }
 
@@ -177,17 +175,4 @@ public class ChartContainer extends BaseChart<ChartContainerElement, ChartContai
         return type;
     }
 
-    // ------------------------------------------------------ internal
-
-    /** Replaces the container of the given chart element, since a chart has at most one container. */
-    static void replaceContainer(HTMLElement parent, ChartContainer container) {
-        for (Element child = parent.firstElementChild; child != null; ) {
-            Element next = child.nextElementSibling;
-            if (TAG.equalsIgnoreCase(child.tagName)) {
-                parent.removeChild(child);
-            }
-            child = next;
-        }
-        parent.appendChild(container.element());
-    }
 }

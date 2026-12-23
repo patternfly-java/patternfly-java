@@ -15,48 +15,46 @@
  */
 package org.patternfly.chart;
 
-/** Enumerates the chart types with their short ID and OUIA component name. */
+/** Enumerates the chart types with their OUIA component name. */
 public enum ChartType {
 
-    Chart("c", "PF6/Chart/Chart"),
+    Chart("PF6/Chart/Chart"),
 
-    ChartArea("ca", "PF6/Chart/ChartArea"),
+    ChartArea("PF6/Chart/ChartArea"),
 
-    ChartAxis("cax", "PF6/Chart/ChartAxis"),
+    ChartAxis("PF6/Chart/ChartAxis"),
 
-    ChartBar("cba", "PF6/Chart/ChartBar"),
+    ChartBar("PF6/Chart/ChartBar"),
 
-    ChartBoxPlot("cbp", "PF6/Chart/ChartBoxPlot"),
+    ChartBoxPlot("PF6/Chart/ChartBoxPlot"),
 
-    ChartBullet("cb", "PF6/Chart/ChartBullet"),
+    ChartBullet("PF6/Chart/ChartBullet"),
 
-    ChartContainer("cc", "PF6/Chart/ChartContainer"),
+    ChartContainer("PF6/Chart/ChartContainer"),
 
-    ChartDonut("cd", "PF6/Chart/ChartDonut"),
+    ChartDonut("PF6/Chart/ChartDonut"),
 
-    ChartDonutThreshold("cdt", "PF6/Chart/ChartDonutThreshold"),
+    ChartDonutThreshold("PF6/Chart/ChartDonutThreshold"),
 
-    ChartDonutUtilization("cdu", "PF6/Chart/ChartDonutUtilization"),
+    ChartDonutUtilization("PF6/Chart/ChartDonutUtilization"),
 
-    ChartGroup("cg", "PF6/Chart/ChartGroup"),
+    ChartGroup("PF6/Chart/ChartGroup"),
 
-    ChartLabel("cl", "PF6/Chart/ChartLabel"),
+    ChartLabel("PF6/Chart/ChartLabel"),
 
-    ChartLine("cln", "PF6/Chart/ChartLine"),
+    ChartLine("PF6/Chart/ChartLine"),
 
-    ChartPie("cp", "PF6/Chart/ChartPie"),
+    ChartPie("PF6/Chart/ChartPie"),
 
-    ChartScatter("csc", "PF6/Chart/ChartScatter"),
+    ChartScatter("PF6/Chart/ChartScatter"),
 
-    ChartStack("cs", "PF6/Chart/ChartStack"),
+    ChartStack("PF6/Chart/ChartStack"),
 
-    ChartThreshold("ct", "PF6/Chart/ChartThreshold");
+    ChartThreshold("PF6/Chart/ChartThreshold");
 
-    public final String id;
     public final String chartName;
 
-    ChartType(String id, String chartName) {
-        this.id = id;
+    ChartType(String chartName) {
         this.chartName = chartName;
     }
 }

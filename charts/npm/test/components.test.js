@@ -126,6 +126,19 @@ describe("pie and donut charts", () => {
         expect(child.type).toBe(ChartDonutUtilization);
         expect(child.props).toMatchObject({ title: "45%", thresholds: [{ value: 60 }] });
     });
+
+    it("passes the color scale of donut utilization and threshold charts", () => {
+        const threshold = create("pfj-chart-donut-threshold");
+        threshold.colorScale = ["#06c"];
+        const utilization = create("pfj-chart-donut-utilization");
+        utilization.colorScale = ["#4cb140", "#f0f0f0"];
+        threshold.append(utilization);
+
+        const tree = buildReactElement(threshold);
+
+        expect(tree.props.colorScale).toEqual(["#06c"]);
+        expect(React.Children.only(tree.props.children).props.colorScale).toEqual(["#4cb140", "#f0f0f0"]);
+    });
 });
 
 describe("pfj-chart-container", () => {

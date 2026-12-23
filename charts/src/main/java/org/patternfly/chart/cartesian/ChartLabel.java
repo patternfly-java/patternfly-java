@@ -40,7 +40,7 @@ public class ChartLabel extends BaseChart<ChartElement, ChartLabel> {
 
     ChartLabel(String text) {
         super(ChartType.ChartLabel, Js.uncheckedCast(createHtmlElement("pfj-chart-label", ChartElement.class)));
-        element().setAttribute("text", text);
+        element().setOrRemoveAttribute("text", text);
     }
 
     // ------------------------------------------------------ builder

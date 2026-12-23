@@ -18,11 +18,13 @@ package org.patternfly.chart.utilization;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ColorScaleSupport;
 import org.patternfly.chart.ConstrainToVisibleAreaSupport;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.InvertSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.SubTitlePositionSupport;
 import org.patternfly.chart.ThemeSupport;
@@ -43,10 +45,12 @@ import static org.patternfly.chart.Threshold.threshold;
  */
 public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElement, ChartDonutUtilization> implements
         AriaSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
+        ColorScaleSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         ConstrainToVisibleAreaSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         InvertSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         LabelsSupport<ChartDonutUtilizationElement, ChartDonutUtilization, Data>,
         LegendSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
+        PaddingSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         SizeSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         SubTitlePositionSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         ThemeSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,

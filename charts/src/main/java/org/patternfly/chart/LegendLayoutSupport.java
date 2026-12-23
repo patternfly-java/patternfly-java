@@ -35,13 +35,13 @@ public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuil
 
     /** Sets the orientation of the legend. */
     default B legendOrientation(LegendOrientation orientation) {
-        element().legendOrientation = orientation.name();
+        element().legendOrientation = orientation != null ? orientation.name() : null;
         return that();
     }
 
     /** Sets the position of the legend relative to the chart. */
     default B legendPosition(LegendPosition position) {
-        element().legendPosition = position.value;
+        element().legendPosition = position != null ? position.value : null;
         return that();
     }
 }

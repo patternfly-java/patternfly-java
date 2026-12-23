@@ -20,6 +20,7 @@ import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartElement;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.DomainSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 
@@ -60,6 +61,7 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
         AriaSupport<ChartElement, ChartGroup>,
         DomainSupport<ChartElement, ChartGroup>,
         HorizontalSupport<ChartElement, ChartGroup>,
+        PaddingSupport<ChartElement, ChartGroup>,
         SizeSupport<ChartElement, ChartGroup>,
         ThemeSupport<ChartElement, ChartGroup> {
 
@@ -111,7 +113,7 @@ public class ChartGroup extends BaseChart<ChartElement, ChartGroup> implements
 
     /** Sets the container of this group. A group has at most one container: an existing container is replaced. */
     public ChartGroup addContainer(ChartContainer container) {
-        ChartContainer.replaceContainer(element(), container);
+        replaceChild(container.element());
         return this;
     }
 

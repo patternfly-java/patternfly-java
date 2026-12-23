@@ -24,6 +24,7 @@ import org.patternfly.chart.Data;
 import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
+import org.patternfly.chart.PaddingSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 
@@ -43,6 +44,7 @@ public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
         DataSupport<ChartPieElement, ChartPie>,
         LabelsSupport<ChartPieElement, ChartPie, Data>,
         LegendSupport<ChartPieElement, ChartPie>,
+        PaddingSupport<ChartPieElement, ChartPie>,
         SizeSupport<ChartPieElement, ChartPie>,
         ThemeSupport<ChartPieElement, ChartPie> {
 

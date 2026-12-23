@@ -29,7 +29,9 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/threshold-chart">PatternFly threshold chart</a>
  */
 public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThreshold> implements
-        SeriesSupport<ChartThresholdElement, ChartThreshold> {
+        InterpolationSupport<ChartThresholdElement, ChartThreshold>,
+        SeriesSupport<ChartThresholdElement, ChartThreshold>,
+        StrokeDasharraySupport<ChartThresholdElement, ChartThreshold> {
 
     // ------------------------------------------------------ factory
 
@@ -48,7 +50,7 @@ public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThresh
 
     /** Sets the color of the line, for example a CSS custom property like {@code var(--my-color)}. */
     public ChartThreshold stroke(String color) {
-        element().setAttribute("stroke", color);
+        element().setOrRemoveAttribute("stroke", color);
         return this;
     }
 

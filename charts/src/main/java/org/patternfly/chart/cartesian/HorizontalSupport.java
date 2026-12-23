@@ -20,7 +20,7 @@ import org.jboss.elemento.TypedBuilder;
 import org.patternfly.chart.ChartElement;
 
 /**
- * Capability interface for groups and stacks that can draw their series horizontally.
+ * Capability interface for charts, groups and stacks that can draw their series horizontally.
  *
  * @param <E> the type of the chart element
  * @param <B> the type of the chart (builder)

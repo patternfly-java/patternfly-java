@@ -18,7 +18,7 @@ import { ChartDonutThreshold } from "@patternfly/react-charts/victory";
 
 export class ChartDonutThresholdWebComponent extends ReactWrapperElement {
     static reactComponent = ChartDonutThreshold;
-    static properties = COMMON_PROPERTIES;
+    static properties = [...COMMON_PROPERTIES, "colorScale"];
 }
 
 defineChartElement("pfj-chart-donut-threshold", ChartDonutThresholdWebComponent);

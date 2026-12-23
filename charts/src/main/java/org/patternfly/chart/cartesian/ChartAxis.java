@@ -76,7 +76,7 @@ public class ChartAxis extends BaseChart<ChartAxisElement, ChartAxis> {
 
     /** Sets the label of the axis. */
     public ChartAxis label(String label) {
-        element().setAttribute("label", label);
+        element().setOrRemoveAttribute("label", label);
         return this;
     }
 

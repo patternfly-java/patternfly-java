@@ -19,19 +19,16 @@ import org.jboss.elemento.IsElement;
 import org.jboss.elemento.TypedBuilder;
 
 /**
- * Capability interface for charts with a configurable size and padding.
+ * Capability interface for charts with a configurable size.
+ *
+ * @param <E> the type of the chart element
+ * @param <B> the type of the chart (builder)
  */
 public interface SizeSupport<E extends ChartElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>, IsElement<E> {
 
     /** Sets the height of the chart in pixels. */
     default B height(int height) {
         element().height = height;
-        return that();
-    }
-
-    /** Sets the padding between the edges of the chart and the data area. */
-    default B padding(Padding padding) {
-        element().padding = padding;
         return that();
     }
 

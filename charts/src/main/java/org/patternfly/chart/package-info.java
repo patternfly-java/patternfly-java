@@ -28,14 +28,16 @@
  *     <li>{@link org.patternfly.chart.ChartComponent} - Common chart interface</li>
  *     <li>{@link org.patternfly.chart.BaseChart} - Base class for all charts (element plumbing and OUIA)</li>
  *     <li>Capability interfaces implemented by the charts that support them: {@link org.patternfly.chart.SizeSupport},
- *     {@link org.patternfly.chart.LegendSupport}, {@link org.patternfly.chart.LegendLayoutSupport},
- *     {@link org.patternfly.chart.ThemeSupport}, {@link org.patternfly.chart.TitleSupport},
- *     {@link org.patternfly.chart.SubTitlePositionSupport}, {@link org.patternfly.chart.LabelsSupport},
- *     {@link org.patternfly.chart.DataSupport}, {@link org.patternfly.chart.ColorScaleSupport},
- *     {@link org.patternfly.chart.InvertSupport}, {@link org.patternfly.chart.ConstrainToVisibleAreaSupport},
- *     {@link org.patternfly.chart.LegendItemsPerRowSupport}, {@link org.patternfly.chart.DomainSupport}, and
- *     {@link org.patternfly.chart.AriaSupport}. Series of axis-based charts implement
- *     {@link org.patternfly.chart.cartesian.SeriesSupport}, groups and stacks
+ *     {@link org.patternfly.chart.PaddingSupport}, {@link org.patternfly.chart.LegendSupport},
+ *     {@link org.patternfly.chart.LegendLayoutSupport}, {@link org.patternfly.chart.ThemeSupport},
+ *     {@link org.patternfly.chart.TitleSupport}, {@link org.patternfly.chart.SubTitlePositionSupport},
+ *     {@link org.patternfly.chart.LabelsSupport}, {@link org.patternfly.chart.DataSupport},
+ *     {@link org.patternfly.chart.ColorScaleSupport}, {@link org.patternfly.chart.InvertSupport},
+ *     {@link org.patternfly.chart.ConstrainToVisibleAreaSupport}, {@link org.patternfly.chart.LegendItemsPerRowSupport},
+ *     {@link org.patternfly.chart.DomainSupport}, and {@link org.patternfly.chart.AriaSupport}. Series of axis-based charts
+ *     implement {@link org.patternfly.chart.cartesian.SeriesSupport}, areas, lines and thresholds
+ *     {@link org.patternfly.chart.cartesian.InterpolationSupport}, lines and thresholds
+ *     {@link org.patternfly.chart.cartesian.StrokeDasharraySupport}, and the chart, groups and stacks
  *     {@link org.patternfly.chart.cartesian.HorizontalSupport}</li>
  *     <li>{@link org.patternfly.chart.Data} - Data point with an x value (string, number, or date), a y value, and an
  *     optional name</li>

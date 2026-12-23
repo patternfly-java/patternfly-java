@@ -49,7 +49,7 @@ public class ChartBoxPlot extends BaseChart<ChartBoxPlotElement, ChartBoxPlot> i
 
     /** Sets the position of the labels relative to the box plot. */
     public ChartBoxPlot labelOrientation(LabelOrientation orientation) {
-        element().setAttribute("label-orientation", orientation.name());
+        element().setOrRemoveAttribute("label-orientation", orientation != null ? orientation.name() : null);
         return this;
     }
 

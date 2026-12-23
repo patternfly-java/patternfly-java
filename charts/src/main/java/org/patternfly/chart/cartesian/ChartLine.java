@@ -28,7 +28,9 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/line-chart">PatternFly line chart</a>
  */
 public class ChartLine extends BaseChart<ChartLineElement, ChartLine> implements
-        SeriesSupport<ChartLineElement, ChartLine> {
+        InterpolationSupport<ChartLineElement, ChartLine>,
+        SeriesSupport<ChartLineElement, ChartLine>,
+        StrokeDasharraySupport<ChartLineElement, ChartLine> {
 
     // ------------------------------------------------------ factory
 
@@ -43,21 +45,6 @@ public class ChartLine extends BaseChart<ChartLineElement, ChartLine> implements
     }
 
     // ------------------------------------------------------ builder
-
-    /** Sets the interpolation between the data points. */
-    public ChartLine interpolation(Interpolation interpolation) {
-        element().setAttribute("interpolation", interpolation.name());
-        return this;
-    }
-
-    /**
-     * Sets the pattern of dashes and gaps of the line, for example {@code "3,3"} for a dashed line. Use
-     * {@link org.patternfly.chart.LegendData#symbol(String) symbol("dash")} for the matching legend entry.
-     */
-    public ChartLine strokeDasharray(String dasharray) {
-        element().setAttribute("stroke-dasharray", dasharray);
-        return this;
-    }
 
     @Override
     public ChartLine that() {
