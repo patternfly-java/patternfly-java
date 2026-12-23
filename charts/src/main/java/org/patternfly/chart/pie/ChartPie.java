@@ -18,13 +18,14 @@ package org.patternfly.chart.pie;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ColorScaleSupport;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.ThemeSupport;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -36,6 +37,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  */
 public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
         AriaSupport<ChartPieElement, ChartPie>,
+        ColorScaleSupport<ChartPieElement, ChartPie>,
+        DataSupport<ChartPieElement, ChartPie>,
         LabelsSupport<ChartPieElement, ChartPie, Data>,
         LegendSupport<ChartPieElement, ChartPie>,
         SizeSupport<ChartPieElement, ChartPie>,
@@ -55,24 +58,8 @@ public class ChartPie extends BaseChart<ChartPieElement, ChartPie> implements
 
     // ------------------------------------------------------ builder
 
-    public ChartPie data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
-    public ChartPie colorScale(String... colors) {
-        element().colorScale = colors != null ? JsArray.of(colors) : new JsArray<>();
-        return this;
-    }
-
     @Override
     public ChartPie that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

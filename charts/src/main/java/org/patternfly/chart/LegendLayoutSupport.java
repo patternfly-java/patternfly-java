@@ -26,7 +26,7 @@ public interface LegendLayoutSupport<E extends ChartElement, B extends TypedBuil
 
     /** Sets the orientation of the legend. */
     default B legendOrientation(LegendOrientation orientation) {
-        element().legendOrientation = orientation.name().toLowerCase();
+        element().legendOrientation = orientation.name();
         return that();
     }
 

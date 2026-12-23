@@ -19,13 +19,14 @@ import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.DataSupport;
+import org.patternfly.chart.InvertSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.SizeSupport;
 import org.patternfly.chart.SubTitlePositionSupport;
 import org.patternfly.chart.ThemeSupport;
 import org.patternfly.chart.TitleSupport;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -37,6 +38,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  */
 public class ChartDonutThreshold extends BaseChart<ChartDonutThresholdElement, ChartDonutThreshold> implements
         AriaSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
+        DataSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
+        InvertSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
         LabelsSupport<ChartDonutThresholdElement, ChartDonutThreshold, Data>,
         SizeSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
         SubTitlePositionSupport<ChartDonutThresholdElement, ChartDonutThreshold>,
@@ -68,24 +71,8 @@ public class ChartDonutThreshold extends BaseChart<ChartDonutThresholdElement, C
 
     // ------------------------------------------------------ builder
 
-    public ChartDonutThreshold data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
-    public ChartDonutThreshold invert() {
-        element().setAttribute("invert", true);
-        return this;
-    }
-
     @Override
     public ChartDonutThreshold that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

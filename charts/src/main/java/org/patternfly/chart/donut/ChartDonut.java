@@ -18,7 +18,9 @@ package org.patternfly.chart.donut;
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
+import org.patternfly.chart.ColorScaleSupport;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.DataSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
 import org.patternfly.chart.SizeSupport;
@@ -26,7 +28,6 @@ import org.patternfly.chart.SubTitlePositionSupport;
 import org.patternfly.chart.ThemeSupport;
 import org.patternfly.chart.TitleSupport;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -38,6 +39,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  */
 public class ChartDonut extends BaseChart<ChartDonutElement, ChartDonut> implements
         AriaSupport<ChartDonutElement, ChartDonut>,
+        ColorScaleSupport<ChartDonutElement, ChartDonut>,
+        DataSupport<ChartDonutElement, ChartDonut>,
         LabelsSupport<ChartDonutElement, ChartDonut, Data>,
         LegendSupport<ChartDonutElement, ChartDonut>,
         SizeSupport<ChartDonutElement, ChartDonut>,
@@ -59,19 +62,8 @@ public class ChartDonut extends BaseChart<ChartDonutElement, ChartDonut> impleme
 
     // ------------------------------------------------------ builder
 
-    public ChartDonut data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
     @Override
     public ChartDonut that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

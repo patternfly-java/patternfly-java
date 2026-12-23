@@ -26,7 +26,7 @@ public interface SubTitlePositionSupport<E extends ChartElement, B extends Typed
 
     /** Sets the position of the subtitle relative to the title. */
     default B subTitlePosition(SubTitlePosition position) {
-        element().subTitlePosition = position.name().toLowerCase();
+        element().subTitlePosition = position.name();
         return that();
     }
 }

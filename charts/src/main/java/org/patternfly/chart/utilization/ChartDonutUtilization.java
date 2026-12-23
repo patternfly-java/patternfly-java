@@ -19,6 +19,7 @@ import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
+import org.patternfly.chart.InvertSupport;
 import org.patternfly.chart.LabelsSupport;
 import org.patternfly.chart.LegendSupport;
 import org.patternfly.chart.SizeSupport;
@@ -41,6 +42,7 @@ import static org.patternfly.chart.Threshold.threshold;
  */
 public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElement, ChartDonutUtilization> implements
         AriaSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
+        InvertSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         LabelsSupport<ChartDonutUtilizationElement, ChartDonutUtilization, Data>,
         LegendSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
         SizeSupport<ChartDonutUtilizationElement, ChartDonutUtilization>,
@@ -65,11 +67,6 @@ public class ChartDonutUtilization extends BaseChart<ChartDonutUtilizationElemen
 
     public ChartDonutUtilization data(Data data) {
         element().data = data;
-        return this;
-    }
-
-    public ChartDonutUtilization invert() {
-        element().setAttribute("invert", true);
         return this;
     }
 

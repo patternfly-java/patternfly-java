@@ -15,11 +15,9 @@
  */
 package org.patternfly.chart.cartesian;
 
-import org.jboss.elemento.IsElement;
 import org.jboss.elemento.TypedBuilder;
 import org.patternfly.chart.Data;
-
-import elemental2.core.JsArray;
+import org.patternfly.chart.DataSupport;
 
 /**
  * Capability interface for the series of an axis-based chart: a list of data points with an optional name.
@@ -27,14 +25,7 @@ import elemental2.core.JsArray;
  * @param <E> the type of the series element
  * @param <B> the type of the series (builder)
  */
-public interface SeriesSupport<E extends SeriesElement, B extends TypedBuilder<E, B>> extends TypedBuilder<E, B>,
-        IsElement<E> {
-
-    /** Sets the data points of the series. */
-    default B data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return that();
-    }
+public interface SeriesSupport<E extends SeriesElement, B extends TypedBuilder<E, B>> extends DataSupport<E, B> {
 
     /**
      * Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip.
@@ -44,10 +35,5 @@ public interface SeriesSupport<E extends SeriesElement, B extends TypedBuilder<E
     default B name(String name) {
         element().setAttribute("name", name);
         return that();
-    }
-
-    /** Returns the data points of the series. */
-    default JsArray<Data> data() {
-        return element().data;
     }
 }

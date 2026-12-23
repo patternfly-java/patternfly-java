@@ -115,6 +115,9 @@ ChartContainerElement.prototype.legendTooltipTitle;
 function ChartElement() {
 }
 
+/** @type {!Array<string>} */
+ChartElement.prototype.colorScale;
+
 /** @type {!ChartRange} */
 ChartElement.prototype.domain;
 
@@ -198,9 +201,6 @@ function ChartPieElement() {
 
 /** @type {!Array<!Data>} */
 ChartPieElement.prototype.data;
-
-/** @type {!Array<string>} */
-ChartPieElement.prototype.colorScale;
 
 /** @constructor */
 function ChartScatterElement() {

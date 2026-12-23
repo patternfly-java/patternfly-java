@@ -27,6 +27,7 @@ import jsinterop.annotations.JsType;
 @JsType(isNative = true, namespace = JsPackage.GLOBAL)
 public class ChartElement extends HTMLElement {
 
+    public JsArray<String> colorScale;
     public Range domain;
     public Range domainPadding;
     public double height;
