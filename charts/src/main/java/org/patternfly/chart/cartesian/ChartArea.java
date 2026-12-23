@@ -17,9 +17,7 @@ package org.patternfly.chart.cartesian;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
-import org.patternfly.chart.Data;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -30,7 +28,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/area-chart">PatternFly area chart</a>
  */
-public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> {
+public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> implements
+        SeriesSupport<ChartAreaElement, ChartArea> {
 
     // ------------------------------------------------------ factory
 
@@ -46,31 +45,14 @@ public class ChartArea extends BaseChart<ChartAreaElement, ChartArea> {
 
     // ------------------------------------------------------ builder
 
-    public ChartArea data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
     /** Sets the interpolation between the data points. */
     public ChartArea interpolation(Interpolation interpolation) {
         element().setAttribute("interpolation", interpolation.name());
         return this;
     }
 
-    /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
-    public ChartArea name(String name) {
-        element().setAttribute("name", name);
-        return this;
-    }
-
     @Override
     public ChartArea that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

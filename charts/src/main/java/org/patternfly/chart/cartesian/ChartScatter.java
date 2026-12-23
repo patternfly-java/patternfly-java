@@ -17,9 +17,7 @@ package org.patternfly.chart.cartesian;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
-import org.patternfly.chart.Data;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -30,7 +28,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/scatter-chart">PatternFly scatter chart</a>
  */
-public class ChartScatter extends BaseChart<ChartScatterElement, ChartScatter> {
+public class ChartScatter extends BaseChart<ChartScatterElement, ChartScatter> implements
+        SeriesSupport<ChartScatterElement, ChartScatter> {
 
     // ------------------------------------------------------ factory
 
@@ -46,28 +45,8 @@ public class ChartScatter extends BaseChart<ChartScatterElement, ChartScatter> {
 
     // ------------------------------------------------------ builder
 
-    public ChartScatter data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
-    /**
-     * Sets the name of the series. The name is available as {@link Data#childName()} in a labels function, for example to
-     * show tooltips for some series only.
-     */
-    public ChartScatter name(String name) {
-        element().setAttribute("name", name);
-        return this;
-    }
-
     @Override
     public ChartScatter that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

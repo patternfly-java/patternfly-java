@@ -22,7 +22,6 @@ import org.patternfly.chart.ChartType;
 import org.patternfly.chart.Data;
 import org.patternfly.chart.LabelsSupport;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -35,7 +34,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  * @see <a href="https://www.patternfly.org/charts/bar-chart">PatternFly bar chart</a>
  */
 public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
-        LabelsSupport<ChartBarElement, ChartBar, Data> {
+        LabelsSupport<ChartBarElement, ChartBar, Data>,
+        SeriesSupport<ChartBarElement, ChartBar> {
 
     // ------------------------------------------------------ factory
 
@@ -57,20 +57,9 @@ public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
         return this;
     }
 
-    public ChartBar data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
     /** Sets a function that returns the fill color of the bar of a data point, for example a color per severity. */
     public ChartBar fill(Function<Data, String> fill) {
         element().fill = datum -> fill.apply(Js.cast(datum));
-        return this;
-    }
-
-    /** Sets the name of the series. Use the name to link a legend entry to the series, for example in a legend tooltip. */
-    public ChartBar name(String name) {
-        element().setAttribute("name", name);
         return this;
     }
 
@@ -89,11 +78,5 @@ public class ChartBar extends BaseChart<ChartBarElement, ChartBar> implements
     @Override
     public ChartBar that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

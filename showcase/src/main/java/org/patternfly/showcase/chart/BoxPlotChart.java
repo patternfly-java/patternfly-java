@@ -29,6 +29,7 @@ import static org.jboss.elemento.Elements.div;
 import static org.patternfly.chart.ChartThemeColor.blue;
 import static org.patternfly.chart.ChartThemeColor.green;
 import static org.patternfly.chart.ChartThemeColor.yellow;
+import static org.patternfly.chart.Data.boxPlot;
 import static org.patternfly.chart.Data.data;
 import static org.patternfly.chart.LegendData.legendData;
 import static org.patternfly.chart.LegendOrientation.vertical;
@@ -75,10 +76,10 @@ public class BoxPlotChart extends SnippetPage {
                                 .addAxis(chartAxis())
                                 .addAxis(chartAxis().dependentAxis().showGrid())
                                 .addBoxPlot(chartBoxPlot()
-                                        .data(data("2015", new double[]{1, 2, 3, 5}, "Cats"),
-                                                data("2016", new double[]{3, 2, 8, 10}, "Cats"),
-                                                data("2017", new double[]{2, 8, 6, 5}, "Cats"),
-                                                data("2018", new double[]{1, 3, 2, 9}, "Cats"))))
+                                        .data(boxPlot("2015", new double[]{1, 2, 3, 5}, "Cats"),
+                                                boxPlot("2016", new double[]{3, 2, 8, 10}, "Cats"),
+                                                boxPlot("2017", new double[]{2, 8, 6, 5}, "Cats"),
+                                                boxPlot("2018", new double[]{1, 3, 2, 9}, "Cats"))))
                         .element()
                 // @code-end:box-plot-right-legend
         ));
@@ -105,10 +106,10 @@ public class BoxPlotChart extends SnippetPage {
                                         .labelOrientation(right)
                                         .maxLabels()
                                         .minLabels()
-                                        .data(data("2015", new double[]{1, 2, 3, 5}, "Cats"),
-                                                data("2016", new double[]{3, 2, 8, 10}, "Cats"),
-                                                data("2017", new double[]{2, 8, 6, 5}, "Cats"),
-                                                data("2018", new double[]{1, 3, 2, 9}, "Cats"))))
+                                        .data(boxPlot("2015", new double[]{1, 2, 3, 5}, "Cats"),
+                                                boxPlot("2016", new double[]{3, 2, 8, 10}, "Cats"),
+                                                boxPlot("2017", new double[]{2, 8, 6, 5}, "Cats"),
+                                                boxPlot("2018", new double[]{1, 3, 2, 9}, "Cats"))))
                         .element()
                 // @code-end:box-plot-labels
         ));
@@ -157,10 +158,10 @@ public class BoxPlotChart extends SnippetPage {
                                                 data("2017", 12, "Limit"), data("2018", 12, "Limit")))
                                 .addBoxPlot(chartBoxPlot()
                                         .name("cats")
-                                        .data(data("2015", new double[0], "Cats"),
-                                                data("2016", new double[]{3, 2, 8, 10}, "Cats"),
-                                                data("2017", new double[]{2, 8, 6, 5}, "Cats"),
-                                                data("2018", new double[]{1, 3, 2, 9}, "Cats"))))
+                                        .data(boxPlot("2015", new double[0], "Cats"),
+                                                boxPlot("2016", new double[]{3, 2, 8, 10}, "Cats"),
+                                                boxPlot("2017", new double[]{2, 8, 6, 5}, "Cats"),
+                                                boxPlot("2018", new double[]{1, 3, 2, 9}, "Cats"))))
                         .element()
                 // @code-end:box-plot-embedded-legend
         ));

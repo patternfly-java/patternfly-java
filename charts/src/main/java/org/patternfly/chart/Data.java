@@ -74,20 +74,20 @@ public class Data {
     }
 
     /**
-     * Creates a named data point of a box plot with a string x value. The y value is the list of values the box plot
-     * summarizes. Without values, the box plot shows no data for this x value.
+     * Creates a named data point of a box plot with a string x value. The values are the list of values the box plot
+     * summarizes (the y value of the data point). Without values, the box plot shows no data for this x value.
      */
     @JsOverlay
-    public static Data data(String x, double[] y, String name) {
-        JsArray<Object> values = new JsArray<>();
-        if (y == null || y.length == 0) {
-            values.push((Object) null);
+    public static Data boxPlot(String x, double[] values, String name) {
+        JsArray<Object> y = new JsArray<>();
+        if (values == null || values.length == 0) {
+            y.push((Object) null);
         } else {
-            for (double value : y) {
-                values.push(value);
+            for (double value : values) {
+                y.push(value);
             }
         }
-        return create(x, values, name);
+        return create(x, y, name);
     }
 
     /**
@@ -95,7 +95,7 @@ public class Data {
      * timeline of horizontal bars.
      */
     @JsOverlay
-    public static Data data(double x, JsDate y0, JsDate y, String name) {
+    public static Data range(double x, JsDate y0, JsDate y, String name) {
         Data data = create(x, y, name);
         Js.asPropertyMap(data).set("y0", y0);
         return data;

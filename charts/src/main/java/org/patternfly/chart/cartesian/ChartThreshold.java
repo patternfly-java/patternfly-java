@@ -17,9 +17,7 @@ package org.patternfly.chart.cartesian;
 
 import org.patternfly.chart.BaseChart;
 import org.patternfly.chart.ChartType;
-import org.patternfly.chart.Data;
 
-import elemental2.core.JsArray;
 import jsinterop.base.Js;
 
 import static org.jboss.elemento.Elements.createHtmlElement;
@@ -30,7 +28,8 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/threshold-chart">PatternFly threshold chart</a>
  */
-public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThreshold> {
+public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThreshold> implements
+        SeriesSupport<ChartThresholdElement, ChartThreshold> {
 
     // ------------------------------------------------------ factory
 
@@ -47,20 +46,6 @@ public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThresh
 
     // ------------------------------------------------------ builder
 
-    public ChartThreshold data(Data... data) {
-        element().data = data != null ? JsArray.of(data) : new JsArray<>();
-        return this;
-    }
-
-    /**
-     * Sets the name of the threshold. Use the name to link a legend entry to the threshold, for example in a legend
-     * tooltip.
-     */
-    public ChartThreshold name(String name) {
-        element().setAttribute("name", name);
-        return this;
-    }
-
     /** Sets the color of the line, for example a CSS custom property like {@code var(--my-color)}. */
     public ChartThreshold stroke(String color) {
         element().setAttribute("stroke", color);
@@ -70,11 +55,5 @@ public class ChartThreshold extends BaseChart<ChartThresholdElement, ChartThresh
     @Override
     public ChartThreshold that() {
         return this;
-    }
-
-    // ------------------------------------------------------ api
-
-    public JsArray<Data> data() {
-        return element().data;
     }
 }

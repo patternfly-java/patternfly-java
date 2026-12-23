@@ -21,6 +21,7 @@ import org.patternfly.showcase.Snippet;
 import org.patternfly.showcase.SnippetPage;
 
 import static org.jboss.elemento.Elements.div;
+import static org.patternfly.chart.Domain.y;
 import static org.patternfly.chart.bullet.BulletData.bulletData;
 import static org.patternfly.chart.bullet.ChartBullet.chartBullet;
 import static org.patternfly.showcase.ApiDoc.Type.chart;
@@ -45,7 +46,7 @@ public class BulletChart extends SnippetPage {
                                 .primarySegmentedMeasureData(bulletData("Measure", 60))
                                 .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
                                 .labels(data -> data.name() + ": " + data.y())
-                                .maxDomain(100)
+                                .maxDomain(y(100))
                                 .height(150)
                                 .width(600))
                         .element()
@@ -66,7 +67,7 @@ public class BulletChart extends SnippetPage {
                                 .qualitativeRangeData(bulletData("Range", 50), bulletData("Range", 75))
                                 .qualitativeRangeLegendData("Range 1", "Range 2")
                                 .labels(data -> data.name() + ": " + data.y())
-                                .maxDomain(100)
+                                .maxDomain(y(100))
                                 .height(200)
                                 .width(600))
                         .element()

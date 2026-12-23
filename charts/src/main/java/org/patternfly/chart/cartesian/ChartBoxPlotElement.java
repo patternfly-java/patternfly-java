@@ -15,15 +15,9 @@
  */
 package org.patternfly.chart.cartesian;
 
-import org.patternfly.chart.ChartElement;
-import org.patternfly.chart.Data;
-
-import elemental2.core.JsArray;
 import jsinterop.annotations.JsPackage;
 import jsinterop.annotations.JsType;
 
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "HTMLElement")
-public class ChartBoxPlotElement extends ChartElement {
-
-    public JsArray<Data> data;
+public class ChartBoxPlotElement extends SeriesElement {
 }
