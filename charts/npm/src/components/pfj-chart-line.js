@@ -14,6 +14,7 @@
  *  limitations under the License.
  */
 import { defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
+import { withDataStyle } from "../data-style.js";
 import { ChartLine } from "@patternfly/react-charts/victory";
 
 /**
@@ -25,15 +26,7 @@ export class ChartLineWebComponent extends ReactWrapperElement {
     static properties = ["chartStyle", "data"];
 
     reactProps() {
-        const { chartStyle, strokeDasharray, ...props } = super.reactProps();
-        if (chartStyle === undefined && strokeDasharray === undefined) {
-            return props;
-        }
-        const style = { ...chartStyle };
-        if (strokeDasharray !== undefined) {
-            style.data = { ...style.data, strokeDasharray: String(strokeDasharray) };
-        }
-        return { ...props, style };
+        return withDataStyle(super.reactProps(), ["strokeDasharray"]);
     }
 }
 

@@ -13,12 +13,26 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+import React from "react";
 import { COMMON_PROPERTIES, defineChartElement, ReactWrapperElement } from "../react-wrapper.js";
-import { Chart } from "@patternfly/react-charts/victory";
+import { Chart, ChartLegend } from "@patternfly/react-charts/victory";
 
+/**
+ * The root of axis-based charts. The property legendItemsPerRow sets the number of legend items per row: either a number
+ * or a function that receives the width of the chart, for example to show fewer items per row on narrow charts.
+ */
 export class ChartWebComponent extends ReactWrapperElement {
     static reactComponent = Chart;
-    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "maxDomain", "minDomain"];
+    static properties = [...COMMON_PROPERTIES, "domain", "domainPadding", "legendItemsPerRow", "maxDomain", "minDomain"];
+
+    reactProps() {
+        const { legendItemsPerRow, ...props } = super.reactProps();
+        if (legendItemsPerRow === undefined) {
+            return props;
+        }
+        const itemsPerRow = typeof legendItemsPerRow === "function" ? legendItemsPerRow(props.width) : legendItemsPerRow;
+        return { ...props, legendComponent: React.createElement(ChartLegend, { itemsPerRow }) };
+    }
 }
 
 defineChartElement("pfj-chart", ChartWebComponent);

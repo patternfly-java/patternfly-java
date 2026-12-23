@@ -15,9 +15,10 @@
  */
 package org.patternfly.chart.cartesian;
 
+import java.util.function.IntUnaryOperator;
+
 import org.patternfly.chart.AriaSupport;
 import org.patternfly.chart.BaseChart;
-import org.patternfly.chart.ChartElement;
 import org.patternfly.chart.ChartType;
 import org.patternfly.chart.DomainSupport;
 import org.patternfly.chart.LegendSupport;
@@ -58,12 +59,12 @@ import static org.jboss.elemento.Elements.createHtmlElement;
  *
  * @see <a href="https://www.patternfly.org/charts/area-chart">PatternFly area chart</a>
  */
-public class Chart extends BaseChart<ChartElement, Chart> implements
-        AriaSupport<ChartElement, Chart>,
-        DomainSupport<ChartElement, Chart>,
-        LegendSupport<ChartElement, Chart>,
-        SizeSupport<ChartElement, Chart>,
-        ThemeSupport<ChartElement, Chart> {
+public class Chart extends BaseChart<CartesianChartElement, Chart> implements
+        AriaSupport<CartesianChartElement, Chart>,
+        DomainSupport<CartesianChartElement, Chart>,
+        LegendSupport<CartesianChartElement, Chart>,
+        SizeSupport<CartesianChartElement, Chart>,
+        ThemeSupport<CartesianChartElement, Chart> {
 
     // ------------------------------------------------------ factory
 
@@ -74,7 +75,7 @@ public class Chart extends BaseChart<ChartElement, Chart> implements
     // ------------------------------------------------------ instance
 
     Chart() {
-        super(ChartType.Chart, Js.uncheckedCast(createHtmlElement("pfj-chart", ChartElement.class)));
+        super(ChartType.Chart, Js.uncheckedCast(createHtmlElement("pfj-chart", CartesianChartElement.class)));
     }
 
     // ------------------------------------------------------ add
@@ -104,6 +105,15 @@ public class Chart extends BaseChart<ChartElement, Chart> implements
         return add(stack.element());
     }
 
+    /** Adds a threshold line. */
+    public Chart addThreshold(ChartThreshold threshold) {
+        return add(threshold);
+    }
+
+    public Chart add(ChartThreshold threshold) {
+        return add(threshold.element());
+    }
+
     /** Sets the container of this chart. A chart has at most one container: an existing container is replaced. */
     public Chart addContainer(ChartContainer container) {
         ChartContainer.replaceContainer(element(), container);
@@ -119,6 +129,21 @@ public class Chart extends BaseChart<ChartElement, Chart> implements
     }
 
     // ------------------------------------------------------ builder
+
+    /** Sets the number of legend items per row. */
+    public Chart legendItemsPerRow(int items) {
+        element().legendItemsPerRow = width -> items;
+        return this;
+    }
+
+    /**
+     * Sets a function that returns the number of legend items per row for the width of the chart in pixels, for example
+     * fewer items per row on narrow charts. The chart calls the function again when its width changes.
+     */
+    public Chart legendItemsPerRow(IntUnaryOperator itemsPerWidth) {
+        element().legendItemsPerRow = width -> itemsPerWidth.applyAsInt((int) width);
+        return this;
+    }
 
     @Override
     public Chart that() {

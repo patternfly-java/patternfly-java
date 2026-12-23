@@ -51,6 +51,15 @@ public class LegendData {
         return this;
     }
 
+    /** Sets the color of the symbol of this legend entry, for example a CSS custom property like {@code var(--my-color)}. */
+    @JsOverlay
+    public final LegendData symbolFill(String fill) {
+        LegendDataSymbol legendDataSymbol = symbol != null ? symbol : new LegendDataSymbol();
+        legendDataSymbol.fill = fill;
+        symbol = legendDataSymbol;
+        return this;
+    }
+
     public String childName;
     public String name;
     public LegendDataSymbol symbol;

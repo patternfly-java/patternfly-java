@@ -27,6 +27,13 @@
 // ------------------------------------------------------ elements (a-z)
 
 /** @constructor */
+function CartesianChartElement() {
+}
+
+/** @type {!ItemsPerRowFn} */
+CartesianChartElement.prototype.legendItemsPerRow;
+
+/** @constructor */
 function ChartAreaElement() {
 }
 
@@ -189,6 +196,13 @@ function ChartScatterElement() {
 /** @type {!Array<!Data>} */
 ChartScatterElement.prototype.data;
 
+/** @constructor */
+function ChartThresholdElement() {
+}
+
+/** @type {!Array<!Data>} */
+ChartThresholdElement.prototype.data;
+
 
 // ------------------------------------------------------ data classes (a-z)
 
@@ -296,3 +310,8 @@ var LabelsFn;
  * @typedef {function(*, number): string}
  */
 var TickFormatFn;
+
+/**
+ * @typedef {function(number): number}
+ */
+var ItemsPerRowFn;

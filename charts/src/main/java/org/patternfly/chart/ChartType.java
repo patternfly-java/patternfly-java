@@ -46,7 +46,9 @@ public enum ChartType {
 
     ChartScatter("csc", "PF6/Chart/ChartScatter"),
 
-    ChartStack("cs", "PF6/Chart/ChartStack");
+    ChartStack("cs", "PF6/Chart/ChartStack"),
+
+    ChartThreshold("ct", "PF6/Chart/ChartThreshold");
 
     public final String id;
     public final String chartName;
