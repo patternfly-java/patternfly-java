@@ -139,6 +139,16 @@ describe("reactProps", () => {
         expect(warn.mock.calls[0][0]).toContain('"label-component" is ignored');
     });
 
+    it("keeps free text attributes as strings", () => {
+        const el = document.createElement("test-root");
+        el.setAttribute("name", "2024");
+        el.setAttribute("label", "007");
+        el.setAttribute("text", "true");
+        el.setAttribute("aria-title", "42");
+
+        expect(el.reactProps()).toEqual({ name: "2024", label: "007", text: "true", ariaTitle: "42" });
+    });
+
     it("lets properties win over attributes", () => {
         const el = document.createElement("test-root");
         const labels = () => "label";
@@ -302,6 +312,15 @@ describe("root", () => {
         expect(mount.style.maxWidth).toBe("450px");
     });
 
+    it("drops the observed width when the root is hidden", () => {
+        const root = attach(document.createElement("test-root"));
+        root._onResize(400);
+        expect(root.reactProps().width).toBe(400);
+
+        root._onResize(0);
+        expect(root.reactProps().width).toBeUndefined();
+    });
+
     it("ignores the observed width for nested elements", () => {
         const root = document.createElement("test-root");
         const child = document.createElement("test-child");
@@ -344,6 +363,37 @@ describe("rendering", () => {
         await nextFrame();
 
         expect(render).toHaveBeenCalledTimes(1);
+    });
+
+    it("re-renders without a child that was removed", async () => {
+        const root = document.createElement("test-root");
+        const child = document.createElement("test-child");
+        root.append(child, document.createElement("test-child"));
+        attach(root);
+        await nextFrame();
+        const render = vi.spyOn(root, "renderNow");
+
+        child.remove();
+        // the mutation observer schedules the render in a microtask, after nextFrame() registered its callback
+        await nextFrame();
+        await nextFrame();
+
+        expect(render).toHaveBeenCalledTimes(1);
+        expect(React.Children.toArray(buildReactElement(root).props.children)).toHaveLength(1);
+    });
+
+    it("mounts and renders again when re-attached", async () => {
+        const root = attach(document.createElement("test-root"));
+        await nextFrame();
+        root.remove();
+        expect(root.isRoot()).toBe(false);
+
+        attach(root);
+        await nextFrame();
+        await nextFrame();
+
+        expect(root.isRoot()).toBe(true);
+        expect(root.shadowRoot.querySelector("[data-testid=root]")).not.toBeNull();
     });
 
     it("stops rendering when disconnected", async () => {
