@@ -69,7 +69,7 @@
     "victory-voronoi-container": "catalog:victory",
     "victory-zoom-container": "catalog:victory",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "1.12.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
