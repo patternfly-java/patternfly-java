@@ -207,10 +207,15 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
     }
 
     public Tr add(Tr child) {
+        // compute the anchor before adding the child: new rows go after the subtree of the current last child
+        HTMLElement after = lastDescendantElement();
         children.add(child);
-        if (isAttached(element())) {
-            HTMLElement after = children.isEmpty() ? element() : children.getLast().element();
-            internalAddChild(child, after);
+        // if the siblings are not yet in the DOM, finishChildren() will insert the child later
+        if (isAttached(element()) && isAttached(after)) {
+            insertChild(child, after);
+            if (titleCell != null) {
+                titleCell.addToggle();
+            }
         }
         return this;
     }
@@ -234,7 +239,9 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
                 }
             });
             keyHandler = bind(element(), keydown, e -> {
-                if (Enter.match(e) || Spacebar.match(e)) {
+                // Only handle keys pressed on the row itself, not on controls inside the row (e.g. the
+                // expand toggle). Otherwise preventDefault() would suppress the control's own activation.
+                if (e.target == element() && (Enter.match(e) || Spacebar.match(e))) {
                     e.preventDefault();
                     Table table = lookupComponent();
                     table.select(this);
@@ -395,9 +402,9 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
                         clearTimeout(handle);
                         failSafeRemoveFromParent(loadingItem[0]);
 
+                        HTMLElement after = element();
                         for (Tr tr : children) {
-                            HTMLElement after = this.children.isEmpty() ? element() : this.children.getLast().element();
-                            internalAddChild(tr, after);
+                            after = insertChild(tr, after);
                             this.children.add(tr);
                         }
                         if (this.children.isEmpty() && titleCell != null) {
@@ -533,12 +540,12 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
 
     void finishChildren() {
         if (!children.isEmpty()) {
+            HTMLElement after = element();
             for (Tr child : children) {
-                internalAddChild(child, element());
-                child.finishChildren();
-                if (titleCell != null) {
-                    titleCell.addToggle();
-                }
+                after = insertChild(child, after);
+            }
+            if (titleCell != null) {
+                titleCell.addToggle();
             }
         } else if (status == pending && asyncChildren != null) {
             if (titleCell != null) {
@@ -547,11 +554,34 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
         }
     }
 
+    /** Returns all descendant rows (children, grandchildren, ...). */
+    List<Tr> descendants() {
+        List<Tr> descendants = new ArrayList<>();
+        collectAllChildren(descendants);
+        return descendants;
+    }
+
     private void collectAllChildren(List<Tr> allChildren) {
         allChildren.addAll(children);
         for (Tr child : children) {
             child.collectAllChildren(allChildren);
         }
+    }
+
+    /**
+     * Inserts the child and its subtree after the given element.
+     *
+     * @return the last element of the inserted subtree, to be used as anchor for the next sibling
+     */
+    private HTMLElement insertChild(Tr child, HTMLElement after) {
+        internalAddChild(child, after);
+        child.finishChildren();
+        return child.lastDescendantElement();
+    }
+
+    /** Returns the element of the last row in this row's subtree, or this row's element if it has no children. */
+    private HTMLElement lastDescendantElement() {
+        return children.isEmpty() ? element() : children.getLast().lastDescendantElement();
     }
 
     private void internalAddChild(Tr child, HTMLElement after) {

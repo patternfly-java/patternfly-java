@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Tree table rows appear in the order they were added. Before, sibling rows were inserted in reverse order, and a row added with `Tr.add(Tr)` after the table was attached could end up inside the subtree of its previous sibling ([#660](https://github.com/patternfly-java/patternfly-java/issues/660))
+- Selecting a row in a tree table with `SelectionMode.single` deselects a previously selected nested row ([#661](https://github.com/patternfly-java/patternfly-java/issues/661))
+- Clicking the expand toggle of a clickable tree table row, or pressing Enter or Space on it, only expands or collapses the row and no longer selects it ([#662](https://github.com/patternfly-java/patternfly-java/issues/662))
+
 ## [0.19.0] - 2026-12-23
 
 This release completes the PatternFly charts: all chart types of PatternFly are now available in PatternFly Java, including the new axis-based [area](https://patternfly-java.github.io/charts/area), [bar](https://patternfly-java.github.io/charts/bar), [box plot](https://patternfly-java.github.io/charts/box-plot), [line](https://patternfly-java.github.io/charts/line), [scatter](https://patternfly-java.github.io/charts/scatter), [sparkline](https://patternfly-java.github.io/charts/sparkline), [stack](https://patternfly-java.github.io/charts/stack) and [threshold](https://patternfly-java.github.io/charts/threshold) charts, composed of the same building blocks as in PatternFly React. The [bullet chart](https://patternfly-java.github.io/charts/bullet) now covers all PatternFly examples.

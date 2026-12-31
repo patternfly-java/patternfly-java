@@ -472,6 +472,9 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
         for (Tbody tbody : items.values()) {
             for (Tr row : tbody.items.values()) {
                 row.markSelected(false);
+                for (Tr descendant : row.descendants()) {
+                    descendant.markSelected(false);
+                }
             }
         }
     }
