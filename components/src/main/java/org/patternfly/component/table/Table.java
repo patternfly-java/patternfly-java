@@ -343,34 +343,20 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
     }
 
     public void select(Tr item, boolean selected, boolean fireEvent) {
-        for (Tbody tbody : items.values()) {
-            if (selectionMode != null && item != null) {
-                if (selectionMode == single) {
-                    if (selected) {
-                        unselectAll();
-                    }
-                    item.markSelected(selected);
-                    if (fireEvent) {
-                        fireSingleSelection(item, selected);
-                    }
-                } else if (selectionMode == multi) {
-                    item.markSelected(selected);
-                    HTMLInputElement checkbox = querySelector(By.data(Th.CHECKBOX_DATA_MARKER));
-                    if (checkbox != null) {
-                        if (selectedItems().isEmpty()) {
-                            checkbox.checked = false;
-                            checkbox.indeterminate = false;
-                        } else if (selectedItems().size() == tbody.items().size()) {
-                            checkbox.checked = true;
-                            checkbox.indeterminate = false;
-                        } else {
-                            checkbox.checked = false;
-                            checkbox.indeterminate = true;
-                        }
-                    }
-                    if (fireEvent) {
-                        fireMultiSelection();
-                    }
+        if (selectionMode != null && item != null) {
+            if (selectionMode == single) {
+                if (selected) {
+                    unselectAll();
+                }
+                item.markSelected(selected);
+                if (fireEvent) {
+                    fireSingleSelection(item, selected);
+                }
+            } else if (selectionMode == multi) {
+                item.markSelected(selected);
+                updateSelectAllCheckbox();
+                if (fireEvent) {
+                    fireMultiSelection();
                 }
             }
         }
@@ -382,13 +368,12 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
 
     public void selectAll(boolean fireEvent) {
         if (selectionMode == multi) {
-            for (Tbody tbody : items.values()) {
-                for (Tr item : tbody.items()) {
-                    item.markSelected(true);
-                    if (fireEvent) {
-                        fireMultiSelection();
-                    }
-                }
+            for (Tr row : rows()) {
+                row.markSelected(true);
+            }
+            updateSelectAllCheckbox();
+            if (fireEvent) {
+                fireMultiSelection();
             }
         }
     }
@@ -409,6 +394,7 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
                 }
             } else if (selectionMode == multi) {
                 unselectAll();
+                updateSelectAllCheckbox();
                 if (fireEvent) {
                     fireMultiSelection();
                 }
@@ -418,11 +404,9 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
 
     public List<Tr> selectedItems() {
         List<Tr> selectedItems = new ArrayList<>();
-        for (Tbody tbody : items.values()) {
-            for (Tr tr : tbody.items()) {
-                if (tr.isSelected()) {
-                    selectedItems.add(tr);
-                }
+        for (Tr row : rows()) {
+            if (row.isSelected()) {
+                selectedItems.add(row);
             }
         }
         return selectedItems;
@@ -451,10 +435,9 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
     }
 
     private Tr findItem(String identifier) {
-        for (Tbody tbody : items.values()) {
-            Tr tr = tbody.items.get(identifier);
-            if (tr != null) {
-                return tr;
+        for (Tr row : rows()) {
+            if (row.identifier().equals(identifier)) {
+                return row;
             }
         }
         return null;
@@ -469,13 +452,34 @@ public class Table extends BaseComponent<HTMLTableElement, Table> implements
     }
 
     private void unselectAll() {
+        for (Tr row : rows()) {
+            row.markSelected(false);
+        }
+    }
+
+    /** Updates the select-all checkbox in the header (if any) to reflect the selection of all rows. */
+    private void updateSelectAllCheckbox() {
+        HTMLInputElement checkbox = querySelector(By.data(Th.CHECKBOX_DATA_MARKER));
+        if (checkbox != null) {
+            List<Tr> rows = rows();
+            long selected = rows.stream().filter(Tr::isSelected).count();
+            checkbox.checked = selected > 0 && selected == rows.size();
+            checkbox.indeterminate = selected > 0 && selected < rows.size();
+        }
+    }
+
+    /**
+     * Returns all rows of all bodies in document order, including the nested rows of a tree table, but without the
+     * placeholder rows shown while loading or after an error.
+     */
+    private List<Tr> rows() {
+        List<Tr> rows = new ArrayList<>();
         for (Tbody tbody : items.values()) {
             for (Tr row : tbody.items.values()) {
-                row.markSelected(false);
-                for (Tr descendant : row.descendants()) {
-                    descendant.markSelected(false);
-                }
+                rows.add(row);
+                rows.addAll(row.descendants());
             }
         }
+        return rows;
     }
 }

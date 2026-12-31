@@ -115,22 +115,22 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
     public static final String SUB_COMPONENT_ID = "tr";
     public static final String SUB_COMPONENT_NAME = "Tr";
     private static final Logger logger = Logger.getLogger(Tr.class.getName());
-    private static final BiFunction<Integer, Integer, Tr> loading = (colspan, level) -> tr(
+    private static final BiFunction<Integer, Integer, Tr> loading = (colspan, level) -> placeholder(tr(
             Id.unique(ComponentType.Table.id, SUB_COMPONENT_ID, "loading"))
             .aria(Aria.level, level)
             .aria(Aria.setsize, 1)
             .aria(Aria.posinset, 1)
             .addTitleCell(titleCell().colSpan(colspan)
                     .icon(spinner(md, componentMessages().loading()).element())
-                    .text(componentMessages().loading()));
-    private static final BiFunction<Integer, Integer, Tr> error = (colspan, level) -> tr(
+                    .text(componentMessages().loading())));
+    private static final BiFunction<Integer, Integer, Tr> error = (colspan, level) -> placeholder(tr(
             Id.unique(ComponentType.TreeView.id, SUB_COMPONENT_ID, "error"))
             .aria(Aria.level, level)
             .aria(Aria.setsize, 1)
             .aria(Aria.posinset, 1)
             .addTitleCell(titleCell().colSpan(colspan)
                     .icon(errorFill())
-                    .text(componentMessages().error()));
+                    .text(componentMessages().error())));
 
     Tbody tbody;
     private final String identifier;
@@ -145,6 +145,7 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
     private HandlerRegistration clickHandler;
     private HandlerRegistration keyHandler;
     private Function<Tr, Promise<Iterable<Tr>>> asyncChildren;
+    private boolean placeholder;
 
     Tr(String identifier) {
         super(SUB_COMPONENT_ID, SUB_COMPONENT_NAME, Elements.tr().css(component(table, tr))
@@ -554,18 +555,28 @@ public class Tr extends TableSubComponent<HTMLTableRowElement, Tr> implements
         }
     }
 
-    /** Returns all descendant rows (children, grandchildren, ...). */
+    /**
+     * Returns all descendant rows (children, grandchildren, ...) in document order, without the placeholder rows shown
+     * while loading or after an error.
+     */
     List<Tr> descendants() {
         List<Tr> descendants = new ArrayList<>();
         collectAllChildren(descendants);
+        descendants.removeIf(tr -> tr.placeholder);
         return descendants;
     }
 
+    /** Collects all descendant rows in document order (depth-first), including placeholder rows. */
     private void collectAllChildren(List<Tr> allChildren) {
-        allChildren.addAll(children);
         for (Tr child : children) {
+            allChildren.add(child);
             child.collectAllChildren(allChildren);
         }
+    }
+
+    private static Tr placeholder(Tr tr) {
+        tr.placeholder = true;
+        return tr;
     }
 
     /**
