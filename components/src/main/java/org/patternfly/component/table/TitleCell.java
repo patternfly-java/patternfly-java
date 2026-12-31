@@ -174,6 +174,8 @@ public class TitleCell extends Cell<TitleCell> implements
             insertFirst(mainContainer, toggleContainer = span().css(component(table, toggle))
                     .add(toggleButton = button().plain()
                             .onClick((e, c) -> {
+                                // don't let the click bubble up to a clickable row, which would select it
+                                e.stopPropagation();
                                 if (tr != null) {
                                     tr.load();
                                     tr.toggle();
