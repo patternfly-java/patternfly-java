@@ -547,6 +547,23 @@ describe("bullet chart", () => {
 
         expect(bullet.reactProps().standalone).toBeUndefined();
     });
+
+    it("grows by the extra height of a wrapped bottom legend, but keeps the padding", () => {
+        const bullet = create("pfj-chart-bullet", {
+            "legend-allow-wrap": "",
+            "legend-position": "bottom",
+            height: "200",
+            padding: '{"top":50,"right":50,"bottom":100,"left":50}',
+        });
+        document.body.append(bullet);
+
+        bullet.reactProps().legendAllowWrap(40);
+
+        expect(bullet.reactProps()).toMatchObject({
+            height: 240,
+            padding: { top: 50, right: 50, bottom: 100, left: 50 },
+        });
+    });
 });
 
 describe("bar chart alerts timeline", () => {

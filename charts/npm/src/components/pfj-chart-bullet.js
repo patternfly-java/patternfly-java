@@ -56,6 +56,14 @@ export class ChartBulletWebComponent extends ReactWrapperElement {
         }
         return props;
     }
+
+    /**
+     * The bullet chart draws its measures in an area of fixed size and places a bottom legend relative to it. More
+     * bottom padding would move the legend up instead of making room for the wrapped rows; the extra height suffices.
+     */
+    padsWrappedLegend(_props) {
+        return false;
+    }
 }
 
 defineChartElement("pfj-chart-bullet", ChartBulletWebComponent);

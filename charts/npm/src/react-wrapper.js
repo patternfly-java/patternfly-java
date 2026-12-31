@@ -211,7 +211,7 @@ export class ReactWrapperElement extends HTMLElement {
         if (this.isRoot() && props.legendAllowWrap === true && props.height !== undefined) {
             props.legendAllowWrap = (extraHeight) => this._onLegendWrap(extraHeight);
             props.height = Number(props.height) + this._legendExtraHeight;
-            if (this._legendExtraHeight > 0 && String(props.legendPosition ?? "").startsWith("bottom")) {
+            if (this._legendExtraHeight > 0 && this.padsWrappedLegend(props)) {
                 props.padding = withExtraBottom(props.padding, this._legendExtraHeight);
             }
         }
@@ -221,6 +221,14 @@ export class ReactWrapperElement extends HTMLElement {
     /** Whether a root without explicit width uses the observed width. Subclasses can opt out depending on the props. */
     acceptsObservedWidth(_props) {
         return true;
+    }
+
+    /**
+     * Whether the extra height of a wrapped legend goes to the bottom padding as well. That's the case for a legend at
+     * the bottom. Subclasses whose data area doesn't depend on the height can opt out.
+     */
+    padsWrappedLegend(props) {
+        return String(props.legendPosition ?? "").startsWith("bottom");
     }
 
     /** Whether this element mounts the React root, that is, it isn't nested inside another chart element. */
