@@ -363,6 +363,42 @@ describe("root", () => {
         expect(root.reactProps().height).toBe(240);
     });
 
+    it("moves a bottom legend down by the extra height of a wrapped legend", () => {
+        const root = attach(document.createElement("test-root"));
+        root.setAttribute("legend-allow-wrap", "");
+        root.setAttribute("legend-position", "bottom");
+        root.setAttribute("height", "200");
+        root.setAttribute("padding", '{"top":20,"right":30,"bottom":110,"left":90}');
+
+        root.reactProps().legendAllowWrap(40);
+
+        expect(root.reactProps().padding).toEqual({ top: 20, right: 30, bottom: 150, left: 90 });
+    });
+
+    it("expands a single padding value for a wrapped bottom legend", () => {
+        const root = attach(document.createElement("test-root"));
+        root.setAttribute("legend-allow-wrap", "");
+        root.setAttribute("legend-position", "bottom-left");
+        root.setAttribute("height", "200");
+        root.setAttribute("padding", "50");
+
+        root.reactProps().legendAllowWrap(40);
+
+        expect(root.reactProps().padding).toEqual({ top: 50, right: 50, bottom: 90, left: 50 });
+    });
+
+    it("keeps the padding of a wrapped legend that isn't at the bottom", () => {
+        const root = attach(document.createElement("test-root"));
+        root.setAttribute("legend-allow-wrap", "");
+        root.setAttribute("legend-position", "right");
+        root.setAttribute("height", "200");
+        root.setAttribute("padding", "50");
+
+        root.reactProps().legendAllowWrap(40);
+
+        expect(root.reactProps().padding).toBe(50);
+    });
+
     it("passes legendAllowWrap as is without height", () => {
         const root = attach(document.createElement("test-root"));
         root.setAttribute("legend-allow-wrap", "");
