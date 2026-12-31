@@ -65,7 +65,7 @@
     "codemirror": "^6.0.2"
   },
   "devDependencies": {
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
