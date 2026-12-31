@@ -8,10 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Tree table rows appear in the order they were added. Before, sibling rows were inserted in reverse order, and a row added with `Tr.add(Tr)` after the table was attached could end up inside the subtree of its previous sibling ([#660](https://github.com/patternfly-java/patternfly-java/issues/660))
+- Tree table rows appear in the order they were added, and a row added with `Tr.add(Tr)` after the table was attached no longer ends up in the subtree of its previous sibling ([#660](https://github.com/patternfly-java/patternfly-java/issues/660))
+- Table selection includes the nested rows of a tree table: `selectedItems()`, `select(String)`, `selectAll()`, `selectNone()` and the select-all checkbox take them into account ([#668](https://github.com/patternfly-java/patternfly-java/issues/668))
 - Selecting a row in a tree table with `SelectionMode.single` deselects a previously selected nested row ([#661](https://github.com/patternfly-java/patternfly-java/issues/661))
+- `selectAll()` fires a single event instead of one per row, and `selectAll()` and `selectNone()` update the select-all checkbox ([#668](https://github.com/patternfly-java/patternfly-java/issues/668))
+- Selecting a row in a table with several bodies marks the row and fires the event only once ([#668](https://github.com/patternfly-java/patternfly-java/issues/668))
 - Clicking the expand toggle of a clickable tree table row, or pressing Enter or Space on it, only expands or collapses the row and no longer selects it ([#662](https://github.com/patternfly-java/patternfly-java/issues/662))
-- Table selection includes the nested rows of a tree table: `selectedItems()` returns them, `select(String)` finds them, `selectAll()` selects them, `selectNone()` fires a deselect event for a nested row, and the select-all checkbox counts them. `selectAll()` fires a single event instead of one per row, `selectAll()` and `selectNone()` update the select-all checkbox, and selecting a row in a table with several bodies no longer marks the row and fires the event once per body ([#668](https://github.com/patternfly-java/patternfly-java/issues/668))
 
 ## [0.19.0] - 2026-12-23
 
