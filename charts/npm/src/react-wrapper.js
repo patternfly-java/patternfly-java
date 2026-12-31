@@ -99,6 +99,17 @@ const propsFromAttributes = (el) => {
     return props;
 };
 
+/** Adds extra space to the bottom of a padding given as number or as object; an undefined padding stays undefined. */
+const withExtraBottom = (padding, extra) => {
+    if (typeof padding === "number") {
+        return { top: padding, right: padding, bottom: padding + extra, left: padding };
+    }
+    if (padding && typeof padding === "object") {
+        return { ...padding, bottom: Number(padding.bottom ?? 0) + extra };
+    }
+    return padding;
+};
+
 // ------------------------------------------------------ tree
 
 /**
@@ -189,7 +200,8 @@ export class ReactWrapperElement extends HTMLElement {
 
     /**
      * Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. A
-     * root with legendAllowWrap and a height grows by the extra height of the wrapped legend.
+     * root with legendAllowWrap and a height grows by the extra height of the wrapped legend. A legend at the bottom
+     * also gets the extra height as bottom padding, so that the legend rows get the room instead of the data area.
      */
     reactProps() {
         const props = this._explicitProps();
@@ -199,6 +211,9 @@ export class ReactWrapperElement extends HTMLElement {
         if (this.isRoot() && props.legendAllowWrap === true && props.height !== undefined) {
             props.legendAllowWrap = (extraHeight) => this._onLegendWrap(extraHeight);
             props.height = Number(props.height) + this._legendExtraHeight;
+            if (this._legendExtraHeight > 0 && String(props.legendPosition ?? "").startsWith("bottom")) {
+                props.padding = withExtraBottom(props.padding, this._legendExtraHeight);
+            }
         }
         return props;
     }
