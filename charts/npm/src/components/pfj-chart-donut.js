@@ -18,6 +18,7 @@ import { ChartDonut } from "@patternfly/react-charts/victory";
 
 export class ChartDonutWebComponent extends ReactWrapperElement {
     static reactComponent = ChartDonut;
+    static themePadding = "pie";
     static properties = [...COMMON_PROPERTIES, "colorScale"];
 }
 

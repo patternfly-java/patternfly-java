@@ -483,6 +483,36 @@ describe("box plot chart", () => {
     });
 });
 
+describe("wrapped bottom legend without padding", () => {
+    it.each([
+        ["pfj-chart", 50],
+        ["pfj-chart-pie", 20],
+        ["pfj-chart-donut", 20],
+        ["pfj-chart-donut-utilization", 20],
+    ])("%s starts from the theme padding %i", (tag, themePadding) => {
+        const chart = create(tag, { "legend-allow-wrap": "", "legend-position": "bottom", height: "200" });
+        document.body.append(chart);
+
+        chart.reactProps().legendAllowWrap(40);
+
+        expect(chart.reactProps().padding).toEqual({
+            top: themePadding,
+            right: themePadding,
+            bottom: themePadding + 40,
+            left: themePadding,
+        });
+    });
+
+    it("keeps the padding undefined as long as the legend doesn't wrap", () => {
+        const chart = create("pfj-chart", { "legend-allow-wrap": "", "legend-position": "bottom", height: "200" });
+        document.body.append(chart);
+
+        chart.reactProps().legendAllowWrap(0);
+
+        expect(chart.reactProps().padding).toBeUndefined();
+    });
+});
+
 describe("bullet chart", () => {
     it("passes the bullet attributes and resolves the legend items per row", () => {
         const bullet = create("pfj-chart-bullet", { horizontal: "false", "bullet-size": "160", "legend-allow-wrap": "" });
