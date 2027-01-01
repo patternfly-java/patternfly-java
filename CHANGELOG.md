@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.19.2] - 2027-01-01
+
 ### Fixed
 
 - Charts with `legendAllowWrap()`, a height and a legend at the bottom add the extra height of the wrapped legend to the bottom padding as well (starting from the default padding of the theme if no padding is set), so that the legend rows get the room instead of the data area and are no longer cut off (except bullet charts, whose data area has a fixed size)
@@ -1602,7 +1604,8 @@ Stay tuned for more to come...
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.19.1...HEAD
+[Unreleased]: https://github.com/patternfly-java/patternfly-java/compare/v0.19.2...HEAD
+[0.19.2]: https://github.com/patternfly-java/patternfly-java/compare/v0.19.1...v0.19.2
 [0.19.1]: https://github.com/patternfly-java/patternfly-java/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/patternfly-java/patternfly-java/compare/v0.17.0...v0.18.0
