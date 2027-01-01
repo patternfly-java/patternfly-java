@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Charts with `legendAllowWrap()`, a height and a legend at the bottom add the extra height of the wrapped legend to the bottom padding as well, so that the legend rows get the room instead of the data area and are no longer cut off (except bullet charts, whose data area has a fixed size)
+- Charts with `legendAllowWrap()`, a height and a legend at the bottom add the extra height of the wrapped legend to the bottom padding as well (starting from the default padding of the theme if no padding is set), so that the legend rows get the room instead of the data area and are no longer cut off (except bullet charts, whose data area has a fixed size)
 
 ## [0.19.1] - 2026-12-31
 

@@ -24,6 +24,7 @@ import { resolveItemsPerRow } from "../legend.js";
  */
 export class ChartWebComponent extends ReactWrapperElement {
     static reactComponent = Chart;
+    static themePadding = "chart";
     static properties = [...COMMON_PROPERTIES, ...DOMAIN_PROPERTIES, "legendItemsPerRow"];
 
     reactProps() {

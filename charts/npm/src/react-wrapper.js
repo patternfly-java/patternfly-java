@@ -15,6 +15,7 @@
  */
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { getTheme } from "@patternfly/react-charts/victory";
 
 // ------------------------------------------------------ attributes
 
@@ -157,6 +158,12 @@ export class ReactWrapperElement extends HTMLElement {
     /** Maps the tags of nested elements to the props they become instead of children, for example "axisComponent". */
     static childProps = {};
 
+    /**
+     * The section of the PatternFly theme ("chart" or "pie") whose padding the React component uses by default. A wrapped
+     * bottom legend without explicit padding starts from this padding.
+     */
+    static themePadding = null;
+
     constructor() {
         super();
         this._props = {};
@@ -201,7 +208,8 @@ export class ReactWrapperElement extends HTMLElement {
     /**
      * Returns the React props: parsed attributes, overridden by properties. Roots get the observed width as fallback. A
      * root with legendAllowWrap and a height grows by the extra height of the wrapped legend. A legend at the bottom
-     * also gets the extra height as bottom padding, so that the legend rows get the room instead of the data area.
+     * also gets the extra height as bottom padding, so that the legend rows get the room instead of the data area. Without
+     * explicit padding, the bottom padding starts from the default padding of the theme.
      */
     reactProps() {
         const props = this._explicitProps();
@@ -212,7 +220,7 @@ export class ReactWrapperElement extends HTMLElement {
             props.legendAllowWrap = (extraHeight) => this._onLegendWrap(extraHeight);
             props.height = Number(props.height) + this._legendExtraHeight;
             if (this._legendExtraHeight > 0 && this.padsWrappedLegend(props)) {
-                props.padding = withExtraBottom(props.padding, this._legendExtraHeight);
+                props.padding = withExtraBottom(props.padding ?? this._themePadding(props), this._legendExtraHeight);
             }
         }
         return props;
@@ -229,6 +237,12 @@ export class ReactWrapperElement extends HTMLElement {
      */
     padsWrappedLegend(props) {
         return String(props.legendPosition ?? "").startsWith("bottom");
+    }
+
+    /** Returns the default padding of the React component from the theme, if the subclass declares one. */
+    _themePadding(props) {
+        const section = this.constructor.themePadding;
+        return section ? getTheme(props.themeColor)[section].padding : undefined;
     }
 
     /** Whether this element mounts the React root, that is, it isn't nested inside another chart element. */

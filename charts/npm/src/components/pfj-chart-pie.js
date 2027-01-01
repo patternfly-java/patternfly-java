@@ -18,6 +18,7 @@ import { ChartPie } from "@patternfly/react-charts/victory";
 
 export class ChartPieWebComponent extends ReactWrapperElement {
     static reactComponent = ChartPie;
+    static themePadding = "pie";
     static properties = [...COMMON_PROPERTIES, "colorScale"];
 }
 
