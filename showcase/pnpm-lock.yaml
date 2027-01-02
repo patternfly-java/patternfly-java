@@ -203,7 +203,7 @@ importers:
     dependencies:
       '@elemento-java/i18n':
         specifier: ^2.8.2
-        version: 2.8.2(dompurify@3.5.2)(intl-messageformat@13.1.0)
+        version: 2.8.2(dompurify@3.5.3)(intl-messageformat@13.1.0)
       '@github/relative-time-element':
         specifier: ^5.5.0
         version: 5.5.0
@@ -211,8 +211,8 @@ importers:
         specifier: ^6.7.0
         version: 6.7.0
       dompurify:
-        specifier: 3.5.2
-        version: 3.5.2
+        specifier: 3.5.3
+        version: 3.5.3
       intl-messageformat:
         specifier: 13.1.0
         version: 13.1.0
@@ -3007,8 +3007,8 @@ packages:
   dompurify@3.4.17:
     resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
 
-  dompurify@3.5.2:
-    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
+  dompurify@3.5.3:
+    resolution: {integrity: sha512-9BxfUHwd3IaEyVPtuPJtby9zT4rMmVY3KRJ3AloWZvEa2l1poVqHB+fknyv8ySOWDfNFXays4eEzqNP2/uesxQ==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -6560,15 +6560,15 @@ snapshots:
 
   '@discoveryjs/json-ext@0.5.7': {}
 
-  '@elemento-java/i18n@2.8.2(dompurify@3.5.2)(intl-messageformat@13.1.0)':
+  '@elemento-java/i18n@2.8.2(dompurify@3.5.3)(intl-messageformat@13.1.0)':
     dependencies:
-      '@elemento-java/safehtml': 2.8.2(dompurify@3.5.2)
-      dompurify: 3.5.2
+      '@elemento-java/safehtml': 2.8.2(dompurify@3.5.3)
+      dompurify: 3.5.3
       intl-messageformat: 13.1.0
 
-  '@elemento-java/safehtml@2.8.2(dompurify@3.5.2)':
+  '@elemento-java/safehtml@2.8.2(dompurify@3.5.3)':
     dependencies:
-      dompurify: 3.5.2
+      dompurify: 3.5.3
 
   '@emnapi/core@2.0.0-beta.3':
     dependencies:
@@ -8576,7 +8576,7 @@ snapshots:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
-  dompurify@3.5.2:
+  dompurify@3.5.3:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
